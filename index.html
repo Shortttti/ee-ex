@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريب ثفنن و Natural و Step</title>
+<meta name="description" content="موقع تدريب على دوائر EE 201: ثفنن، والاستجابة الطبيعية Natural Response، واستجابة الخطوة Step Response لدوائر RL و RC. كل سؤال دائرة مرسومة بفكرة مختلفة وخيارات متعددة، وبعد الإجابة ينفتح الحل خطوة بخطوة مطبّق على نفس الدائرة مع سبب كل خيار غلط. فيه خريطة أفكار تتلون حسب الإجابات ومراجعة للأخطاء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Red+Hat+Display:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1226);--soft:light-dark(#f2f4fa,#131d3b);--ink:light-dark(#101828,#e8ecf6);--mute:light-dark(#566079,#a2acc8);--line:light-dark(#d5dbea,#2a3763);--band:#0b1f4b;--th:light-dark(#0b7a75,#4fd1c9);--nat:light-dark(#1d4ed8,#8aa8ff);--step:light-dark(#d10f58,#ff6b9f);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#ff8a8a);--c:var(--th)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic","Red Hat Display",system-ui,sans-serif;overflow-x:clip}
+body[data-g=nat]{--c:var(--nat)}body[data-g=step]{--c:var(--step)}
+h1,h2{line-height:1.25;margin:0}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+.katex{direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-g="th">
+<style>
+header{background:var(--band);color:#fff;padding:18px 0 0}
+header h1{font-size:clamp(25px,4.4vw,38px)}
+header p{margin:4px 0 14px;color:#cdd6ee;font-size:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{border:0;background:#1a3270;color:#fff;border-radius:12px 12px 0 0;padding:8px 6px 10px;font-weight:700;min-height:60px;line-height:1.3}
+.tabs small{display:block;font-weight:400;font-size:14px;color:#cdd6ee}
+.tabs [aria-pressed=true]{background:var(--bg);color:var(--ink)}.tabs [aria-pressed=true] small{color:var(--mute)}
+.nums{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0 4px}
+.nums button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font:700 16px "Red Hat Display",sans-serif;padding:0}
+.nums .part{border-color:var(--c)}.nums .ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}.nums .bad{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.nums [aria-current=true]{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header><div class="w">
+<h1>تدريب ثفنن و Natural و Step</h1>
+<p>حلّي على ورقة، اختاري جوابك، وبعدها ينفتح الحل على الدائرة.</p>
+<div class="tabs" id="tabs"></div>
+</div></header>
+
+<style>
+.idea{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:10px 0 4px}
+.idea h2{font-size:clamp(20px,3vw,26px)}.idea span{color:var(--c);font-weight:700}
+.lv{display:inline-block;border-radius:7px;padding:2px 10px;margin:2px 0 4px;font-weight:600;color:var(--ink);background:var(--soft)}.lv.l1{background:var(--c);color:var(--bg)}.lv.l3{background:none;border:1.5px dashed var(--mute);color:var(--mute)}
+.fl{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}.fl input{width:22px;height:22px;accent-color:var(--c)}
+.bk{color:var(--mute);font-size:15px;margin:0 0 4px}.bk b{color:var(--c)}
+.st{direction:ltr;text-align:left;font-family:"Red Hat Display",sans-serif;font-weight:500;margin:6px 0 10px;line-height:1.6}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.fig{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}
+.fig svg{display:block;max-width:100%;height:auto;margin:0 auto;direction:ltr}
+.cv svg{max-height:46vh}
+.eqv:empty{display:none}.eqv{border-top:1px dashed var(--line);padding-top:4px}.eqv .cap{font-size:14px;color:var(--c);font-weight:700;text-align:center}
+.eqv svg{max-height:170px}
+@media(min-width:861px){.fig{border:0;top:12px}}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr);gap:8px}.cv svg{max-height:34vh}.eqv{display:flex;align-items:center;gap:8px}.eqv svg{max-height:105px}.eqv .cap{flex:none;max-width:80px}}
+.p{padding:14px 0;border-bottom:1px solid var(--line)}.p:last-child{border:0}
+.pq{direction:ltr;text-align:left;font:700 18px/1.5 "Red Hat Display",sans-serif}
+.os{display:grid;gap:7px;margin:8px 0}
+.o{display:flex;gap:10px;align-items:center;direction:ltr;text-align:left;width:100%;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-family:"Red Hat Display",sans-serif}
+.o b{color:var(--mute)}.o:disabled{cursor:default}
+.o.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--bg))}.o.x{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,var(--bg))}
+.fb{border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--soft)}.fb b.g1{color:var(--ok)}.fb b.b1{color:var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act button,.nv button,.end button{min-height:46px;border-radius:10px;padding:0 16px;border:2px solid var(--line);background:var(--bg);font-weight:600}
+.act .go,.nv .nx,.end .pri{background:var(--c);border-color:var(--c);color:var(--bg)}
+.sp{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
+.sn{font-weight:700;color:var(--c);font-size:15px}.sx{margin:4px 0 10px}.sx .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.nv{display:flex;gap:8px}.nv button{flex:1}button:disabled{opacity:.45}.o:disabled{opacity:1}
+.end{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0}.end button{flex:1 1 130px}
+svg text{font:600 18px "Red Hat Display","IBM Plex Sans Arabic",sans-serif;fill:var(--ink)}
+svg .e{stroke:var(--ink);stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .f{fill:var(--ink)}svg .bgc{fill:var(--bg);stroke:var(--ink);stroke-width:2.3}
+svg .hl .e,svg .hl .bgc{stroke:var(--c);stroke-width:3.8}svg .hl .f,svg .hl text{fill:var(--c)}
+svg .dim{opacity:.2}
+svg .add .e,svg .add .bgc{stroke:var(--c);stroke-width:3}svg .add .f,svg .add text{fill:var(--c)}
+svg .tag2{fill:var(--bg);stroke:var(--c);stroke-width:1.5}
+</style>
+<main class="w">
+<div class="nums" id="nums" role="group" aria-label="الأسئلة"></div>
+<label class="fl"><input type="checkbox" id="hide3"> أخفي الأسئلة الزيادة عن السلايدات</label>
+<div id="q"></div>
+</main>
+
+<style>
+.map{background:var(--soft);padding:26px 0 40px}
+.map h2{font-size:26px}.map p{margin:4px 0 14px;color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.mg h3{margin:0 0 6px;font-size:19px}
+.mg button{display:flex;gap:10px;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:9px 0;min-height:46px;line-height:1.5}
+.mg i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--mute);margin-top:6px}
+.mg .ok i{background:var(--ok);border-color:var(--ok)}.mg .bad i{background:var(--bad);border-color:var(--bad)}.mg .part i{border-color:var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.mg small{color:var(--mute)}.mg .m1{color:var(--c);font-size:14px}
+.mb{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.mb button{min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 16px;font-weight:600}
+</style>
+<section class="map" id="map"><div class="w">
+<h2>خريطة الأفكار</h2>
+<p>كل سؤال فكرة مختلفة. ابدئي باللي عليه «مثال السلايد». الأخضر كله صح، والأحمر فيه غلط يحتاج رجعة.</p>
+<div class="mg" id="mg"></div>
+<div class="mb"><button id="wrong">أعيدي اللي غلطتي فيه</button><button id="reset">ابدئي من جديد</button></div>
+<p id="msg" aria-live="polite" style="margin-top:10px"></p>
+</div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const r=String.raw;
+const B=(x,y,t,a='middle')=>['x',x,y,t,{box:true,a}];
+const W=(...p)=>['w',null,p];
+const D=(...p)=>p.map(q=>['d',q[0],q[1]]);
+const S=(p,o={})=>({p,...o});
+// option: [text, 0] = correct, [text, reason] = wrong
+const DATA=[
+/* ================= THEVENIN ================= */
+{id:'T1',g:'th',idea:'مقاومة معلّقة ما فيها تيار',stmt:r`Find the Thévenin equivalent at a–b, then use it to find the current in a load $R_L=8\ \Omega$ connected to a–b.`,
+ circ:[['V','v',0,3,0,1,'48 V',{side:'l'}],['R','r8',0,1,2,1,'8 Ω'],['R','r24',2,1,2,3,'24 Ω'],['R','r4',2,1,4,1,'4 Ω'],W(0,3,4,3),...D([2,1],[2,3]),['t',4,1,'a','u'],['t',4,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$48\ \text{V}$`,'هذا جهد المصدر كامل. الـ 8Ω يمر فيها تيار فتاخذ جزء منه.'],[r`$36\ \text{V}$`,0],[r`$12\ \text{V}$`,'هذا جهد الـ 8Ω، مو الـ 24Ω اللي بين a و b.'],[r`$32\ \text{V}$`,'حطيتي الـ 4Ω في القسمة. هي معلّقة وما فيها تيار، فما تدخل.']],
+  s:[S(r`الطرف a مفتوح، يعني ما فيه طريق للتيار في الـ 4Ω. تيارها صفر، فهبوط الجهد عليها صفر.`,{hl:['r4'],add:[['a',null,3,.25,'r','0 A','u']]}),
+     S(r`إذن $V_a$ هو نفسه جهد العقدة اللي قبل الـ 4Ω، يعني $V_{Th}$ = <b>جهد الـ 24Ω</b>. هذي إجابة سؤال «أي جهد هو Vth؟».`,{hl:['r24'],add:[B(2,.08,'V_a'),B(4,.1,'V_a')]}),
+     S(r`الـ 8 والـ 24 على التوالي، فـ voltage divider:$$V_{Th}=48\cdot\frac{24}{8+24}=36\ \text{V}$$`,{hl:['r8','r24'],add:[B(4,.1,'36 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$36\ \Omega$`,'جمعتي كلهم توالي. بعد ما يصير المصدر short، الـ 8 والـ 24 بين نفس العقدتين = توازي.'],[r`$6\ \Omega$`,'نسيتي الـ 4Ω. في Rth تنحسب، حتى لو كانت معلّقة في Vth.'],[r`$3.27\ \Omega$`,'خليتي الثلاثة توازي. الـ 4Ω توالي مع الباقي.'],[r`$10\ \Omega$`,0]],
+  s:[S(r`المصدر مستقل، فنطفيه: مصدر الجهد يصير <b>short</b>.`,{hide:['v'],add:[W(0,1,0,3)]}),
+     S(r`نوقف عند a ونطالع لداخل. الـ 8Ω صارت بين العقدة والأرضي، مثل الـ 24Ω بالضبط، يعني توازي:$$8\parallel24=\frac{8\cdot24}{32}=6\ \Omega$$`,{hide:['v'],hl:['r8','r24'],add:[W(0,1,0,3)]}),
+     S(r`وقبلها نمر في الـ 4Ω، توالي:$$R_{Th}=4+6=10\ \Omega$$`,{hide:['v'],hl:['r4'],add:[W(0,1,0,3)],eq:{k:'th',v:'36 V',r:'10 Ω'}})]},
+ {q:r`c) Current in $R_L=8\ \Omega$`,o:[[r`$2\ \text{A}$`,0],[r`$4.5\ \text{A}$`,'قسمتي على الـ 8Ω بس. لازم Rth معها لأنها توالي.'],[r`$3.6\ \text{A}$`,'هذا تيار القصر (36/10). فيه حمل 8Ω لازم ينضاف.'],[r`$1.2\ \text{A}$`,'راجعي الجمع: المقاومة الكلية 10 + 8.']],
+  s:[S(r`نبدل الدائرة كلها بمكافئ ثفنن، ونوصل الحمل:$$i=\frac{V_{Th}}{R_{Th}+R_L}=\frac{36}{10+8}=2\ \text{A}$$`,{add:[W(4,1,5.2,1),W(4,3,5.2,3),['R','rl',5.2,1,5.2,3,'8 Ω']],eq:{k:'thl',v:'36 V',r:'10 Ω',rl:'8 Ω'}})]}]},
+
+{id:'T2',g:'th',idea:'مصدرين جهد في حلقة وحدة (KVL)',stmt:r`Find $V_{Th}$ and $R_{Th}$ at a–b, and the maximum power a load can receive.`,
+ circ:[['V','v1',0,3,0,1,'40 V',{side:'l'}],['R','r8',0,1,1.9,1,'8 Ω'],['R','r12',1.9,1,3.8,1,'12 Ω'],['V','v2',3.8,3,3.8,1,'10 V',{side:'r'}],['R','r5',1.9,1,1.9,2.15,'5.2 Ω'],W(0,3,3.8,3),...D([1.9,1]),['t',1.9,2.15,'a','l'],['t',1.9,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$28\ \text{V}$`,0],[r`$20\ \text{V}$`,'جمعتي المصدرين. الاثنين + فوق، فيعاكسون بعض في الحلقة: 40 − 10.'],[r`$12\ \text{V}$`,'هذا جهد الـ 8Ω نفسها. تنقصينه من 40 عشان تطلع العقدة.'],[r`$30\ \text{V}$`,'هذا فرق المصدرين، مو جهد العقدة.']],
+  s:[S(r`الـ 5.2Ω معلّقة على a المفتوح، فتيارها صفر، و $V_{Th}$ = جهد العقدة الوسطى.`,{hl:['r5']}),
+     S(r`تبقى حلقة وحدة. KVL (المصدرين يعاكسون بعض):$$i=\frac{40-10}{8+12}=1.5\ \text{A}$$`,{hl:['v1','r8','r12','v2'],dim:['r5'],add:[['a',null,1,.25,'r','1.5 A','u']]}),
+     S(r`نمشي من المصدر للعقدة:$$V_{Th}=40-8(1.5)=28\ \text{V}$$ تحقق من اليمين: $10+12(1.5)=28$ ✓`,{hl:['r8'],add:[B(1.9,.08,'28 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$4.8\ \Omega$`,'ناقصها الـ 5.2Ω اللي على الطرف.'],[r`$25.2\ \Omega$`,'الـ 8 والـ 12 مو توالي من جهة a: كل وحدة تنزل للأرضي من طريق.'],[r`$10\ \Omega$`,0],[r`$2.5\ \Omega$`,'خليتي الـ 5.2 توازي معهم. هي توالي.']],
+  s:[S(r`نطفي المصدرين: الاثنين short.`,{hide:['v1','v2'],add:[W(0,1,0,3),W(3.8,1,3.8,3)]}),
+     S(r`من a: نمر في 5.2Ω، وبعدها طريقين للأرضي، 8 و 12:$$R_{Th}=5.2+\frac{8\cdot12}{20}=5.2+4.8=10\ \Omega$$`,{hide:['v1','v2'],hl:['r5','r8','r12'],add:[W(0,1,0,3),W(3.8,1,3.8,3)],eq:{k:'th',v:'28 V',r:'10 Ω'}})]},
+ {q:r`c) $P_{max}$`,o:[[r`$78.4\ \text{W}$`,'نسيتي الـ 4 في المقام: Vth²/4Rth.'],[r`$19.6\ \text{W}$`,0],[r`$39.2\ \text{W}$`,'قسمتي على 2Rth. هذي القدرة الكلية من المصدر، نصها بس يوصل للحمل.'],[r`$0.7\ \text{W}$`,'نسيتي تربيع Vth.']],
+  s:[S(r`أقصى قدرة لما $R_L=R_{Th}=10\ \Omega$:$$P_{max}=\frac{V_{Th}^2}{4R_{Th}}=\frac{28^2}{40}=19.6\ \text{W}$$`,{eq:{k:'thl',v:'28 V',r:'10 Ω',rl:'10 Ω'}})]}]},
+
+{id:'T3',g:'th',idea:'مصدر تيار على الطرف: المقاومة صار فيها تيار',stmt:r`Find $V_{Th}$ and $R_{Th}$ at a–b, and the Norton current.`,
+ circ:[['V','v',0,3,0,1,'24 V',{side:'l'}],['R','r6',0,1,1.6,1,'6 Ω'],['R','r12',1.6,1,1.6,3,'12 Ω',{side:'l'}],['R','r4',1.6,1,3.3,1,'4 Ω'],['I','i2',3.3,3,3.3,1,'2 A',{side:'l'}],W(3.3,1,4.4,1),W(0,3,4.4,3),...D([1.6,1],[1.6,3],[3.3,1],[3.3,3]),['t',4.4,1,'a','u'],['t',4.4,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$24\ \text{V}$`,'هذا جهد عقدة الـ 12Ω. الـ 4Ω هنا فيها 2A، فعليها جهد زيادة.'],[r`$16\ \text{V}$`,'طلعتيها كأن مصدر التيار مو موجود، أو طرحتي هبوط الـ 4Ω بدل ما تجمعينه.'],[r`$32\ \text{V}$`,0],[r`$8\ \text{V}$`,'هذا جهد الـ 4Ω لحالها.']],
+  s:[S(r`انتبهي: a مفتوح، بس مصدر الـ 2A موصول قبله. تياره ما له طريق إلا الـ 4Ω، فتيارها <b>2A لليسار</b>، مو صفر.`,{hl:['i2','r4'],add:[['a',null,2.45,.25,'l','2 A','u']]}),
+     S(r`KCL عند العقدة X (فوق الـ 12Ω):$$\frac{V_X-24}{6}+\frac{V_X}{12}=2$$ $$3V_X=72\Rightarrow V_X=24\ \text{V}$$`,{hl:['r6','r12'],add:[B(1.6,.08,'V_X = 24 V')]}),
+     S(r`التيار داخل الـ 4Ω من جهة a، فجهة a أعلى:$$V_{Th}=24+4(2)=32\ \text{V}$$`,{hl:['r4'],add:[B(1.4,.08,'24 V'),B(3.3,.08,'32 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$8\ \Omega$`,0],[r`$0\ \Omega$`,'مصدر التيار المطفي open، مو short.'],[r`$22\ \Omega$`,'الـ 6 والـ 12 توازي بعد ما يصير مصدر الجهد short.'],[r`$16\ \Omega$`,'شلتي الـ 6Ω. مصدر الجهد يصير سلك، مو قطع.']],
+  s:[S(r`مصدر الجهد ← short، مصدر التيار ← <b>open</b>.`,{hide:['v','i2'],add:[W(0,1,0,3)]}),
+     S(r`$$R_{Th}=4+(6\parallel12)=4+4=8\ \Omega$$`,{hide:['v','i2'],hl:['r4','r6','r12'],add:[W(0,1,0,3)],eq:{k:'th',v:'32 V',r:'8 Ω'}})]},
+ {q:r`c) $I_N$`,o:[[r`$2\ \text{A}$`,'هذا مصدر التيار بس. الـ 24V يضيف 2A ثانية.'],[r`$256\ \text{A}$`,'ضربتي. نورتن = Vth ÷ Rth.'],[r`$6\ \text{A}$`,'راجعي: 32 ÷ 8.'],[r`$4\ \text{A}$`,0]],
+  s:[S(r`$$I_N=\frac{V_{Th}}{R_{Th}}=\frac{32}{8}=4\ \text{A}$$`,{eq:{k:'no',v:'4 A',r:'8 Ω'}}),
+     S(r`تحقق بالقصر: مع $V_a=0$ تطلع $V_X=8$ V، فيجي من الـ 4Ω تيار 2A ومعه 2A من المصدر = 4A ✓`,{hl:['r4','i2'],add:[W(4.4,1,4.4,3),['a',null,4.75,2,'d','4 A','r'],B(1.6,.08,'8 V')]})]}]},
+
+{id:'T4',sx:1.2,g:'th',idea:'عنصر ما يأثر: مقاومة توازي مع مصدر جهد',stmt:r`Find $V_{Th}$, $R_{Th}$ and $I_N$ at a–b.`,
+ circ:[['V','v',0,3,0,1,'20 V',{side:'l'}],['R','r5',1.2,1,1.2,3,'5 Ω'],['R','r10',1.2,1,2.9,1,'10 Ω'],['I','i1',2.9,1,2.9,3,'1 A',{side:'l'}],['R','r15',4,1,4,3,'15 Ω'],W(0,1,1.2,1),W(2.9,1,5,1),W(0,3,5,3),...D([1.2,1],[1.2,3],[2.9,1],[2.9,3],[4,1],[4,3]),['t',5,1,'a','u'],['t',5,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$12\ \text{V}$`,'هذا جواب الـ divider لحاله، بدون مصدر الـ 1A.'],[r`$18\ \text{V}$`,'إشارة مصدر التيار غلط: السهم نازل، يعني يسحب تيار من العقدة.'],[r`$20\ \text{V}$`,'هذي عقدة المصدر، مو عقدة a.'],[r`$6\ \text{V}$`,0]],
+  s:[S(r`الـ 5Ω موصولة مباشرة على مصدر الجهد. جهد هذي العقدة 20V مهما كانت قيمة المقاومة، فالـ 5Ω <b>ما تأثر على a-b</b>.`,{dim:['r5'],hl:['v'],add:[B(1.2,.08,'20 V')]}),
+     S(r`KCL عند a (الـ 1A طالع من العقدة):$$\frac{V_a-20}{10}+1+\frac{V_a}{15}=0$$`,{dim:['r5'],hl:['r10','i1','r15'],add:[B(1.2,.08,'20 V'),B(3.4,.08,'V_a')]}),
+     S(r`نضرب في 30:$$3V_a-60+30+2V_a=0\Rightarrow V_{Th}=6\ \text{V}$$`,{dim:['r5'],add:[B(3.4,.08,'6 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$6\ \Omega$`,0],[r`$2.73\ \Omega$`,'دخلتي الـ 5Ω. هي مقصورة بالمصدر المطفي، فما لها أثر.'],[r`$7.5\ \Omega$`,'حطيتي الـ 5 توالي مع الـ 10. طرفي الـ 5 صاروا عقدة وحدة.'],[r`$25\ \Omega$`,'الـ 10 والـ 15 توازي من جهة a.']],
+  s:[S(r`20V ← short، و 1A ← open. الـ short قصّر الـ 5Ω: طرفينها نفس العقدة.`,{hide:['v','i1'],dim:['r5'],add:[W(0,1,0,3)]}),
+     S(r`$$R_{Th}=10\parallel15=\frac{150}{25}=6\ \Omega$$`,{hide:['v','i1'],dim:['r5'],hl:['r10','r15'],add:[W(0,1,0,3)],eq:{k:'th',v:'6 V',r:'6 Ω'}})]},
+ {q:r`c) $I_N$`,o:[[r`$2\ \text{A}$`,'هذا تيار الـ 10Ω لحاله، 1A منه يروح للمصدر.'],[r`$1\ \text{A}$`,0],[r`$3\ \text{A}$`,'مصدر التيار يسحب من العقدة، فنطرحه.'],[r`$36\ \text{A}$`,'ضربتي بدل ما تقسمين.']],
+  s:[S(r`نقصّر a-b: الـ 15Ω تطلع من الحساب (جهدها صفر). الـ 10Ω فيها $20/10=2$ A، و 1A منها ينزل في المصدر:$$I_N=2-1=1\ \text{A}$$ ونفسها $6/6=1$ ✓`,{dim:['r5','r15'],hl:['r10','i1'],add:[W(5,1,5,3),['a',null,2.05,.25,'r','2 A','u'],['a',null,5.35,2,'d','1 A','r']],eq:{k:'no',v:'1 A',r:'6 Ω'}})]}]},
+
+{id:'T5',sx:1.15,g:'th',idea:'الطرف b مو على الأرضي',stmt:r`Find $V_{Th}=V_{ab}$, $R_{Th}$ and $I_N$. Note the resistor in the bottom wire.`,
+ circ:[['I','is',0,3,0,1,'3 A',{side:'l'}],['R','r20',1.3,1,1.3,3,'20 Ω'],['R','r10',1.3,1,3.1,1,'10 Ω'],['R','r40',3.1,1,3.1,3,'40 Ω'],['R','rb',1.3,3,3.1,3,'10 Ω',{side:'d'}],W(0,1,1.3,1),W(0,3,1.3,3),W(3.1,1,4.3,1),W(3.1,3,4.3,3),...D([1.3,1],[1.3,3],[3.1,1],[3.1,3]),['t',4.3,1,'a','u'],['t',4.3,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$45\ \text{V}$`,'هذا جهد الـ 20Ω. المطلوب بين a و b بس، يعني على الـ 40Ω.'],[r`$37.5\ \text{V}$`,'هذا جهد a بالنسبة للأرضي. b جهدها مو صفر، لازم تطرحينه.'],[r`$30\ \text{V}$`,0],[r`$120\ \text{V}$`,'عطيتي الـ 40Ω كل الـ 3A. التيار يتقسم أول.']],
+  s:[S(r`وين Vth؟ بين a و b، وهذي <b>طرفي الـ 40Ω</b> بالضبط. b مو الأرضي لأن تحت فيه 10Ω.`,{hl:['r40']}),
+     S(r`التيار يتقسم بين الـ 20Ω والطريق الثاني $(10+40+10=60)$:$$i=3\cdot\frac{20}{20+60}=0.75\ \text{A}$$`,{hl:['r10','r40','rb'],add:[['a',null,2.2,.25,'r','0.75 A','u']]}),
+     S(r`$$V_{Th}=40(0.75)=30\ \text{V}$$ والتيار داخل من جهة a، فموجب.`,{hl:['r40'],add:[B(4.75,2,'30 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$40\ \Omega$`,'هذا طريق واحد بس. فيه طريق ثاني توازي معه.'],[r`$20\ \Omega$`,0],[r`$17.1\ \Omega$`,'نسيتي الـ 10Ω التحتية. الطريق من a إلى b يمر فيها.'],[r`$80\ \Omega$`,'الطريقين توازي، مو توالي.']],
+  s:[S(r`3A ← open. من a إلى b فيه طريقين: الـ 40Ω مباشرة، أو $10+20+10=40\ \Omega$.`,{hide:['is'],hl:['r10','r20','rb']}),
+     S(r`$$R_{Th}=40\parallel40=20\ \Omega$$`,{hide:['is'],hl:['r40','r10','r20','rb'],eq:{k:'th',v:'30 V',r:'20 Ω'}})]},
+ {q:r`c) $I_N$`,o:[[r`$3\ \text{A}$`,'مو كل تيار المصدر يوصل للقصر، جزء ينزل في الـ 20Ω.'],[r`$0.75\ \text{A}$`,'هذا التيار والطرف مفتوح. بعد القصر الـ 40Ω تنشال فيزيد التيار.'],[r`$600\ \text{A}$`,'ضربتي. اقسمي.'],[r`$1.5\ \text{A}$`,0]],
+  s:[S(r`القصر يشيل الـ 40Ω. التيار يتقسم بين 20 و $(10+10)=20$، يعني نص بنص:$$I_N=1.5\ \text{A}=\frac{30}{20}\ ✓$$`,{dim:['r40'],hl:['r10','rb'],add:[W(4.3,1,4.3,3),['a',null,4.65,2,'d','1.5 A','r']],eq:{k:'no',v:'1.5 A',r:'20 Ω'}})]}]},
+
+{id:'T6',g:'th',idea:'Bridge: Vth فرق جهد بين عقدتين',stmt:r`Find $V_{Th}=V_{ab}$, $R_{Th}$, and the maximum power available at a–b.`,
+ circ:[['V','v',0,4,0,0,'60 V',{side:'l'}],['R','r12',1.6,0,1.6,2,'12 Ω',{side:'l'}],['R','r24',1.6,2,1.6,4,'24 Ω',{side:'l'}],['R','r6',4,0,4,2,'6 Ω'],['R','r3',4,2,4,4,'3 Ω'],W(0,0,4,0),W(0,4,4,4),W(1.6,2,2.3,2),W(4,2,3.3,2),...D([1.6,0],[1.6,2],[1.6,4],[4,2]),['t',2.3,2,'a','u'],['t',3.3,2,'b','u']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$40\ \text{V}$`,'هذا V_a لحاله. ناقص تطرحين V_b.'],[r`$20\ \text{V}$`,0],[r`$60\ \text{V}$`,'جمعتي V_a و V_b. Vab فرق، مو مجموع.'],[r`$-20\ \text{V}$`,'عكستي الترتيب: Vab = Va − Vb.']],
+  s:[S(r`a و b مفتوحين، فكل عمود voltage divider مستقل. العمود اليسار:$$V_a=60\cdot\frac{24}{36}=40\ \text{V}$$`,{hl:['r12','r24'],add:[B(2.35,2.55,'40 V')]}),
+     S(r`العمود اليمين:$$V_b=60\cdot\frac{3}{9}=20\ \text{V}$$`,{hl:['r6','r3'],add:[B(3.3,2.55,'20 V')]}),
+     S(r`$$V_{Th}=V_a-V_b=40-20=20\ \text{V}$$`,{add:[B(2.2,2.55,'40'),B(3.4,2.55,'20')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$45\ \Omega$`,'جمعتيهم كلهم. بعد القصر، كل مقاومتين في نفس العمود توازي.'],[r`$1.6\ \Omega$`,'خليتي العمودين توازي مع بعض. من a إلى b نمر فيهم توالي.'],[r`$10\ \Omega$`,0],[r`$10.8\ \Omega$`,'جمعتي فوق مع فوق وتحت مع تحت. الصح: 12 مع 24، و 6 مع 3.']],
+  s:[S(r`نقصّر الـ 60V، فالسلك الفوقي والتحتي صاروا <b>عقدة وحدة</b>.`,{hide:['v'],add:[W(0,0,0,4)]}),
+     S(r`من a: الـ 12 والـ 24 الاثنين يوصلون لهذي العقدة = توازي: $12\parallel24=8\ \Omega$`,{hide:['v'],hl:['r12','r24'],add:[W(0,0,0,4)]}),
+     S(r`ومن العقدة إلى b: $6\parallel3=2\ \Omega$، توالي مع اللي قبل:$$R_{Th}=8+2=10\ \Omega$$`,{hide:['v'],hl:['r6','r3'],add:[W(0,0,0,4)],eq:{k:'th',v:'20 V',r:'10 Ω'}})]},
+ {q:r`c) $P_{max}$`,o:[[r`$10\ \text{W}$`,0],[r`$40\ \text{W}$`,'نسيتي الـ 4 في المقام.'],[r`$20\ \text{W}$`,'هذي القدرة الكلية. نصها يضيع في Rth.'],[r`$2.5\ \text{W}$`,'قسمتي على 4 مرتين.']],
+  s:[S(r`$$P_{max}=\frac{20^2}{4(10)}=10\ \text{W}\quad (R_L=10\ \Omega)$$`,{eq:{k:'thl',v:'20 V',r:'10 Ω',rl:'10 Ω'}})]}]},
+
+{id:'T7',sx:1.1,g:'th',idea:'Dependent current source: Rth من isc',stmt:r`Find $V_{Th}$, $i_{sc}$ and $R_{Th}$ at a–b.`,
+ circ:[['V','v',0,3,0,1,'12 V',{side:'l'}],['R','r4',0,1,1.8,1,'4 Ω'],['a',null,.9,1.42,'r','i_x','d'],['DI','g',1.8,3,1.8,1,'2i_x',{side:'r',dep:{k:'i',of:'r4',g:2}}],['R','r4b',3.5,1,3.5,3,'4 Ω'],W(1.8,1,4.5,1),W(0,3,4.5,3),...D([1.8,1],[1.8,3],[3.5,1],[3.5,3]),['t',4.5,1,'a','u'],['t',4.5,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$6\ \text{V}$`,'تجاهلتي المصدر التابع. هو يدخل 2ix للعقدة.'],[r`$9\ \text{V}$`,0],[r`$12\ \text{V}$`,'هذا المصدر كامل، والـ 4Ω فيها تيار.'],[r`$18\ \text{V}$`,'إشارة ix انعكست: ix = (12 − V)/4.']],
+  s:[S(r`نكتب المتغير التابع بدلالة جهد العقدة $V$:$$i_x=\frac{12-V}{4}$$`,{hl:['r4'],add:[B(2.6,.08,'V')]}),
+     S(r`KCL: يدخل العقدة $i_x$ و $2i_x$، ويطلع في الـ 4Ω:$$i_x+2i_x=\frac{V}{4}\Rightarrow 3\cdot\frac{12-V}{4}=\frac{V}{4}$$`,{hl:['r4','g','r4b'],add:[B(2.6,.08,'V')]}),
+     S(r`$$36-3V=V\Rightarrow V_{Th}=9\ \text{V}$$`,{add:[B(2.6,.08,'9 V')]})]},
+ {q:r`b) $i_{sc}$`,o:[[r`$3\ \text{A}$`,'هذا ix بس. المصدر التابع يضيف 2ix.'],[r`$6\ \text{A}$`,'هذا المصدر التابع بس، ناقص ix نفسه.'],[r`$2.25\ \text{A}$`,'استخدمتي قيم الدائرة المفتوحة. بعد القصر ix تتغير.'],[r`$9\ \text{A}$`,0]],
+  s:[S(r`نقصّر a-b، فـ $V=0$. الـ 4Ω اليمين انشالت، و <b>ix تنحسب من جديد</b>:$$i_x=\frac{12-0}{4}=3\ \text{A}$$`,{hl:['r4'],dim:['r4b'],add:[W(4.5,1,4.5,3)]}),
+     S(r`$$i_{sc}=i_x+2i_x=9\ \text{A}$$`,{hl:['r4','g'],dim:['r4b'],add:[W(4.5,1,4.5,3),['a',null,4.85,2,'d','9 A','r']]})]},
+ {q:r`c) $R_{Th}$`,o:[[r`$2\ \Omega$`,'طفيتي المصدر التابع. ممنوع: التابع يبقى دايم.'],[r`$8\ \Omega$`,'جمعتي المقاومتين.'],[r`$1\ \Omega$`,0],[r`$81\ \Omega$`,'ضربتي. اقسمي Vth على isc.']],
+  s:[S(r`فيه dependent source، فما نقدر نطفي ونجمع مقاومات. نستخدم:$$R_{Th}=\frac{V_{Th}}{i_{sc}}=\frac{9}{9}=1\ \Omega$$`,{hl:['g'],eq:{k:'th',v:'9 V',r:'1 Ω'}})]}]},
+
+{id:'T8',g:'th',idea:'Dependent voltage source في الطريق',stmt:r`Find $V_{Th}$, $i_{sc}$ and $R_{Th}$ at a–b.`,
+ circ:[['V','v',0,3,0,1,'20 V',{side:'l'}],['R','r1',0,1,1.6,1,'5 Ω'],['R','r2',1.6,1,1.6,3,'5 Ω',{side:'l',v:[[1.95,1.5],[1.95,2.75],[2.05,2.1,'v_x']]}],['DV','e',1.6,1,3.1,1,'2v_x',{dep:{k:'v',of:'r2',g:2}}],['R','r3',3.1,1,4.6,1,'5 Ω'],W(0,3,4.6,3),...D([1.6,1],[1.6,3]),['t',4.6,1,'a','u'],['t',4.6,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$10\ \text{V}$`,'هذا vx بس. فيه مصدر تابع بين العقدة و a.'],[r`$20\ \text{V}$`,'هذا جهد المصدر التابع لحاله، ناقص vx.'],[r`$-10\ \text{V}$`,'قطبية التابع: الـ + جهة a، فنجمع.'],[r`$30\ \text{V}$`,0]],
+  s:[S(r`a مفتوح: ما فيه تيار في المصدر التابع ولا في آخر 5Ω. فـ $v_x$ من divider:$$v_x=20\cdot\frac{5}{10}=10\ \text{V}$$`,{hl:['r1','r2'],add:[B(1.6,.08,'10 V')]}),
+     S(r`نمشي من العقدة إلى a ونزيد جهد التابع (الـ + جهة a):$$V_{Th}=v_x+2v_x=30\ \text{V}$$`,{hl:['e'],add:[B(4.4,.1,'30 V')]})]},
+ {q:r`b) $i_{sc}$`,o:[[r`$2.4\ \text{A}$`,0],[r`$6\ \text{A}$`,'استخدمتي vx = 10 حق الدائرة المفتوحة. بعد القصر vx تتغير.'],[r`$0.8\ \text{A}$`,'هذا تيار الـ 5Ω النازلة (vx/5).'],[r`$3.2\ \text{A}$`,'هذا تيار المصدر كله، جزء منه ينزل في r2.']],
+  s:[S(r`نقصّر a-b. جهد آخر 5Ω صار $v_x+2v_x=3v_x$:$$i_{sc}=\frac{3v_x}{5}$$`,{hl:['e','r3'],add:[W(4.6,1,4.6,3),['a',null,4.95,2,'d','i_{sc}','r']]}),
+     S(r`KCL عند العقدة:$$\frac{20-v_x}{5}=\frac{v_x}{5}+\frac{3v_x}{5}\Rightarrow v_x=4\ \text{V}$$`,{hl:['r1','r2','r3'],add:[W(4.6,1,4.6,3),B(1.6,.08,'4 V')]}),
+     S(r`$$i_{sc}=\frac{3(4)}{5}=2.4\ \text{A}$$`,{hl:['r3'],add:[W(4.6,1,4.6,3),['a',null,4.95,2,'d','2.4 A','r']]})]},
+ {q:r`c) $R_{Th}$`,o:[[r`$7.5\ \Omega$`,'طفيتي المصدر التابع. لازم يبقى.'],[r`$12.5\ \Omega$`,0],[r`$5\ \Omega$`,'هذي آخر مقاومة بس.'],[r`$72\ \Omega$`,'ضربتي. اقسمي.']],
+  s:[S(r`$$R_{Th}=\frac{30}{2.4}=12.5\ \Omega$$ لاحظي إنها أكبر من $5+2.5=7.5$ اللي تطلع لو طفيتي التابع بالغلط.`,{eq:{k:'th',v:'30 V',r:'12.5 Ω'}})]}]},
+
+{id:'T9',g:'th',idea:'بدون مصدر مستقل: test source',stmt:r`Find the Thévenin equivalent at a–b. The circuit has only a dependent source.`,
+ circ:[['R','r6',0,1,0,3,'6 Ω',{side:'l'}],['a',null,.35,1.5,'d','i_x','r'],['DI','g',1.6,1,1.6,3,'2i_x',{side:'r',dep:{k:'i',of:'r6',g:2}}],['R','r6b',3.2,1,3.2,3,'6 Ω'],['R','r25',3.2,1,4.8,1,'2.5 Ω'],W(0,1,3.2,1),W(0,3,4.8,3),...D([1.6,1],[1.6,3],[3.2,1],[3.2,3]),['t',4.8,1,'a','u'],['t',4.8,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`Cannot be found`,'ينعرف: بدون مصدر مستقل كل شي صفر.'],[r`$1\ \text{V}$`,'هذي قيمة نفرضها لمصدر الاختبار، مو Vth.'],[r`$0\ \text{V}$`,0],[r`$2i_x$`,'التابع ما يشتغل إلا لو فيه مصدر مستقل يحركه.']],
+  s:[S(r`ما فيه مصدر مستقل يحرك الدائرة، فـ $i_x=0$، والتابع $2i_x=0$:$$V_{Th}=0$$ و $i_{sc}=0$ بعد، فما ينفع $V_{Th}/i_{sc}$ (صفر على صفر).`,{hl:['g']})]},
+ {q:r`b) $R_{Th}$ (apply a test current $i_T=1$ A)`,o:[[r`$5.5\ \Omega$`,'تجاهلتي المصدر التابع: 2.5 + 6∥6.'],[r`$1.5\ \Omega$`,'ناقصها الـ 2.5Ω اللي على الطرف.'],[r`$8.5\ \Omega$`,'الـ 6 والـ 6 والتابع كلهم توازي على نفس العقدة.'],[r`$4\ \Omega$`,0]],
+  s:[S(r`نحط مصدر اختبار $i_T=1$ A يدخل من a، ونحسب $V_T$.`,{add:[W(4.8,1,5.6,1),W(4.8,3,5.6,3),['I','it',5.6,3,5.6,1,'1 A',{side:'r'}]]}),
+     S(r`KCL عند العقدة $V$، و $i_x=V/6$:$$1=\frac{V}{6}+2\cdot\frac{V}{6}+\frac{V}{6}=\frac{4V}{6}\Rightarrow V=1.5\ \text{V}$$`,{hl:['r6','g','r6b'],add:[W(4.8,1,5.6,1),W(4.8,3,5.6,3),['I','it',5.6,3,5.6,1,'1 A',{side:'r'}],B(2.4,.08,'V = 1.5 V')]}),
+     S(r`نضيف هبوط الـ 2.5Ω:$$V_T=1.5+2.5(1)=4\ \text{V}\Rightarrow R_{Th}=\frac{V_T}{i_T}=4\ \Omega$$`,{hl:['r25'],add:[W(4.8,1,5.6,1),W(4.8,3,5.6,3),['I','it',5.6,3,5.6,1,'1 A',{side:'r'}],B(4.8,.1,'4 V')]})]}]},
+
+{id:'T10',g:'th',idea:'ثفنن من قياسات',stmt:r`The open-circuit voltage at a–b is 24 V. When a $4\ \Omega$ resistor is connected, $v_{ab}$ drops to 16 V. Find $R_{Th}$, the current in a $6\ \Omega$ load, and $P_{max}$.`,
+ circ:[['box',null,0,.4,2.4,3.6,'Linear circuit'],W(2.4,1,4.4,1),W(2.4,3,4.4,3),['t',3.2,1,'a','u'],['t',3.2,3,'b','d'],['R','rl',4.4,1,4.4,3,'R']],
+ parts:[
+ {q:r`a) $R_{Th}$`,o:[[r`$2\ \Omega$`,0],[r`$4\ \Omega$`,'هذا الحمل نفسه. لو كان Rth = 4 كان الجهد نزل للنص (12).'],[r`$6\ \Omega$`,'هذي Rth + الحمل (24/4). اطرحي الـ 4.'],[r`$8\ \Omega$`,'هذا فرق الجهد 24 − 16 بالفولت. اقسميه على التيار.']],
+  s:[S(r`الدائرة مفتوحة = ما فيه تيار، فـ $V_{Th}=24$ V مباشرة.`,{hide:['rl'],eq:{k:'th',v:'24 V',r:'R_{Th}'}}),
+     S(r`مع الـ 4Ω: التيار $i=16/4=4$ A، والباقي من الجهد ضاع في $R_{Th}$:$$R_{Th}=\frac{24-16}{4}=2\ \Omega$$`,{hl:['rl'],eq:{k:'thl',v:'24 V',r:'2 Ω',rl:'4 Ω'}})]},
+ {q:r`b) Current in $6\ \Omega$`,o:[[r`$4\ \text{A}$`,'هذا مع حمل 4Ω، أو نسيتي Rth.'],[r`$12\ \text{A}$`,'هذا تيار القصر.'],[r`$3\ \text{A}$`,0],[r`$2.67\ \text{A}$`,'استخدمتي 16V. هذا الجهد مع حمل الـ 4Ω بس.']],
+  s:[S(r`$$i=\frac{24}{2+6}=3\ \text{A}$$`,{hl:['rl'],eq:{k:'thl',v:'24 V',r:'2 Ω',rl:'6 Ω'}})]},
+ {q:r`c) $P_{max}$`,o:[[r`$288\ \text{W}$`,'نسيتي الـ 4 في المقام.'],[r`$72\ \text{W}$`,0],[r`$64\ \text{W}$`,'هذي القدرة عند 4Ω. الأقصى عند 2Ω.'],[r`$54\ \text{W}$`,'هذي القدرة عند 6Ω. الأقصى عند RL = Rth.']],
+  s:[S(r`$$P_{max}=\frac{24^2}{4(2)}=72\ \text{W}\quad(R_L=2\ \Omega)$$`,{eq:{k:'thl',v:'24 V',r:'2 Ω',rl:'2 Ω'}})]}]},
+
+{id:'T11',g:'th',nb:1,idea:'مصدر تيار فوق مقاومة (توازي معها)',stmt:r`Find $V_{Th}$, $R_{Th}$ and $I_N$ at a–b. The 2 A source is connected in parallel with the $4\ \Omega$ resistor.`,
+ circ:[['V','v',0,3,0,1,'30 V',{side:'l'}],['R','r6',0,1,1.6,1,'6 Ω'],['R','r12',1.6,1,1.6,3,'12 Ω'],['R','r4',1.6,1,3.4,1,'4 Ω',{side:'d',off:.25}],W(1.6,1,1.6,-.1),['I','is',1.6,-.1,3.4,-.1,'2 A'],W(3.4,-.1,3.4,1),W(3.4,1,4.4,1),W(0,3,4.4,3),...D([1.6,1],[1.6,3],[3.4,1]),['t',4.4,1,'a','u'],['t',4.4,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$20\ \text{V}$`,'هذا جهد العقدة X. الـ 4Ω عليها جهد لأن تيار المصدر يلف فيها.'],[r`$28\ \text{V}$`,0],[r`$12\ \text{V}$`,'عكستي إشارة الـ 4Ω. تيارها راجع من a إلى X، فـ a أعلى.'],[r`$36\ \text{V}$`,'حسبتي كأن الـ 2A تدخل من الأرضي. هنا هي تطلع من X وترجع لها، فما تغير جهد X.']],
+  s:[S(r`a مفتوح، فتيار المصدر ما له طريق إلا الـ 4Ω: يطلع من X فوق، ويرجع لها من تحت. حلقة صغيرة لحالها.`,{hl:['is','r4'],add:[B(1.6,-.65,'X')]}),
+     S(r`يعني X ما داخلها تيار زيادة، وجهدها divider عادي:$$V_X=30\cdot\frac{12}{18}=20\ \text{V}$$`,{hl:['r6','r12'],add:[B(1.6,-.65,'20 V')]}),
+     S(r`الـ 2A ترجع من a إلى X في الـ 4Ω، فجهة a أعلى:$$V_{Th}=20+4(2)=28\ \text{V}$$`,{hl:['r4'],add:[B(1.6,-.65,'20 V'),B(3.4,-.65,'28 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$8\ \Omega$`,0],[r`$4\ \Omega$`,'نسيتي الـ 4Ω. مصدر التيار المطفي open، فما يقصّرها.'],[r`$22\ \Omega$`,'الـ 6 والـ 12 توازي بعد ما يصير مصدر الجهد short.'],[r`$16\ \Omega$`,'شلتي الـ 6Ω. مصدر الجهد يصير سلك، مو قطع.']],
+  s:[S(r`الـ 30V ← short، والـ 2A ← open:$$R_{Th}=4+(6\parallel12)=4+4=8\ \Omega$$`,{hide:['v','is'],hl:['r4','r6','r12'],add:[W(0,1,0,3)],eq:{k:'th',v:'28 V',r:'8 Ω'}})]},
+ {q:r`c) $I_N$`,o:[[r`$2\ \text{A}$`,'هذا المصدر بس. الـ 30V بعد يعطي تيار.'],[r`$5\ \text{A}$`,'هذا تيار الـ 6Ω لو قصّرتي عقدة X. القصر عند a، وبينهم الـ 4Ω.'],[r`$3.5\ \text{A}$`,0],[r`$224\ \text{A}$`,'ضربتي بدل ما تقسمين.']],
+  s:[S(r`$$I_N=\frac{V_{Th}}{R_{Th}}=\frac{28}{8}=3.5\ \text{A}$$`,{eq:{k:'no',v:'3.5 A',r:'8 Ω'}})]}]},
+
+{id:'T12',sx:1.12,g:'th',nb:1,idea:'المقاومة في النص بين دائرتين',stmt:r`Use Thévenin's theorem at a–b to find the current $i$ (from a to b) in the middle $3\ \Omega$ resistor.`,
+ circ:[['V','v',0,3,0,1,'24 V',{side:'l'}],['R','r6',0,1,1.5,1,'6 Ω'],['R','r12',1.5,1,1.5,3,'12 Ω'],['R','rm',1.5,1,3.6,1,'3 Ω'],['a',null,2.55,1.42,'r','i','d'],['R','r3',3.6,1,3.6,3,'3 Ω',{side:'l'}],['I','is',4.8,3,4.8,1,'2 A',{side:'r'}],W(3.6,1,4.8,1),W(0,3,4.8,3),...D([1.5,3],[3.6,3]),['t',1.5,1,'a','u'],['t',3.6,1,'b','u']],
+ parts:[
+ {q:r`a) $V_{Th}=V_{ab}$`,o:[[r`$16\ \text{V}$`,'هذا جهد a لحاله. b مو على الأرضي.'],[r`$22\ \text{V}$`,'جمعتي. Vab فرق: Va − Vb.'],[r`$6\ \text{V}$`,'هذا جهد b لحاله.'],[r`$10\ \text{V}$`,0]],
+  s:[S(r`نشيل الـ 3Ω الوسطى. الدائرة انقسمت جهتين ما بينهم إلا السلك التحتي، فكل جهة تنحل لحالها.`,{hide:['rm']}),
+     S(r`اليسار: $V_a=24\cdot\frac{12}{18}=16$ V. واليمين: $V_b=2(3)=6$ V`,{hide:['rm'],hl:['r12','r3'],add:[B(1.5,.15,'16 V'),B(3.6,.15,'6 V')]}),
+     S(r`$$V_{Th}=V_a-V_b=16-6=10\ \text{V}$$`,{hide:['rm'],add:[B(1.5,.15,'16 V'),B(3.6,.15,'6 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$1.71\ \Omega$`,'خليتي الجهتين توازي. الطريق من a إلى b يمر فيهم توالي.'],[r`$7\ \Omega$`,0],[r`$4\ \Omega$`,'هذي جهة اليسار بس.'],[r`$21\ \Omega$`,'الـ 6 والـ 12 توازي بعد القصر.']],
+  s:[S(r`الـ 24V ← short، والـ 2A ← open. من a ننزل للأرضي: $6\parallel12=4\ \Omega$، ومن الأرضي نطلع لـ b: $3\ \Omega$$$R_{Th}=4+3=7\ \Omega$$`,{hide:['rm','v','is'],hl:['r6','r12','r3'],add:[W(0,1,0,3)],eq:{k:'th',v:'10 V',r:'7 Ω'}})]},
+ {q:r`c) $i$`,o:[[r`$1\ \text{A}$`,0],[r`$1.43\ \text{A}$`,'نسيتي ترجعين الـ 3Ω الوسطى: 10 ÷ (7 + 3).'],[r`$3.33\ \text{A}$`,'نسيتي RTh وقسمتي على 3 بس.'],[r`$-1\ \text{A}$`,'a أعلى من b، فالتيار من a إلى b موجب.']],
+  s:[S(r`نرجع الـ 3Ω على المكافئ:$$i=\frac{10}{7+3}=1\ \text{A}$$`,{hl:['rm'],eq:{k:'thl',v:'10 V',r:'7 Ω',rl:'3 Ω'}})]}]},
+
+{id:'T13',g:'th',nb:1,idea:'نفس الدائرة، أطراف مختلفة',stmt:r`For the same circuit, find the Thévenin equivalent (i) at terminals a–b, (ii) at terminals b–c.`,
+ circ:[['V','v',0,4,0,0,'32 V',{side:'l'}],['R','r1',0,0,1.8,0,'4 Ω'],['R','r8',1.8,0,1.8,2,'8 Ω'],['R','r4',1.8,2,1.8,4,'4 Ω'],W(1.8,0,3.3,0),W(1.8,2,3.3,2),W(0,4,3.3,4),...D([1.8,0],[1.8,2],[1.8,4]),['t',3.3,0,'a','r'],['t',3.3,2,'b','r'],['t',3.3,4,'c','r']],
+ parts:[
+ {q:r`a) $V_{ab}$ and $V_{bc}$`,o:[[r`$24\ \text{V},\ 8\ \text{V}$`,'24 هو جهد a بالنسبة لـ c. المطلوب بين a و b بس.'],[r`$8\ \text{V},\ 16\ \text{V}$`,'عكستيهم. a–b على الـ 8Ω، وهي الأكبر.'],[r`$16\ \text{V},\ 8\ \text{V}$`,0],[r`$16\ \text{V},\ 24\ \text{V}$`,'b–c على الـ 4Ω بس.']],
+  s:[S(r`الأطراف كلها مفتوحة، فحلقة وحدة:$$i=\frac{32}{4+8+4}=2\ \text{A}$$`,{hl:['v','r1','r8','r4']}),
+     S(r`a–b هم طرفي الـ 8Ω: $V_{ab}=2(8)=16$ V`,{hl:['r8'],add:[B(3.3,1,'16 V')]}),
+     S(r`b–c هم طرفي الـ 4Ω: $V_{bc}=2(4)=8$ V`,{hl:['r4'],add:[B(3.3,3,'8 V')]})]},
+ {q:r`b) $R_{Th}$ at a–b`,o:[[r`$8\ \Omega$`,'فيه طريق ثاني من a إلى b عن طريق المصدر المقصور.'],[r`$2\ \Omega$`,'الـ 4 والـ 4 توالي في الطريق الثاني، مو توازي.'],[r`$16\ \Omega$`,'الطريقين توازي، مو توالي.'],[r`$4\ \Omega$`,0]],
+  s:[S(r`نقصّر المصدر. من a إلى b طريقين: الـ 8Ω، أو $4+4$ من ورا:$$R_{ab}=8\parallel(4+4)=4\ \Omega$$`,{hide:['v'],hl:['r8','r1','r4'],add:[W(0,0,0,4)],eq:{k:'th',v:'16 V',r:'4 Ω'}})]},
+ {q:r`c) $R_{Th}$ at b–c`,o:[[r`$4\ \Omega$`,'هذي قيمة a–b، أو نسيتي الطريق الثاني. RTh تتغير مع الأطراف.'],[r`$3\ \Omega$`,0],[r`$12\ \Omega$`,'هذا الطريق الثاني لحاله. باقي توازي مع الـ 4Ω.'],[r`$2.67\ \Omega$`,'نسيتي الـ 4Ω الفوقية: الطريق الثاني 8 + 4.']],
+  s:[S(r`من b إلى c: الـ 4Ω مباشرة، أو $8+4=12$ عن طريق المصدر المقصور:$$R_{bc}=4\parallel12=3\ \Omega$$ نفس الدائرة، بس المكافئ تغير لأن الأطراف تغيرت.`,{hide:['v'],hl:['r4','r8','r1'],add:[W(0,0,0,4)],eq:{k:'th',v:'8 V',r:'3 Ω',cap:'مكافئ b–c'}})]}]},
+
+{id:'T14',g:'th',nb:1,idea:'نموذج الترانزستور: جزئين والتابع يربطهم',stmt:r`Find $V_{Th}$, $R_{Th}$ and $I_N$ at a–b. The dependent source on the right is controlled by $i_o$ on the left.`,
+ circ:[['V','v',0,3,0,1,'10 V',{side:'l'}],['R','r5',0,1,1.6,1,'5 kΩ'],W(1.6,1,1.6,3),['a',null,1.9,2,'d','i_o','r'],['DI','g',3,1,3,3,'15i_o',{side:'r',dep:{k:'i',of:'r5',g:15}}],['R','r1',4.5,1,4.5,3,'1 kΩ'],W(3,1,5.5,1),W(0,3,5.5,3),...D([1.6,3],[3,3],[4.5,1],[4.5,3]),['t',5.5,1,'a','u'],['t',5.5,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$30\ \text{V}$`,'المقدار صح. بس المصدر التابع نازل، فالتيار يطلع في الـ 1k من تحت لفوق.'],[r`$-2\ \text{V}$`,'نسيتي الـ 15.'],[r`$-30\ \text{V}$`,0],[r`$0\ \text{V}$`,'فيه مصدر مستقل على اليسار يعطي io، فالتابع شغال.']],
+  s:[S(r`نبدأ من الجهة اللي فيها المصدر المستقل:$$i_o=\frac{10}{5k}=2\ \text{mA}$$`,{hl:['v','r5']}),
+     S(r`التابع ينزّل $15i_o=30$ mA. a مفتوح، فكل التيار يجي من الـ 1k <b>طالع لفوق</b>:$$V_{Th}=-30m\times1k=-30\ \text{V}$$`,{hl:['g','r1'],add:[B(5.5,.1,'−30 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$1\ \text{k}\Omega$`,0],[r`$6\ \text{k}\Omega$`,'الـ 5k في الجهة الثانية. ما فيه طريق للتيار بينهم.'],[r`$0.83\ \text{k}\Omega$`,'خليتي الـ 5k توازي. هي مو موصولة على a.'],[r`$16\ \text{k}\Omega$`,'التابع هنا ما يكبّر المقاومة، لأن io ما تتأثر بجهد a.']],
+  s:[S(r`نطفي الـ 10V: يصير $i_o=0$، فالتابع لحاله صار صفر (open). ما طفيناه إحنا، تياره المتحكم اختفى.`,{hide:['v'],dim:['g'],add:[W(0,1,0,3)]}),
+     S(r`من a نشوف الـ 1k بس: $R_{Th}=1\ \text{k}\Omega$`,{hide:['v'],dim:['g','r5'],hl:['r1'],add:[W(0,1,0,3)],eq:{k:'th',v:'−30 V',r:'1 kΩ'}})]},
+ {q:r`c) $I_N$`,o:[[r`$30\ \text{mA}$`,'الإشارة: Vth سالب، فـ IN سالب.'],[r`$-30\ \text{mA}$`,0],[r`$-2\ \text{mA}$`,'هذا io. تيار القصر هو 15io.'],[r`$-30\ \text{A}$`,'الوحدة: فولت على كيلو أوم = ملي أمبير.']],
+  s:[S(r`$$I_N=\frac{-30}{1k}=-30\ \text{mA}$$ السالب معناه إن التيار في القصر من b إلى a.`,{eq:{k:'no',v:'−30 mA',r:'1 kΩ'}})]}]},
+{id:'T15',g:'th',nb:2,idea:'مقاومة جسر من المصدر إلى a (KCL عند عقدتين)',stmt:r`Find $V_{Th}$, $R_{Th}$ and the short-circuit current at a–b.`,
+ circ:[['V','v',0,3,0,1,'48 V',{side:'l'}],W(0,1,0,-.1),['R','r8',0,-.1,3.6,-.1,'8 Ω'],W(3.6,-.1,3.6,1),['R','r6',0,1,1.8,1,'6 Ω',{off:.32}],['R','r12',1.8,1,1.8,3,'12 Ω'],['R','r4',1.8,1,3.6,1,'4 Ω',{off:.32}],W(3.6,1,4.6,1),W(0,3,4.6,3),...D([0,1],[1.8,1],[1.8,3],[3.6,1]),['t',4.6,1,'a','u'],['t',4.6,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$32\ \text{V}$`,'هذا جهد الـ divider بين 6 و 12 كأن الـ 8Ω والـ 4Ω مو موجودين. هنا فيه تيار يمر فيهم.'],[r`$36\ \text{V}$`,'هذا جهد العقدة X، مو a.'],[r`$40\ \text{V}$`,0],[r`$48\ \text{V}$`,'الـ 8Ω يمر فيها تيار، فـ a أقل من المصدر.']],
+  s:[S(r`a مفتوح، بس الـ 4Ω <b>فيها تيار</b>: يجي من الـ 8Ω فوق. فما نقدر نتجاهلها. عندنا عقدتين مجهولة: X و a.`,{hl:['r8','r4'],add:[B(1.8,1.75,'X')]}),
+     S(r`KCL عند X (نضرب في 12):$$\frac{V_X-48}{6}+\frac{V_X}{12}+\frac{V_X-V_a}{4}=0\Rightarrow 6V_X-3V_a=96$$`,{hl:['r6','r12','r4'],add:[B(1.8,1.75,'X')]}),
+     S(r`KCL عند a (نضرب في 8):$$\frac{V_a-48}{8}+\frac{V_a-V_X}{4}=0\Rightarrow 3V_a-2V_X=48$$`,{hl:['r8','r4'],add:[B(4.6,.1,'V_a')]}),
+     S(r`نجمع المعادلتين: $4V_X=144\Rightarrow V_X=36$ V، ومنها:$$V_{Th}=V_a=\frac{48+72}{3}=40\ \text{V}$$`,{add:[B(1.8,1.75,'36 V'),B(4.6,.1,'40 V')]})]},
+ {q:r`b) $R_{Th}$`,o:[[r`$8\ \Omega$`,'نسيتي طريق الـ 8Ω الفوقية. هي توازي مع هذا الطريق.'],[r`$4\ \Omega$`,0],[r`$16\ \Omega$`,'الطريقين توازي، مو توالي.'],[r`$2.67\ \Omega$`,'خليتي الـ 4Ω والـ 8Ω توازي. الـ 4Ω توالي مع (6∥12) أول.']],
+  s:[S(r`المصدر ← short، فطرف الـ 6Ω وطرف الـ 8Ω اليسار صاروا على الأرضي.`,{hide:['v'],add:[W(0,1,0,3)]}),
+     S(r`الطريق الأول من a: $4+(6\parallel12)=8\ \Omega$. والثاني: الـ 8Ω الفوقية مباشرة:$$R_{Th}=8\parallel8=4\ \Omega$$`,{hide:['v'],hl:['r8','r4','r6','r12'],add:[W(0,1,0,3)],eq:{k:'th',v:'40 V',r:'4 Ω'}})]},
+ {q:r`c) $i_{sc}$`,o:[[r`$6\ \text{A}$`,'هذا تيار الـ 8Ω بس. الـ 4Ω بعد تعطي 4A.'],[r`$4\ \text{A}$`,'هذا تيار الـ 4Ω بس. الـ 8Ω تعطي 6A.'],[r`$12\ \text{A}$`,'هذا الجهد 48 ÷ 4. استخدمي Vth مو جهد المصدر.'],[r`$10\ \text{A}$`,0]],
+  s:[S(r`نقصّر a-b. الـ 8Ω صارت مباشرة على المصدر: $48/8=6$ A`,{hl:['r8'],add:[W(4.6,1,4.6,3)]}),
+     S(r`وعند X مع $V_a=0$: $6V_X=96\Rightarrow V_X=16$ V، فتيار الـ 4Ω $=4$ A$$i_{sc}=6+4=10\ \text{A}=\frac{40}{4}\ ✓$$`,{hl:['r8','r4'],add:[W(4.6,1,4.6,3),B(1.8,1.75,'16 V'),['a',null,4.95,2,'d','10 A','r']]})]}]},
+
+{id:'T16',g:'th',nb:2,idea:'Dependent voltage source بين عقدتين، وتوازي معه مقاومة',stmt:r`Find $V_{Th}$, $i_{sc}$ and $R_{Th}$ at a–b.`,
+ circ:[['I','is',0,3,0,1,'8 A',{side:'l'}],W(0,1,1.4,1),['R','r4',1.4,1,1.4,3,'4 Ω',{side:'l',off:.25,v:[[1.72,1.5],[1.72,2.75],[1.85,2.1,'V_x']]}],W(1.4,1,1.4,-.1),['DV','e',1.4,-.1,3.1,-.1,'V_x',{dep:{k:'v',of:'r4',g:1}}],W(3.1,-.1,3.1,1),['R','r2',1.4,1,3.1,1,'2 Ω',{off:.32}],['R','r8',3.1,1,3.1,3,'8 Ω',{side:'l',off:.25}],['R','rs',3.1,1,4.8,1,'4 Ω'],W(0,3,4.8,3),...D([1.4,1],[1.4,3],[3.1,1],[3.1,3]),['t',4.8,1,'a','u'],['t',4.8,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$16\ \text{V}$`,'هذا Vx (العقدة A). بينها وبين B مصدر تابع يزيد Vx ثانية.'],[r`$32\ \text{V}$`,0],[r`$21.3\ \text{V}$`,'طفيتي التابع (صار سلك)، فحسبتي 8 × (4∥8). التابع لازم يبقى.'],[r`$64\ \text{V}$`,'هذا 8 × 8. مو كل التيار يمر في الـ 8Ω.']],
+  s:[S(r`عقدتين: A (فوق الـ 4Ω، جهدها $V_x$) و B (فوق الـ 8Ω). a مفتوح، فآخر 4Ω بدون تيار و $V_{Th}=V_B$.`,{hl:['r4','r8'],add:[B(1.0,.1,'A'),B(3.5,.1,'B')]}),
+     S(r`المصدر التابع يربطهم، والـ + جهة B:$$V_B=V_A+V_x=2V_A$$`,{hl:['e'],add:[B(1.0,.1,'A'),B(3.5,.1,'B')]}),
+     S(r`تيار التابع مجهول، نسميه $i_s$ (من A إلى B):$$A:\ 8=\frac{V_A}{4}+\frac{V_A-V_B}{2}+i_s$$ $$B:\ i_s+\frac{V_A-V_B}{2}=\frac{V_B}{8}$$`,{hl:['is','r4','r2','r8','e'],add:[B(1.0,.1,'A'),B(3.5,.1,'B')]}),
+     S(r`نعوض الثانية في الأولى: $i_s$ والـ 2Ω يروحون:$$8=\frac{V_A}{4}+\frac{V_B}{8}=\frac{V_A}{2}\Rightarrow V_A=16,\quad V_{Th}=V_B=32\ \text{V}$$`,{hl:['is','r4','r8'],add:[B(1.0,.1,'16 V'),B(3.6,.1,'32 V')]})]},
+ {q:r`b) $i_{sc}$`,o:[[r`$8\ \text{A}$`,'مو كل تيار المصدر يوصل للقصر.'],[r`$2\ \text{A}$`,'هذا تيار الـ 8Ω (16/8)، أو تيار الـ 4Ω الأولى.'],[r`$4.8\ \text{A}$`,'استخدمتي Rth = 6.67 اللي تطلع لو طفيتي التابع.'],[r`$4\ \text{A}$`,0]],
+  s:[S(r`نقصّر a-b، فآخر 4Ω صارت من B للأرضي. نفس الطريقة بس نزيد تيارها:$$8=\frac{V_A}{4}+\frac{V_B}{8}+\frac{V_B}{4}$$`,{hl:['r4','r8','rs'],add:[W(4.8,1,4.8,3)]}),
+     S(r`ومع $V_B=2V_A$: $8=V_A$، يعني $V_B=16$ V$$i_{sc}=\frac{16}{4}=4\ \text{A}$$`,{hl:['rs'],add:[W(4.8,1,4.8,3),B(3.5,.1,'16 V'),['a',null,5.15,2,'d','4 A','r']]})]},
+ {q:r`c) $R_{Th}$`,o:[[r`$8\ \Omega$`,0],[r`$6.67\ \Omega$`,'طفيتي التابع وجمعتي المقاومات: 4 + 4∥8. ممنوع مع dependent.'],[r`$4\ \Omega$`,'هذي آخر مقاومة بس.'],[r`$128\ \Omega$`,'ضربتي. اقسمي.']],
+  s:[S(r`$$R_{Th}=\frac{V_{Th}}{i_{sc}}=\frac{32}{4}=8\ \Omega$$`,{eq:{k:'th',v:'32 V',r:'8 Ω'}})]}]},
+
+{id:'T17',g:'th',nb:2,idea:'أقصى قدرة، والتابع فوق مقاومة ويتحكم فيه تيار ثاني',stmt:r`Find $R_L$ for maximum power transfer at a–b, and the maximum power.`,
+ circ:[['V','v',0,3,0,1,'40 V',{side:'l'}],['R','r1',0,1,1.5,1,'4 Ω'],['R','r2',1.5,1,1.5,3,'4 Ω',{side:'l',off:.25}],['a',null,1.85,2.5,'d','i_d','r'],W(1.5,1,1.5,-.1),['DI','g',1.5,-.1,3.2,-.1,'4i_d',{dep:{k:'i',of:'r2',g:4}}],W(3.2,-.1,3.2,1),['R','r3',1.5,1,3.2,1,'2 Ω',{off:.32}],['R','r4',3.2,1,3.2,3,'2 Ω',{side:'l',off:.25}],W(3.2,1,4.4,1),W(0,3,4.4,3),...D([1.5,1],[1.5,3],[3.2,1],[3.2,3]),['t',4.4,1,'a','u'],['t',4.4,3,'b','d']],
+ parts:[
+ {q:r`a) $V_{Th}$`,o:[[r`$8\ \text{V}$`,'هذا جهد العقدة X، مو a.'],[r`$6.67\ \text{V}$`,'تجاهلتي المصدر التابع. هو يدخل 4id للعقدة a.'],[r`$12\ \text{V}$`,0],[r`$16\ \text{V}$`,'هذا 4id × 2 بس. فيه بعد تيار الـ 2Ω الوسطى.']],
+  s:[S(r`المتغير المتحكم بدلالة العقدة X:$$i_d=\frac{V_X}{4}\Rightarrow 4i_d=V_X$$`,{hl:['r2','g'],add:[B(1.1,.1,'X')]}),
+     S(r`KCL عند a (التابع <b>داخل</b> لـ a):$$\frac{V_a-V_X}{2}+\frac{V_a}{2}-V_X=0\Rightarrow V_a=1.5V_X$$`,{hl:['r3','r4','g'],add:[B(1.1,.1,'X'),B(4.4,.1,'V_a')]}),
+     S(r`KCL عند X (التابع <b>طالع</b> منها):$$\frac{V_X-40}{4}+\frac{V_X}{4}+\frac{V_X-V_a}{2}+V_X=0$$ $$1.25V_X=10\Rightarrow V_X=8,\quad V_{Th}=12\ \text{V}$$`,{hl:['r1','r2','r3','g'],add:[B(1.1,.1,'8 V'),B(4.4,.1,'12 V')]})]},
+ {q:r`b) $R_L$ for maximum power`,o:[[r`$1.33\ \Omega$`,'طفيتي التابع: 2 ∥ (2 + 4∥4). لازم isc.'],[r`$1.6\ \Omega$`,0],[r`$7.5\ \Omega$`,'هذا رقم isc بالأمبير. اقسمي Vth عليه.'],[r`$2\ \Omega$`,'هذي الـ 2Ω اللي على الطرف بس.']],
+  s:[S(r`فيه تابع، فنحسب $i_{sc}$. نقصّر a-b ($V_a=0$)، و KCL عند X:$$\frac{V_X-40}{4}+\frac{V_X}{4}+\frac{V_X}{2}+V_X=0\Rightarrow V_X=5\ \text{V}$$`,{hl:['r1','r2','r3','g'],dim:['r4'],add:[W(4.4,1,4.4,3),B(1.1,.1,'5 V')]}),
+     S(r`$$i_{sc}=\frac{5}{2}+5=7.5\ \text{A},\qquad R_L=R_{Th}=\frac{12}{7.5}=1.6\ \Omega$$`,{hl:['r3','g'],dim:['r4'],add:[W(4.4,1,4.4,3),['a',null,4.75,2,'d','7.5 A','r']]})]},
+ {q:r`c) $P_{max}$`,o:[[r`$90\ \text{W}$`,'نسيتي الـ 4 في المقام.'],[r`$45\ \text{W}$`,'قسمتي على 2Rth.'],[r`$1.88\ \text{W}$`,'نسيتي تربيع Vth.'],[r`$22.5\ \text{W}$`,0]],
+  s:[S(r`$$P_{max}=\frac{V_{Th}^2}{4R_{Th}}=\frac{144}{6.4}=22.5\ \text{W}$$`,{eq:{k:'thl',v:'12 V',r:'1.6 Ω',rl:'1.6 Ω'}})]}]},
+/* ================= NATURAL ================= */
+{id:'N1',g:'nat',idea:'RL: المفتاح يفتح، والملف كان يقصّر اللي بعده',stmt:r`The switch has been closed for a long time and opens at $t=0$. $i_L$ is directed downward. Find $i_L(t)$, $i_x(t)$, and the time when $i_L=1$ A.`,
+ circ:[['V','v',0,3,0,1,'36 V',{side:'l'}],['R','r6',0,1,1.6,1,'6 Ω'],['sw','s',1.6,1,2.8,1,'t = 0',{open:false}],['L','l',2.8,1,2.8,3,'0.5 H',{side:'l',off:.35}],['a',null,3.1,2.6,'d','i_L','r'],['R','r2',2.8,1,4.4,1,'2 Ω'],['R','r12',4.4,1,4.4,3,'12 Ω',{side:'l'}],['R','r4',5.6,1,5.6,3,'4 Ω'],['a',null,5.2,2.6,'d','i_x','l'],W(4.4,1,5.6,1),W(0,3,5.6,3),...D([2.8,1],[2.8,3],[4.4,1],[4.4,3])],
+ parts:[
+ {q:r`a) $i_L(0)$`,o:[[r`$3.27\ \text{A}$`,'حسبتي الـ 2 والـ 12 والـ 4 مع الـ 6. الملف short يقصّرهم كلهم.'],[r`$0\ \text{A}$`,'الصفر قيمة ix قبل التبديل. الملف فيه كل التيار.'],[r`$6\ \text{A}$`,0],[r`$36\ \text{A}$`,'نسيتي القسمة على 6Ω.']],
+  s:[S(r`قبل t=0، من زمان: الملف = <b>سلك</b>. السلك بين العقدة والأرضي يقصّر كل اللي على يمينه.`,{hide:['l'],dim:['r2','r12','r4'],add:[W(2.8,1,2.8,3)]}),
+     S(r`كل التيار ينزل فيه:$$i_L(0^-)=\frac{36}{6}=6\ \text{A}=i_L(0^+)$$`,{hide:['l'],hl:['r6'],dim:['r2','r12','r4'],add:[W(2.8,1,2.8,3),['a',null,2.45,2,'d','6 A','l']]})]},
+ {q:r`b) $\tau$ and $i_L(t)$`,o:[[r`$6e^{-10t}\ \text{A}$`,0],[r`$6e^{-0.1t}\ \text{A}$`,'حطيتي τ نفسها في الأس. الأس = t/τ = 10t.'],[r`$6e^{-22t}\ \text{A}$`,'دخلتي الـ 6Ω. انفصلت مع المصدر لما فتح المفتاح.'],[r`$6e^{-36t}\ \text{A}$`,'الـ 12 والـ 4 توازي، مو توالي.']],
+  s:[S(r`بعد t=0: المفتاح مفتوح، فالمصدر والـ 6Ω برا. من أطراف الملف:$$R_{eq}=2+(12\parallel4)=2+3=5\ \Omega$$`,{sw:{s:true},dim:['v','r6'],hl:['r2','r12','r4']}),
+     S(r`$$\tau=\frac{L}{R_{eq}}=\frac{0.5}{5}=0.1\ \text{s}\Rightarrow i_L=6e^{-10t}\ \text{A}$$`,{sw:{s:true},dim:['v','r6'],hl:['l'],eq:{k:'gr',a:6,b:0,u:'A',y:'i_L',tau:'0.1 s'}})]},
+ {q:r`c) $i_x(t)$`,o:[[r`$4.5e^{-10t}\ \text{A}$`,'المقدار صح، بس التيار الحقيقي طالع لفوق وسهم ix نازل.'],[r`$-1.5e^{-10t}\ \text{A}$`,'هذا تيار الـ 12Ω. في الـ divider نحط المقاومة الثانية فوق.'],[r`$-6e^{-10t}\ \text{A}$`,'التيار يتقسم بين الـ 12 والـ 4.'],[r`$-4.5e^{-10t}\ \text{A}$`,0]],
+  s:[S(r`الملف يدفع التيار لتحت، فيلف ويرجع <b>لفوق</b> في الـ 12 والـ 4. سهم $i_x$ نازل، فالإشارة سالبة.`,{sw:{s:true},dim:['v','r6'],hl:['r12','r4'],add:[['a',null,2.45,2.6,'d','i_L','l'],['a',null,5.95,2.6,'u','','r']]}),
+     S(r`Current divider:$$i_x=-6e^{-10t}\cdot\frac{12}{12+4}=-4.5e^{-10t}\ \text{A}$$`,{sw:{s:true},dim:['v','r6'],hl:['r4']})]},
+ {q:r`d) Time when $i_L=1$ A`,o:[[r`$17.9\ \text{ms}$`,'غلطة عشرة: τ = 0.1 s مو 0.01.'],[r`$179\ \text{ms}$`,0],[r`$600\ \text{ms}$`,'نسيتي الـ ln.'],[r`$100\ \text{ms}$`,'هذي τ. عندها التيار 2.2A.']],
+  s:[S(r`$$1=6e^{-10t}\Rightarrow t=\tau\ln\frac{6}{1}=0.1(1.792)=0.179\ \text{s}$$`,{sw:{s:true},dim:['v','r6'],hl:['l'],eq:{k:'gr',a:6,b:0,u:'A',y:'i_L',tau:'0.1 s'}})]}]},
+
+{id:'N2',sx:1.12,g:'nat',idea:'RC: مفتاح a→b، والمكثف مشحون من divider',stmt:r`The switch has been at a for a long time and moves to b at $t=0$. Find $v_C(t)$, $v_o(t)$, and the energy dissipated in the $100\ \text{k}\Omega$.`,
+ circ:[['V','v',0,3,0,1,'75 V',{side:'l'}],['R','r10',0,1,1.5,1,'10 kΩ'],['R','r20',1.5,1,1.5,3,'20 kΩ',{side:'l',off:.25}],W(1.5,1,2.1,1),['sp','sw',2.7,1.5,2.1,1,3.3,1,'a','a','b',{bx:0,by:-.25,tx:.2,ty:.05}],['C','c',2.7,1.5,2.7,3,'2 µF',{side:'l',off:.38,v:[[3,1.95],[3,2.85],[3.12,2.4,'v_C']]}],['R','r5',3.3,1,4.6,1,'5 kΩ'],['R','r25',4.6,1,4.6,3,'25 kΩ',{side:'l',off:.25}],['R','r100',5.7,1,5.7,3,'100 kΩ',{off:.25,v:[[5.4,1.5],[5.4,2.75],[5.3,2.1,'v_o']]}],W(4.6,1,5.7,1),W(0,3,5.7,3),...D([1.5,1],[1.5,3],[2.7,3],[4.6,1],[4.6,3])],
+ parts:[
+ {q:r`a) $v_C(0)$`,o:[[r`$75\ \text{V}$`,'هنا فيه 20kΩ تسحب تيار، فالـ 10k عليها هبوط جهد.'],[r`$25\ \text{V}$`,'هذا جهد الـ 10k. المكثف على الـ 20k.'],[r`$50\ \text{V}$`,0],[r`$0\ \text{V}$`,'المكثف كان موصول بالمصدر من زمان، فهو مشحون.']],
+  s:[S(r`قبل t=0: المكثف = <b>open</b>. الجزء اليمين مفصول.`,{hide:['c'],dim:['r5','r25','r100']}),
+     S(r`جهد المكثف = جهد الـ 20k (توازي):$$v_C(0)=75\cdot\frac{20}{30}=50\ \text{V}$$`,{hide:['c'],hl:['r10','r20'],dim:['r5','r25','r100'],add:[B(1.5,.08,'50 V')]})]},
+ {q:r`b) $v_C(t)$`,o:[[r`$50e^{-20t}\ \text{V}$`,0],[r`$50e^{-50t}\ \text{V}$`,'حطيتي τ بالملي ثانية (50) في الأس. الأس = 1/0.05 = 20.'],[r`$50e^{-3.85t}\ \text{V}$`,'جمعتي 5 + 25 + 100. الـ 25 والـ 100 توازي.'],[r`$75e^{-20t}\ \text{V}$`,'القيمة الابتدائية 50 مو 75.']],
+  s:[S(r`المفتاح على b. من أطراف المكثف:$$R_{eq}=5+(25\parallel100)=5+20=25\ \text{k}\Omega$$`,{sw:{sw:'b'},dim:['v','r10','r20'],hl:['r5','r25','r100']}),
+     S(r`$$\tau=25k\times2\mu=50\ \text{ms}\Rightarrow v_C=50e^{-20t}\ \text{V}$$`,{sw:{sw:'b'},dim:['v','r10','r20'],hl:['c'],eq:{k:'gr',a:50,b:0,u:'V',y:'v_C',tau:'50 ms'}})]},
+ {q:r`c) $v_o(t)$`,o:[[r`$50e^{-20t}\ \text{V}$`,'هذا vC. الـ 5k بينهم تاخذ جزء.'],[r`$10e^{-20t}\ \text{V}$`,'هذا جهد الـ 5k.'],[r`$47.6e^{-20t}\ \text{V}$`,'استخدمتي 100 بس. لازم 25∥100 = 20.'],[r`$40e^{-20t}\ \text{V}$`,0]],
+  s:[S(r`المكثف الحين كأنه مصدر جهد. divider بين 5k و 20k:$$v_o=\frac{20}{25}(50e^{-20t})=40e^{-20t}\ \text{V}$$`,{sw:{sw:'b'},dim:['v','r10','r20'],hl:['r5','r25','r100'],add:[B(4.9,.08,'v_o')]})]},
+ {q:r`d) Energy dissipated in $100\ \text{k}\Omega$`,o:[[r`$2.5\ \text{mJ}$`,'هذي الطاقة المخزنة كلها. الـ 100k تاخذ جزء.'],[r`$0.4\ \text{mJ}$`,0],[r`$0.8\ \text{mJ}$`,'استخدمتي τ بدل τ/2. القدرة أسها 2t/τ.'],[r`$1.6\ \text{mJ}$`,'هذي طاقة الـ 25k.']],
+  s:[S(r`$$p=\frac{v_o^2}{R}=\frac{40^2}{100k}e^{-40t}=16e^{-40t}\ \text{mW}$$`,{sw:{sw:'b'},dim:['v','r10','r20'],hl:['r100']}),
+     S(r`$$w=\int_0^\infty 16e^{-40t}dt=\frac{16}{40}=0.4\ \text{mJ}$$ والمخزن كله $\tfrac12(2\mu)(50)^2=2.5$ mJ: 0.5 في 5k، و 1.6 في 25k، و 0.4 هنا ✓`,{sw:{sw:'b'},dim:['v','r10','r20'],hl:['r100']})]}]},
+
+{id:'N3',g:'nat',idea:'RL مع مصدر تيار، ونسبة الطاقة',stmt:r`The switch has been closed for a long time and opens at $t=0$. $i_L$ is directed downward. Find $i_L(t)$, $v(t)$, and the percentage of the stored energy dissipated in the $6\ \Omega$.`,
+ circ:[['I','is',0,3,0,1,'8 A',{side:'l'}],['R','r12',1.3,1,1.3,3,'12 Ω'],W(0,1,1.3,1),['sw','s',1.3,1,2.7,1,'t = 0',{open:false}],['R','r4',2.7,1,2.7,2,'4 Ω'],['L','l',2.7,2,2.7,3,'0.2 H',{off:.35}],['a',null,2.35,2.5,'d','i_L','l'],['R','r6',4.5,1,4.5,3,'6 Ω',{v:[[4.2,1.5],[4.2,2.75],[4.05,2.1,'v']]}],W(2.7,1,4.5,1),W(0,3,4.5,3),...D([1.3,1],[1.3,3],[2.7,1],[2.7,3])],
+ parts:[
+ {q:r`a) $i_L(0)$`,o:[[r`$8\ \text{A}$`,'الملف معه 4Ω توالي، فما يقصّر الدائرة كلها. التيار يتقسم.'],[r`$4\ \text{A}$`,0],[r`$6\ \text{A}$`,'نسيتي فرع الـ 6Ω.'],[r`$2.67\ \text{A}$`,'هذا جهد 16 على الـ 6Ω.']],
+  s:[S(r`الملف short، بس معه 4Ω. عندنا 3 فروع توازي: 12 و 4 و 6.$$12\parallel4\parallel6=2\ \Omega\Rightarrow V=8(2)=16\ \text{V}$$`,{hide:['l'],hl:['r12','r4','r6'],add:[W(2.7,2,2.7,3),B(3.5,.08,'16 V')]}),
+     S(r`$$i_L(0)=\frac{16}{4}=4\ \text{A}$$`,{hide:['l'],hl:['r4'],add:[W(2.7,2,2.7,3)]})]},
+ {q:r`b) $i_L(t)$`,o:[[r`$4e^{-20t}\ \text{A}$`,'حطيتي τ بالملي ثانية في الأس. 1/0.02 = 50.'],[r`$4e^{-40t}\ \text{A}$`,'دخلتي الـ 12Ω توازي. هي انفصلت مع المصدر.'],[r`$4e^{-12t}\ \text{A}$`,'الـ 4 والـ 6 توالي بعد ما فتح المفتاح.'],[r`$4e^{-50t}\ \text{A}$`,0]],
+  s:[S(r`المفتاح فتح: باقي حلقة وحدة فيها الملف و 4 و 6 توالي:$$R_{eq}=10\ \Omega,\quad\tau=\frac{0.2}{10}=20\ \text{ms}$$`,{sw:{s:true},dim:['is','r12'],hl:['r4','r6']}),
+     S(r`$$i_L(t)=4e^{-50t}\ \text{A}$$`,{sw:{s:true},dim:['is','r12'],hl:['l'],eq:{k:'gr',a:4,b:0,u:'A',y:'i_L',tau:'20 ms'}})]},
+ {q:r`c) $v(t)$, $t\ge0^+$`,o:[[r`$24e^{-50t}\ \text{V}$`,'التيار يطلع من تحت لفوق في الـ 6Ω، والـ + مرسومة فوق.'],[r`$16e^{-50t}\ \text{V}$`,'هذا الجهد قبل التبديل. جهد المقاومة يقفز، ما ننقله.'],[r`$-24e^{-50t}\ \text{V}$`,0],[r`$-40e^{-50t}\ \text{V}$`,'هذا جهد الـ 4 والـ 6 مع بعض، يعني جهد الملف.']],
+  s:[S(r`التيار ينزل في الملف ويرجع <b>لفوق</b> في الـ 6Ω، يعني يدخلها من جهة الـ −:$$v=-6i_L=-24e^{-50t}\ \text{V}$$`,{sw:{s:true},dim:['is','r12'],hl:['r6'],add:[['a',null,4.85,2.6,'u','i_L','r']]}),
+     S(r`لاحظي القفزة: $v(0^-)=16$ V و $v(0^+)=-24$ V. جهد المقاومة يقفز عادي، بس $i_L$ ما يقفز.`,{sw:{s:true},dim:['is','r12'],hl:['r6']})]},
+ {q:r`d) % of energy in $6\ \Omega$`,o:[[r`$60\%$`,0],[r`$40\%$`,'هذي نسبة الـ 4Ω. في التوالي الأكبر تاخذ أكثر.'],[r`$100\%$`,'الـ 4Ω بعد تاخذ جزء.'],[r`$36\%$`,'النسبة مباشرة مع R في التوالي، بدون تربيع.']],
+  s:[S(r`نفس التيار يمر في 4 و 6 (توالي)، فالطاقة تتقسم بنسبة المقاومة:$$\frac{6}{4+6}=60\%$$ المخزنة: $\tfrac12(0.2)(4)^2=1.6$ J، منها 0.96 J في الـ 6Ω.`,{sw:{s:true},dim:['is','r12'],hl:['r6']})]}]},
+
+{id:'N4',g:'nat',idea:'RC: المفتاح يتسكّر، وتيار المفتاح نفسه',stmt:r`The switch has been open for a long time and closes at $t=0$. Find $v_C(t)$ and the switch current $i_s(t)$ (downward).`,
+ circ:[['V','v',0,3,0,1,'30 V',{side:'l'}],['R','r1',0,1,1.8,1,'1 kΩ'],['sw','s',1.8,1,1.8,3,'t = 0',{open:true,side:'l'}],['a',null,1.5,2.75,'d','i_s','l'],['R','r6',1.8,1,3.5,1,'6 kΩ'],['C','c',3.5,1,3.5,3,'10 µF',{side:'l',off:.35,v:[[3.8,1.6],[3.8,2.65],[4.08,2.1,'v_C']]}],['R','r3',5,1,5,3,'3 kΩ'],W(3.5,1,5,1),W(0,3,5,3),...D([1.8,1],[1.8,3],[3.5,1],[3.5,3])],
+ parts:[
+ {q:r`a) $v_C(0)$`,o:[[r`$30\ \text{V}$`,'الـ 3k تسحب تيار، ففيه هبوط على الـ 1k والـ 6k.'],[r`$10\ \text{V}$`,'نسيتي الـ 1k في المجموع.'],[r`$0\ \text{V}$`,'المفتاح المفتوح ما يفصل المكثف عن المصدر هنا.'],[r`$9\ \text{V}$`,0]],
+  s:[S(r`المفتاح مفتوح والمكثف open. حلقة وحدة: 1k و 6k و 3k.`,{hide:['c'],hl:['r1','r6','r3']}),
+     S(r`المكثف توازي مع الـ 3k:$$v_C(0)=30\cdot\frac{3}{1+6+3}=9\ \text{V}$$`,{hide:['c'],hl:['r3'],add:[B(4.3,.08,'9 V')]})]},
+ {q:r`b) $v_C(t)$`,o:[[r`$9e^{-50t}\ \text{V}$`,0],[r`$9e^{-11.1t}\ \text{V}$`,'جمعتي 6 + 3. بعد ما تسكّر المفتاح الاثنين توازي على المكثف.'],[r`$9e^{-33.3t}\ \text{V}$`,'نسيتي الـ 6k. طرفها اليسار صار على الأرضي عن طريق المفتاح.'],[r`$9e^{-47.6t}\ \text{V}$`,'دخلتي الـ 1k. المفتاح قصّرها عن المكثف.']],
+  s:[S(r`المفتاح المسكّر = سلك للأرضي. المصدر والـ 1k صاروا في حلقة لحالهم، وما يوصلون للمكثف.`,{sw:{s:false},hl:['s'],dim:['v','r1']}),
+     S(r`من أطراف المكثف، الـ 6k والـ 3k الاثنين للأرضي:$$R_{eq}=6\parallel3=2\ \text{k}\Omega,\quad\tau=2k\times10\mu=20\ \text{ms}$$`,{sw:{s:false},dim:['v','r1'],hl:['r6','r3']}),
+     S(r`$$v_C(t)=9e^{-50t}\ \text{V}$$ المصدر لسا موجود في الدائرة، بس ما يغذي المكثف، فهي Natural.`,{sw:{s:false},dim:['v','r1'],hl:['c'],eq:{k:'gr',a:9,b:0,u:'V',y:'v_C',tau:'20 ms'}})]},
+ {q:r`c) $i_s(t)$, $t\ge0^+$`,o:[[r`$1.5e^{-50t}\ \text{mA}$`,'هذا تيار التفريغ بس. المصدر بعد يمرر 30mA في المفتاح.'],[r`$30+4.5e^{-50t}\ \text{mA}$`,'تيار الـ 3k ما يمر في المفتاح، ينزل للأرضي مباشرة.'],[r`$30+1.5e^{-50t}\ \text{mA}$`,0],[r`$30-1.5e^{-50t}\ \text{mA}$`,'تيار التفريغ يدخل المفتاح نازل، نفس اتجاه تيار المصدر، فنجمع.']],
+  s:[S(r`من اليسار: $\dfrac{30}{1k}=30$ mA تنزل في المفتاح.`,{sw:{s:false},hl:['v','r1'],add:[['a',null,.9,.25,'r','30 mA','u']]}),
+     S(r`من اليمين: المكثف يفرغ عن طريق الـ 6k: $\dfrac{v_C}{6k}=1.5e^{-50t}$ mA، يدخل العقدة ويكمل نازل:$$i_s=30+1.5e^{-50t}\ \text{mA}$$`,{sw:{s:false},hl:['r6','s'],add:[['a',null,2.65,.25,'l','v_C/6k','u']]})]}]},
+
+{id:'N5',g:'nat',idea:'RC فيها dependent source',stmt:r`The capacitor is charged to $v(0)=12$ V. Find $R_{eq}$ seen by the capacitor, then $v(t)$ and $i_x(t)$.`,
+ circ:[['C','c',0,1,0,3,'5 µF',{side:'l',v:[[.3,1.6],[.3,2.65],[.5,2.1,'v']]}],['R','r6',1.8,1,1.8,3,'6 kΩ',{side:'l',off:.3}],['a',null,2.15,2.55,'d','i_x','r'],['DI','g',3.6,1,3.6,3,'2i_x',{side:'r',dep:{k:'i',of:'r6',g:2}}],W(0,1,3.6,1),W(0,3,3.6,3),...D([1.8,1],[1.8,3])],
+ parts:[
+ {q:r`a) $R_{eq}$`,o:[[r`$6\ \text{k}\Omega$`,'تجاهلتي المصدر التابع. هو يسحب 2ix زيادة.'],[r`$2\ \text{k}\Omega$`,0],[r`$18\ \text{k}\Omega$`,'ضربتي في 3. التيار زاد 3 مرات، فالمقاومة تصغر.'],[r`$3\ \text{k}\Omega$`,'التيار الكلي 3ix (واحد في الـ 6k واثنين في التابع).']],
+  s:[S(r`فيه تابع، فنحط مصدر اختبار $V_T$ مكان المكثف ونطلع تياره.`,{hide:['c'],add:[['V','vt',0,3,0,1,'V_T',{side:'l'}],['a',null,.9,.75,'r','i_T','u']]}),
+     S(r`$i_x=\dfrac{V_T}{6k}$، والتيار الكلي:$$i_T=i_x+2i_x=\frac{3V_T}{6k}\Rightarrow R_{eq}=\frac{V_T}{i_T}=2\ \text{k}\Omega$$`,{hide:['c'],hl:['r6','g'],add:[['V','vt',0,3,0,1,'V_T',{side:'l'}],['a',null,.9,.75,'r','i_T','u']]})]},
+ {q:r`b) $v(t)$`,o:[[r`$12e^{-33.3t}\ \text{V}$`,'هذي τ مع 6k. استخدمي Req = 2k.'],[r`$12e^{-10t}\ \text{V}$`,'حطيتي τ بالملي ثانية في الأس.'],[r`$12(1-e^{-100t})\ \text{V}$`,'ما فيه مصدر مستقل يشحن، فالجهد ينزل للصفر.'],[r`$12e^{-100t}\ \text{V}$`,0]],
+  s:[S(r`$$\tau=2k\times5\mu=10\ \text{ms}\Rightarrow v=12e^{-100t}\ \text{V}$$`,{hl:['c'],eq:{k:'gr',a:12,b:0,u:'V',y:'v',tau:'10 ms'}})]},
+ {q:r`c) $i_x(t)$`,o:[[r`$2e^{-100t}\ \text{mA}$`,0],[r`$6e^{-100t}\ \text{mA}$`,'هذا التيار الكلي من المكثف (3ix).'],[r`$4e^{-100t}\ \text{mA}$`,'هذا تيار المصدر التابع (2ix).'],[r`$-2e^{-100t}\ \text{mA}$`,'جهد العقدة موجب والسهم نازل، فموجب.']],
+  s:[S(r`$$i_x=\frac{v}{6k}=2e^{-100t}\ \text{mA}$$ تحقق: $i_C=C\dfrac{dv}{dt}=5\mu(-1200)e^{-100t}=-6e^{-100t}$ mA، وهي $-3i_x$ ✓`,{hl:['r6']})]}]},
+
+{id:'N6',g:'nat',idea:'من المعادلات نطلع R و C والطاقة',stmt:r`For $t>0$: $v=40e^{-25t}$ V and $i=8e^{-25t}$ mA. Find $R$, $C$, the initial energy, and the time to dissipate 75% of it.`,
+ circ:[['C','c',0,1,0,3,'C',{side:'l',v:[[.35,1.6],[.35,2.65],[.5,2.1,'v']]}],W(0,1,2.6,1),W(0,3,2.6,3),['R','rr',2.6,1,2.6,3,'R'],['a',null,1.3,1.35,'r','i','d']],
+ parts:[
+ {q:r`a) $R$ and $C$`,o:[[r`$5\ \text{k}\Omega,\ 5\ \mu\text{F}$`,'τ = 1/25 = 40 ms، مو 25 ms.'],[r`$5\ \Omega,\ 8\ \text{mF}$`,'التيار بالملي أمبير.'],[r`$5\ \text{k}\Omega,\ 8\ \mu\text{F}$`,0],[r`$0.2\ \text{k}\Omega,\ 200\ \mu\text{F}$`,'قلبتي القسمة: R = v/i.']],
+  s:[S(r`$$R=\frac{v}{i}=\frac{40}{8m}=5\ \text{k}\Omega$$`,{hl:['rr']}),
+     S(r`من الأس: $1/\tau=25\Rightarrow\tau=40$ ms$$C=\frac{\tau}{R}=\frac{40m}{5k}=8\ \mu\text{F}$$`,{hl:['c']})]},
+ {q:r`b) Initial energy`,o:[[r`$12.8\ \text{mJ}$`,'نسيتي النص.'],[r`$6.4\ \text{mJ}$`,0],[r`$0.16\ \text{mJ}$`,'نسيتي تربيع الجهد.'],[r`$320\ \text{mJ}$`,'هذي القدرة الابتدائية بالملي واط (v·i).']],
+  s:[S(r`$$w(0)=\tfrac12Cv_0^2=\tfrac12(8\mu)(40)^2=6.4\ \text{mJ}$$`,{hl:['c']})]},
+ {q:r`c) Time to dissipate 75%`,o:[[r`$27.7\ \text{ms}$`,0],[r`$55.5\ \text{ms}$`,'استخدمتي e^{-t/τ}. الطاقة أسها 2t/τ.'],[r`$5.75\ \text{ms}$`,'هذا وقت تبدد 25% بس: حطيتي الباقي 75%. الباقي لازم 25%.'],[r`$40\ \text{ms}$`,'هذي τ. عندها تبددت 86.5%.']],
+  s:[S(r`تبددت 75% يعني <b>باقي 25%</b>. والطاقة تنزل بأس $2t/\tau$:$$e^{-50t}=0.25\Rightarrow t=\frac{\ln4}{50}=27.7\ \text{ms}$$`,{hl:['rr']})]}]},
+
+{id:'N7',g:'nat',nb:1,idea:'RL فيها dependent source',stmt:r`The initial inductor current is $i(0)=5$ A. Find $R_{eq}$ seen by the inductor, then $i(t)$, $v(t)$ and the inductor voltage.`,
+ circ:[['R','r6',0,1,0,3,'6 Ω',{side:'l'}],['L','l',0,1,2.2,1,'1.6 H'],['a',null,1.1,1.42,'r','i','d'],['DI','g',2.2,1,2.2,3,'0.5i',{side:'r',dep:{k:'i',of:'r6',g:-.5}}],['R','r20',4,1,4,3,'20 Ω',{v:[[3.7,1.5],[3.7,2.75],[3.55,2.1,'v']]}],W(2.2,1,4,1),W(0,3,4,3),...D([2.2,1],[2.2,3])],
+ parts:[
+ {q:r`a) $R_{eq}$`,o:[[r`$26\ \Omega$`,'تجاهلتي المصدر التابع. نص التيار بس يوصل للـ 20Ω.'],[r`$36\ \Omega$`,'الإشارة: التابع يسحب من العقدة، فيوصل للـ 20Ω النص مو مرة ونص.'],[r`$10\ \Omega$`,'هذي مقاومة الجهة اليمين بس. باقي الـ 6Ω.'],[r`$16\ \Omega$`,0]],
+  s:[S(r`KCL عند العقدة: يدخل $i$، ويطلع $0.5i$ في التابع، فالباقي للـ 20Ω:$$i-0.5i=0.5i\Rightarrow v=20(0.5i)=10i$$`,{hl:['g','r20'],add:[B(3.1,.1,'v')]}),
+     S(r`يعني الجهة اليمين كأنها 10Ω. ومعها الـ 6Ω توالي في نفس الحلقة:$$R_{eq}=10+6=16\ \Omega$$`,{hl:['r6','g','r20']})]},
+ {q:r`b) $i(t)$`,o:[[r`$5e^{-10t}\ \text{A}$`,0],[r`$5e^{-0.1t}\ \text{A}$`,'حطيتي τ في الأس. الأس = 1/0.1 = 10.'],[r`$5e^{-16.25t}\ \text{A}$`,'هذي مع 26Ω. التابع يغيّر المقاومة.'],[r`$5e^{-25.6t}\ \text{A}$`,'ضربتي R في L. τ = L/R.']],
+  s:[S(r`$$\tau=\frac{1.6}{16}=0.1\ \text{s}\Rightarrow i(t)=5e^{-10t}\ \text{A}$$`,{hl:['l'],eq:{k:'gr',a:5,b:0,u:'A',y:'i',tau:'0.1 s'}})]},
+ {q:r`c) $v(t)$`,o:[[r`$100e^{-10t}\ \text{V}$`,'عطيتي الـ 20Ω كل التيار. نصه راح للتابع.'],[r`$50e^{-10t}\ \text{V}$`,0],[r`$-50e^{-10t}\ \text{V}$`,'التيار ينزل في الـ 20Ω من جهة الـ +، فموجب.'],[r`$30e^{-10t}\ \text{V}$`,'هذا مقدار جهد الـ 6Ω.']],
+  s:[S(r`$$v=10i=50e^{-10t}\ \text{V}$$`,{hl:['r20']})]},
+ {q:r`d) Inductor voltage ($+$ on the left)`,o:[[r`$80e^{-10t}\ \text{V}$`,'التيار ينقص، فالمشتقة سالبة.'],[r`$-50e^{-10t}\ \text{V}$`,'هذا جهد الجهة اليمين بس. باقي الـ 6Ω.'],[r`$-80e^{-10t}\ \text{V}$`,0],[r`$-8e^{-10t}\ \text{V}$`,'نسيتي ضرب المشتقة في 10.']],
+  s:[S(r`$$v_L=L\frac{di}{dt}=1.6(5)(-10)e^{-10t}=-80e^{-10t}\ \text{V}$$ تحقق KVL: الـ 6Ω عليها 30 والـ 20Ω عليها 50، والمجموع 80 ✓`,{hl:['l']})]}]},
+
+{id:'N8',g:'nat',nb:1,idea:'المصدر u(−t): ينطفي عند t = 0',stmt:r`The source is $v_s=24u(-t)$ V. $i$ is directed downward in the inductor. Find $i(t)$ and $v(t)$ for $t>0$.`,
+ circ:[['V','vs',0,3,0,1,'v_s',{side:'l'}],['R','r4',0,1,1.8,1,'4 Ω'],['R','r12',1.8,1,1.8,3,'12 Ω'],['L','l',3.6,1,3.6,3,'0.6 H',{v:[[3.3,1.5],[3.3,2.75],[3.1,2.1,'v']]}],['a',null,3.95,2.7,'d','i','r'],W(1.8,1,3.6,1),W(0,3,3.6,3),...D([1.8,1],[1.8,3])],
+ parts:[
+ {q:r`a) What is the source for $t>0$?`,o:[[r`24 V`,'هذا u(t). السالب جوا يعكسها: شغالة قبل، مطفية بعد.'],[r`Open circuit`,'مصدر الجهد لما يصير 0V فهو سلك، مو قطع.'],[r`-24 V`,'u(−t) إما صفر أو واحد. ما تقلب الإشارة.'],[r`Short circuit (0 V)`,0]],
+  s:[S(r`$u(-t)$ واحد قبل t=0 وصفر بعدها. يعني المصدر 24V قبل، و 0V بعد. ومصدر جهد قيمته صفر = <b>سلك</b>.`,{hide:['vs'],add:[W(0,1,0,3)]})]},
+ {q:r`b) $i(0)$`,o:[[r`$6\ \text{A}$`,0],[r`$1.5\ \text{A}$`,'حطيتي الـ 12Ω في الطريق. الملف short يقصّرها.'],[r`$8\ \text{A}$`,'قسمتي على 3Ω. هذي Req حقت بعد التبديل.'],[r`$0$`,'المصدر كان شغال من زمان قبل t=0.']],
+  s:[S(r`قبل t=0 الملف short ويقصّر الـ 12Ω:$$i(0)=\frac{24}{4}=6\ \text{A}$$`,{hide:['l'],hl:['r4'],dim:['r12'],add:[W(3.6,1,3.6,3),B(0,.1,'24 V')]})]},
+ {q:r`c) $i(t)$`,o:[[r`$6e^{-20t}\ \text{A}$`,'شلتي الـ 4Ω. المصدر صار سلك، فالـ 4Ω باقية توازي مع الـ 12.'],[r`$6e^{-5t}\ \text{A}$`,0],[r`$6e^{-26.7t}\ \text{A}$`,'جمعتي 4 + 12. من جهة الملف توازي.'],[r`$6e^{-0.2t}\ \text{A}$`,'حطيتي τ في الأس.']],
+  s:[S(r`المصدر سلك، فالـ 4Ω والـ 12Ω الاثنين توازي على الملف. هذا الفرق عن المفتاح اللي يفتح ويفصل الـ 4Ω:$$R_{eq}=4\parallel12=3\ \Omega$$`,{hide:['vs'],hl:['r4','r12'],add:[W(0,1,0,3)]}),
+     S(r`$$\tau=\frac{0.6}{3}=0.2\ \text{s}\Rightarrow i=6e^{-5t}\ \text{A}$$`,{hide:['vs'],hl:['l'],add:[W(0,1,0,3)],eq:{k:'gr',a:6,b:0,u:'A',y:'i',tau:'0.2 s'}})]},
+ {q:r`d) $v(t)$`,o:[[r`$18e^{-5t}\ \text{V}$`,'المشتقة سالبة، والتيار يرجع لفوق في المقاومات.'],[r`$-72e^{-5t}\ \text{V}$`,'استخدمتي الـ 12Ω لحالها مع كل التيار. التيار يتقسم.'],[r`$-18e^{-5t}\ \text{V}$`,0],[r`$24e^{-5t}\ \text{V}$`,'المصدر انطفى. طلعيها من الملف.']],
+  s:[S(r`$$v=L\frac{di}{dt}=0.6(6)(-5)e^{-5t}=-18e^{-5t}\ \text{V}$$ ونفسها $-iR_{eq}=-6(3)$ ✓`,{hide:['vs'],hl:['l'],add:[W(0,1,0,3)]})]}]},
+/* ================= STEP ================= */
+{id:'S1',g:'step',idea:'RC: المفتاح يتسكّر، والبداية من صفر',stmt:r`The switch has been open for a long time and closes at $t=0$. Find $v(t)$ and the capacitor current $i_C(t)$.`,
+ circ:[['V','vs',0,3,0,1,'20 V',{side:'l'}],['sw','s',0,1,1.3,1,'t = 0',{open:true}],['R','r5',1.3,1,2.9,1,'5 kΩ'],['R','r20',2.9,1,2.9,3,'20 kΩ',{side:'l'}],['C','c',4.3,1,4.3,3,'5 µF',{v:[[4,1.6],[4,2.65],[3.85,2.1,'v']]}],W(2.9,1,4.3,1),W(0,3,4.3,3),...D([2.9,1],[2.9,3])],
+ parts:[
+ {q:r`a) $v(0)$ and $v(\infty)$`,o:[[r`$0,\ 20\ \text{V}$`,'الـ 20k تسحب تيار حتى بعد ما يستقر المكثف، ففيه هبوط على الـ 5k.'],[r`$0,\ 16\ \text{V}$`,0],[r`$16\ \text{V},\ 0$`,'عكستيهم. قبل t=0 المصدر مفصول.'],[r`$0,\ 4\ \text{V}$`,'هذا جهد الـ 5k.']],
+  s:[S(r`قبل t=0: المصدر مفصول من زمان، والمكثف فرّغ في الـ 20k:$$v(0)=0$$`,{hide:['c'],dim:['vs','r5'],add:[B(3.6,.08,'0 V')]}),
+     S(r`بعد وقت طويل: المفتاح مسكّر والمكثف <b>open</b>، فـ divider:$$v(\infty)=20\cdot\frac{20}{25}=16\ \text{V}$$`,{sw:{s:false},hide:['c'],hl:['r5','r20'],add:[B(3.6,.08,'16 V')]})]},
+ {q:r`b) $\tau$`,o:[[r`$20\ \text{ms}$`,0],[r`$125\ \text{ms}$`,'جمعتي 5 + 20. بعد ما ينطفي المصدر يصيرون توازي.'],[r`$100\ \text{ms}$`,'استخدمتي الـ 20k بس.'],[r`$25\ \text{ms}$`,'استخدمتي الـ 5k بس.']],
+  s:[S(r`نطفي المصدر (short) ونطالع من مكان المكثف:$$R_{Th}=5\parallel20=4\ \text{k}\Omega$$`,{sw:{s:false},hide:['vs','c'],hl:['r5','r20'],add:[W(0,1,0,3)]}),
+     S(r`$$\tau=4k\times5\mu=20\ \text{ms}$$`,{sw:{s:false},hide:['vs'],hl:['c'],add:[W(0,1,0,3)]})]},
+ {q:r`c) $v(t)$`,o:[[r`$16e^{-50t}\ \text{V}$`,'هذا Natural. هنا فيه مصدر، والجهد يطلع من 0 إلى 16.'],[r`$16-16e^{-20t}\ \text{V}$`,'حطيتي 20 (ملي ثانية) في الأس. 1/0.02 = 50.'],[r`$16-16e^{-50t}\ \text{V}$`,0],[r`$16+16e^{-50t}\ \text{V}$`,'عند t=0 تعطي 32. لازم تعطي 0.']],
+  s:[S(r`$$v(t)=v(\infty)+[v(0)-v(\infty)]e^{-t/\tau}$$ $$v(t)=16+(0-16)e^{-50t}=16-16e^{-50t}\ \text{V}$$`,{sw:{s:false},hl:['c'],eq:{k:'gr',a:0,b:16,u:'V',y:'v',tau:'20 ms'}})]},
+ {q:r`d) $i_C(t)$`,o:[[r`$4-4e^{-50t}\ \text{mA}$`,'تيار المكثف ينتهي عند صفر، لأنه يصير open.'],[r`$0.8e^{-50t}\ \text{mA}$`,'هذا رقم الـ 20k. طلعيها من C dv/dt.'],[r`$-4e^{-50t}\ \text{mA}$`,'الجهد يزيد، يعني المشتقة موجبة.'],[r`$4e^{-50t}\ \text{mA}$`,0]],
+  s:[S(r`$$i_C=C\frac{dv}{dt}=5\mu(16)(50)e^{-50t}=4e^{-50t}\ \text{mA}$$`,{sw:{s:false},hl:['c'],add:[['a',null,4.65,1.4,'d','i_C','r']]}),
+     S(r`تحقق عند $0^+$: المكثف جهده 0 فهو كأنه سلك، و $20/5k=4$ mA ✓`,{sw:{s:false},hl:['r5']})]}]},
+
+{id:'S2',g:'step',idea:'RL: المفتاح يقصّر مقاومة، والبداية مو صفر',stmt:r`The switch has been open for a long time and closes at $t=0$. Find $i(t)$ in the inductor and $v_L(t)$.`,
+ circ:[['V','vs',0,3,0,1,'30 V',{side:'l'}],['R','r5',0,1,2.2,1,'5 Ω',{side:'d',off:.3}],W(0,1,0,.1),['sw','s',0,.1,2.2,.1,'t = 0',{open:true}],W(2.2,.1,2.2,1),['R','r10',2.2,1,4,1,'10 Ω'],['L','l',4,1,4,3,'2 H',{v:[[3.7,1.5],[3.7,2.75],[3.5,2.1,'v_L']]}],['a',null,3.1,1.4,'r','i','d'],W(0,3,4,3),...D([0,1],[2.2,1])],
+ parts:[
+ {q:r`a) $i(0)$ and $i(\infty)$`,o:[[r`$3\ \text{A},\ 2\ \text{A}$`,'عكستيهم. المفتاح كان مفتوح قبل، فالـ 5Ω كانت داخلة.'],[r`$0,\ 3\ \text{A}$`,'المصدر كان موصول من زمان، فالملف فيه تيار.'],[r`$2\ \text{A},\ 3\ \text{A}$`,0],[r`$2\ \text{A},\ 6\ \text{A}$`,'المفتاح يقصّر الـ 5Ω، مو الـ 10Ω.']],
+  s:[S(r`قبل: المفتاح مفتوح والملف short:$$i(0)=\frac{30}{5+10}=2\ \text{A}$$`,{hide:['l'],hl:['r5','r10'],add:[W(4,1,4,3)]}),
+     S(r`بعد وقت طويل: المفتاح مسكّر يقصّر الـ 5Ω، والملف short:$$i(\infty)=\frac{30}{10}=3\ \text{A}$$`,{sw:{s:false},hide:['l'],dim:['r5'],hl:['r10','s'],add:[W(4,1,4,3)]})]},
+ {q:r`b) $\tau$`,o:[[r`$0.133\ \text{s}$`,'دخلتي الـ 5Ω. هي مقصورة بعد t=0.'],[r`$20\ \text{s}$`,'ضربتي. في RL: τ = L/R.'],[r`$5\ \text{s}$`,'قلبتيها: R/L.'],[r`$0.2\ \text{s}$`,0]],
+  s:[S(r`نطفي المصدر. الـ 5Ω مقصورة بالمفتاح، فالملف يشوف 10Ω بس:$$\tau=\frac{L}{R_{Th}}=\frac{2}{10}=0.2\ \text{s}$$`,{sw:{s:false},hide:['vs'],dim:['r5'],hl:['r10'],add:[W(0,1,0,3)]})]},
+ {q:r`c) $i(t)$`,o:[[r`$3-e^{-5t}\ \text{A}$`,0],[r`$3+e^{-5t}\ \text{A}$`,'عند t=0 تعطي 4. لازم 2.'],[r`$3(1-e^{-5t})\ \text{A}$`,'هذي لو البداية صفر. هنا البداية 2.'],[r`$2-e^{-5t}\ \text{A}$`,'النهاية لازم 3.']],
+  s:[S(r`$$i(t)=3+(2-3)e^{-5t}=3-e^{-5t}\ \text{A}$$`,{sw:{s:false},dim:['r5'],hl:['l'],eq:{k:'gr',a:2,b:3,u:'A',y:'i',tau:'0.2 s'}})]},
+ {q:r`d) $v_L(t)$`,o:[[r`$5e^{-5t}\ \text{V}$`,'نسيتي تضربين في L = 2.'],[r`$10e^{-5t}\ \text{V}$`,0],[r`$-10e^{-5t}\ \text{V}$`,'مشتقة −e^{-5t} تطلع موجبة 5e^{-5t}.'],[r`$30-10e^{-5t}\ \text{V}$`,'جهد الملف ينتهي عند صفر لأنه يصير short.']],
+  s:[S(r`$$v_L=L\frac{di}{dt}=2(5e^{-5t})=10e^{-5t}\ \text{V}$$`,{sw:{s:false},dim:['r5'],hl:['l']}),
+     S(r`تحقق بـ KVL عند $0^+$: $30-10(2)=10$ V ✓`,{sw:{s:false},dim:['r5'],hl:['vs','r10']})]}]},
+
+{id:'S3',g:'step',idea:'RC: من a إلى b، والبداية سالبة',stmt:r`The switch has been at a for a long time and moves to b at $t=0$. Note the polarity of the 12 V source. Find $v(t)$ and the time when $v=0$.`,
+ circ:[['V','v12',0,1,0,3,'12 V',{side:'l'}],['R','r2',0,1,1.3,1,'2 kΩ'],['sp','sw',1.9,1.5,1.3,1,2.5,1,'a','a','b',{bx:0,by:-.25,tx:.2,ty:.05}],['C','c',1.9,1.5,1.9,3,'25 µF',{side:'l',off:.33,v:[[2.2,1.95],[2.2,2.85],[2.4,2.4,'v']]}],W(2.5,1,3.3,1),['R','r12',3.3,1,3.3,3,'12 kΩ',{off:.25}],['R','r6',3.3,1,5,1,'6 kΩ'],['V','v30',5,3,5,1,'30 V',{side:'r'}],W(0,3,5,3),...D([1.9,3],[3.3,1],[3.3,3])],
+ parts:[
+ {q:r`a) $v(0)$ and $v(\infty)$`,o:[[r`$12\ \text{V},\ 20\ \text{V}$`,'الـ + حق مصدر الـ 12 تحت، فالمكثف مشحون بالسالب.'],[r`$-12\ \text{V},\ 30\ \text{V}$`,'الـ 12k تسحب تيار، ففيه هبوط على الـ 6k.'],[r`$0,\ 20\ \text{V}$`,'المكثف كان موصول بمصدر من زمان، فهو مشحون.'],[r`$-12\ \text{V},\ 20\ \text{V}$`,0]],
+  s:[S(r`على a: المكثف open، ما فيه تيار في الـ 2k. والـ + حق المصدر <b>تحت</b>:$$v(0)=-12\ \text{V}$$`,{hide:['c'],hl:['v12'],dim:['r12','r6','v30'],add:[B(1.9,1.95,'−12 V')]}),
+     S(r`على b بعد وقت طويل: المكثف open:$$v(\infty)=30\cdot\frac{12}{6+12}=20\ \text{V}$$`,{sw:{sw:'b'},hide:['c'],hl:['r12','r6'],dim:['v12','r2'],add:[B(3.3,.08,'20 V')]})]},
+ {q:r`b) $\tau$`,o:[[r`$0.45\ \text{s}$`,'جمعتي 6 + 12. توازي بعد ما ينطفي المصدر.'],[r`$0.1\ \text{s}$`,0],[r`$0.033\ \text{s}$`,'دخلتي الـ 2k. هي على جهة a، انفصلت.'],[r`$0.3\ \text{s}$`,'استخدمتي الـ 12k بس.']],
+  s:[S(r`$$R_{Th}=6\parallel12=4\ \text{k}\Omega,\quad\tau=4k\times25\mu=0.1\ \text{s}$$`,{sw:{sw:'b'},hide:['v30'],hl:['r12','r6'],dim:['v12','r2'],add:[W(5,1,5,3)]})]},
+ {q:r`c) $v(t)$`,o:[[r`$20-32e^{-10t}\ \text{V}$`,0],[r`$20-8e^{-10t}\ \text{V}$`,'حسبتي 12 − 20. البداية سالبة: −12 − 20 = −32.'],[r`$20+32e^{-10t}\ \text{V}$`,'عند t=0 تعطي 52. لازم −12.'],[r`$-12+32e^{-10t}\ \text{V}$`,'بدلتي بين البداية والنهاية.']],
+  s:[S(r`$$v(t)=20+(-12-20)e^{-10t}=20-32e^{-10t}\ \text{V}$$ تحقق: عند t=0 تعطي −12 ✓`,{sw:{sw:'b'},dim:['v12','r2'],hl:['c'],eq:{k:'gr',a:-12,b:20,u:'V',y:'v',tau:'0.1 s'}})]},
+ {q:r`d) Time when $v=0$`,o:[[r`$160\ \text{ms}$`,'نسيتي الـ ln: 0.1 × 1.6.'],[r`$100\ \text{ms}$`,'هذي τ. عندها v = 8.2V.'],[r`$47\ \text{ms}$`,0],[r`$4.7\ \text{ms}$`,'غلطة عشرة في τ.']],
+  s:[S(r`$$0=20-32e^{-10t}\Rightarrow e^{10t}=\frac{32}{20}=1.6$$ $$t=0.1\ln1.6=47\ \text{ms}$$`,{sw:{sw:'b'},dim:['v12','r2'],hl:['c'],eq:{k:'gr',a:-12,b:20,u:'V',y:'v',tau:'0.1 s'}})]}]},
+
+{id:'S4',sx:1.2,g:'step',idea:'RC مع مصدر تيار، والمفتاح يفصل مقاومة',stmt:r`The switch has been closed for a long time and opens at $t=0$. Find $v(t)$ and $i_1(t)$ in the $4\ \text{k}\Omega$.`,
+ circ:[['I','is',0,3,0,1,'5 mA',{side:'l'}],['R','r4',1.4,1,1.4,3,'4 kΩ',{side:'l',off:.3}],['a',null,1.05,2.65,'d','i_1','l'],['sw','s',2.7,1,2.7,1.95,'t = 0',{open:false,side:'l'}],['R','r12',2.7,1.95,2.7,3,'12 kΩ',{off:.25}],['R','r1',2.7,1,4.4,1,'1 kΩ'],['C','c',4.4,1,4.4,3,'4 µF',{v:[[4.1,1.6],[4.1,2.65],[3.95,2.1,'v']]}],W(0,1,2.7,1),W(0,3,4.4,3),...D([1.4,1],[1.4,3],[2.7,1],[2.7,3])],
+ parts:[
+ {q:r`a) $v(0)$ and $v(\infty)$`,o:[[r`$20\ \text{V},\ 15\ \text{V}$`,'عكستيهم. الـ 12k كانت موصولة قبل t=0.'],[r`$15\ \text{V},\ 20\ \text{V}$`,0],[r`$0,\ 20\ \text{V}$`,'المصدر شغال من زمان، فالمكثف مشحون.'],[r`$15\ \text{V},\ 25\ \text{V}$`,'جمعتي الـ 1k. ما فيها تيار لأن المكثف open.']],
+  s:[S(r`قبل: المكثف open، فما فيه تيار في الـ 1k، وجهده = جهد العقدة:$$v(0)=5m(4k\parallel12k)=5(3)=15\ \text{V}$$`,{hide:['c'],hl:['r4','r12'],add:[B(2.1,.08,'15 V')]}),
+     S(r`بعد: الـ 12k انفصلت:$$v(\infty)=5m\times4k=20\ \text{V}$$`,{sw:{s:true},hide:['c'],hl:['r4'],dim:['r12'],add:[B(2.1,.08,'20 V')]})]},
+ {q:r`b) $\tau$`,o:[[r`$4\ \text{ms}$`,'مصدر التيار المطفي open، مو short. الـ 4k تبقى.'],[r`$16\ \text{ms}$`,'نسيتي الـ 1k.'],[r`$20\ \text{ms}$`,0],[r`$3.2\ \text{ms}$`,'الـ 4k والـ 1k توالي من جهة المكثف.']],
+  s:[S(r`مصدر التيار المطفي = <b>open</b>. من المكثف: 1k ثم 4k للأرضي، توالي:$$R_{Th}=1+4=5\ \text{k}\Omega,\quad\tau=5k\times4\mu=20\ \text{ms}$$`,{sw:{s:true},hide:['is'],hl:['r1','r4'],dim:['r12']})]},
+ {q:r`c) $v(t)$`,o:[[r`$20-15e^{-50t}\ \text{V}$`,'المعامل هو الفرق: 15 − 20 = −5.'],[r`$15+5e^{-50t}\ \text{V}$`,'هذي تبدأ من 20 وتنزل لـ 15، بالعكس.'],[r`$20(1-e^{-50t})\ \text{V}$`,'هذي لو البداية صفر.'],[r`$20-5e^{-50t}\ \text{V}$`,0]],
+  s:[S(r`$$v(t)=20+(15-20)e^{-50t}=20-5e^{-50t}\ \text{V}$$`,{sw:{s:true},dim:['r12'],hl:['c'],eq:{k:'gr',a:15,b:20,u:'V',y:'v',tau:'20 ms'}})]},
+ {q:r`d) $i_1(t)$, $t\ge0^+$`,o:[[r`$5-e^{-50t}\ \text{mA}$`,0],[r`$5-1.25e^{-50t}\ \text{mA}$`,'قسمتي v على 4k. بينهم الـ 1k اللي فيها تيار، فجهد العقدة مو v.'],[r`$5\ \text{mA}$`,'جزء من التيار يروح يشحن المكثف.'],[r`$5+e^{-50t}\ \text{mA}$`,'تيار المكثف يطلع من العقدة، فنطرحه.']],
+  s:[S(r`تيار المكثف:$$i_C=C\frac{dv}{dt}=4\mu(5)(50)e^{-50t}=1e^{-50t}\ \text{mA}$$`,{sw:{s:true},dim:['r12'],hl:['c','r1'],add:[['a',null,3.55,.25,'r','i_C','u']]}),
+     S(r`KCL عند العقدة:$$i_1=5-i_C=5-e^{-50t}\ \text{mA}$$`,{sw:{s:true},dim:['r12'],hl:['is','r4']})]}]},
+
+{id:'S5',sx:1.1,g:'step',idea:'RL بمصدرين: Node عشان <bdi dir="ltr">x(∞)</bdi>',stmt:r`The switch has been open for a long time and closes at $t=0$. $i$ is directed downward in the inductor. Find $i(t)$ and the voltage $v(t)$ across the current source.`,
+ circ:[['I','is',0,3,0,1,'4 A',{side:'l'}],['x',.45,1.45,'+'],['x',.5,2.1,'v'],['x',.45,2.8,'−'],['R','r6',1.4,1,1.4,3,'6 Ω',{side:'l',off:.25}],['R','r2',2.6,1,2.6,2,'2 Ω',{side:'l'}],['L','l',2.6,2,2.6,3,'0.8 H',{off:.3}],['a',null,2.3,2.6,'d','i','l'],['sw','s',2.6,1,3.8,1,'t = 0',{open:true}],['R','r3',3.8,1,5.2,1,'3 Ω'],['V','v24',5.2,3,5.2,1,'24 V',{side:'r'}],W(0,1,2.6,1),W(0,3,5.2,3),...D([1.4,1],[1.4,3],[2.6,1],[2.6,3])],
+ parts:[
+ {q:r`a) $i(0)$`,o:[[r`$4\ \text{A}$`,'جزء من الـ 4A يمر في الـ 6Ω.'],[r`$1\ \text{A}$`,'هذا تيار الـ 6Ω. في الـ divider نحط المقاومة الثانية فوق.'],[r`$3\ \text{A}$`,0],[r`$0$`,'مصدر الـ 4A شغال من زمان على جهة الملف.']],
+  s:[S(r`المفتاح مفتوح، الملف short. الـ 4A تتقسم بين 6 و 2:$$i(0)=4\cdot\frac{6}{6+2}=3\ \text{A}$$`,{hide:['l'],hl:['r6','r2'],dim:['r3','v24'],add:[W(2.6,2,2.6,3)]})]},
+ {q:r`b) $i(\infty)$`,o:[[r`$6\ \text{A}$`,0],[r`$12\ \text{A}$`,'هذا جهد العقدة بالفولت. اقسميه على 2Ω.'],[r`$4\ \text{A}$`,'ما حسبتي الـ 4A في الـ KCL (تطلع V = 8).'],[r`$3\ \text{A}$`,'القيمة تتغير بعد ما دخل مصدر ثاني.']],
+  s:[S(r`المفتاح مسكّر والملف short. نستخدم <b>node</b> على العقدة العلوية:$$4+\frac{24-V}{3}=\frac{V}{6}+\frac{V}{2}$$`,{sw:{s:false},hide:['l'],hl:['is','r3','r6','r2'],add:[W(2.6,2,2.6,3),B(2,.08,'V')]}),
+     S(r`نضرب في 6: $24+48-2V=V+3V\Rightarrow V=12$ V$$i(\infty)=\frac{12}{2}=6\ \text{A}$$`,{sw:{s:false},hide:['l'],hl:['r2'],add:[W(2.6,2,2.6,3),B(2,.08,'12 V')]})]},
+ {q:r`c) $\tau$ and $i(t)$`,o:[[r`$6+3e^{-5t}\ \text{A}$`,'عند t=0 تعطي 9. لازم 3.'],[r`$6-3e^{-10t}\ \text{A}$`,'راجعي RTh: الـ 2Ω توالي مع (3∥6)، المجموع 4.'],[r`$6(1-e^{-5t})\ \text{A}$`,'البداية 3 مو صفر.'],[r`$6-3e^{-5t}\ \text{A}$`,0]],
+  s:[S(r`نطفي المصدرين: 4A ← open، و 24V ← short:$$R_{Th}=2+(6\parallel3)=2+2=4\ \Omega,\quad\tau=\frac{0.8}{4}=0.2\ \text{s}$$`,{sw:{s:false},hide:['is','v24'],hl:['r2','r6','r3'],add:[W(5.2,1,5.2,3)]}),
+     S(r`$$i(t)=6+(3-6)e^{-5t}=6-3e^{-5t}\ \text{A}$$`,{sw:{s:false},hl:['l'],eq:{k:'gr',a:3,b:6,u:'A',y:'i',tau:'0.2 s'}})]},
+ {q:r`d) $v(t)$, $t\ge0^+$`,o:[[r`$12-6e^{-5t}\ \text{V}$`,'هذا جهد الـ 2Ω بس. ناقص جهد الملف.'],[r`$12+6e^{-5t}\ \text{V}$`,0],[r`$12e^{-5t}\ \text{V}$`,'هذا جهد الملف بس.'],[r`$12\ \text{V}$`,'هذي النهاية بس. قبلها الملف عليه جهد.']],
+  s:[S(r`$v$ هو جهد العقدة، يعني جهد فرع الـ 2Ω + الملف:$$v=2i+L\frac{di}{dt}$$`,{sw:{s:false},hl:['r2','l']}),
+     S(r`$$v=(12-6e^{-5t})+0.8(15e^{-5t})=12+6e^{-5t}\ \text{V}$$`,{sw:{s:false},hl:['r2','l'],eq:{k:'gr',a:18,b:12,u:'V',y:'v',tau:'0.2 s'}}),
+     S(r`تحقق عند $0^+$ (والملف فيه 3A): $4+\frac{24-V}{3}=\frac V6+3\Rightarrow V=18$ ✓ وقبل التبديل كان 6V، يعني قفز.`,{sw:{s:false},hl:['is','r3','r6'],add:[B(2,.08,'18 V')]})]}]},
+
+{id:'S6',g:'step',idea:'ثفنن + Step: شبكة كاملة على المكثف',stmt:r`The capacitor is initially charged to $v(0)=6$ V. The switch closes at $t=0$. Use Thévenin's theorem to find $v(t)$ and $i(t)$.`,
+ circ:[['V','vs',0,3,0,1,'36 V',{side:'l'}],['R','r6',0,1,1.6,1,'6 kΩ'],['R','r12',1.6,1,1.6,3,'12 kΩ'],['R','r4',1.6,1,3.2,1,'4 kΩ'],['sw','s',3.2,1,4.5,1,'t = 0',{open:true}],['C','c',4.5,1,4.5,3,'10 µF',{v:[[4.2,1.6],[4.2,2.65],[4.05,2.1,'v']]}],['a',null,3.85,1.4,'r','i','d'],W(0,3,4.5,3),...D([1.6,1],[1.6,3])],
+ parts:[
+ {q:r`a) Thévenin equivalent seen by C`,o:[[r`$36\ \text{V},\ 8\ \text{k}\Omega$`,'الجهد ينقسم بين الـ 6k والـ 12k.'],[r`$24\ \text{V},\ 4\ \text{k}\Omega$`,'نسيتي الـ 4k في RTh.'],[r`$24\ \text{V},\ 8\ \text{k}\Omega$`,0],[r`$24\ \text{V},\ 22\ \text{k}\Omega$`,'الـ 6 والـ 12 توازي بعد ما ينطفي المصدر.']],
+  s:[S(r`نشيل المكثف. الـ 4k معلّقة، فـ $V_{Th}$ = جهد الـ 12k:$$V_{Th}=36\cdot\frac{12}{18}=24\ \text{V}$$`,{sw:{s:false},hide:['c'],hl:['r6','r12'],add:[B(1.6,.08,'24 V')]}),
+     S(r`$$R_{Th}=4+(6\parallel12)=8\ \text{k}\Omega$$`,{sw:{s:false},hide:['c','vs'],hl:['r4','r6','r12'],add:[W(0,1,0,3)],eq:{k:'th',v:'24 V',r:'8 kΩ'}})]},
+ {q:r`b) $v(t)$`,o:[[r`$24-18e^{-12.5t}\ \text{V}$`,0],[r`$24(1-e^{-12.5t})\ \text{V}$`,'المكثف كان عليه 6V، مو صفر.'],[r`$24-6e^{-12.5t}\ \text{V}$`,'المعامل الفرق: 6 − 24 = −18.'],[r`$24-18e^{-80t}\ \text{V}$`,'حطيتي τ بالملي ثانية في الأس.']],
+  s:[S(r`المكافئ يعطيك كل شي: $v(\infty)=V_{Th}=24$ و $\tau=8k\times10\mu=80$ ms:$$v(t)=24+(6-24)e^{-12.5t}=24-18e^{-12.5t}\ \text{V}$$`,{sw:{s:false},hl:['c'],eq:{k:'gr',a:6,b:24,u:'V',y:'v',tau:'80 ms'}})]},
+ {q:r`c) $i(t)$`,o:[[r`$3e^{-12.5t}\ \text{mA}$`,'نسيتي الـ 6V اللي على المكثف: (24 − 6)/8.'],[r`$2.25e^{-12.5t}\ \text{mA}$`,0],[r`$4.5e^{-12.5t}\ \text{mA}$`,'قسمتي على 4k بدل 8k.'],[r`$3-2.25e^{-12.5t}\ \text{mA}$`,'تيار المكثف ينتهي عند صفر.']],
+  s:[S(r`من مكافئ ثفنن مباشرة:$$i=\frac{24-v}{8k}=\frac{18e^{-12.5t}}{8k}=2.25e^{-12.5t}\ \text{mA}$$ ونفسها $C\,dv/dt=10\mu(225)e^{-12.5t}$ ✓`,{sw:{s:false},hl:['r4'],eq:{k:'th',v:'24 V',r:'8 kΩ'}})]}]},
+
+{id:'S7',g:'step',idea:'RL step وفيها dependent source',stmt:r`The switch has been open for a long time and closes at $t=0$. Find $i(t)$ in the inductor and $i_x(t)$.`,
+ circ:[['V','vs',0,3,0,1,'12 V',{side:'l'}],['R','r4',0,1,1.6,1,'4 Ω'],['a',null,.8,1.42,'r','i_x','d'],['DI','g',1.6,3,1.6,1,'2i_x',{side:'r',dep:{k:'i',of:'r4',g:2}}],['R','r4b',3.2,1,3.2,3,'4 Ω'],['sw','s',3.2,1,4.5,1,'t = 0',{open:true}],['L','l',4.5,1,4.5,3,'0.5 H'],['a',null,4.2,2.5,'d','i','l'],W(1.6,1,3.2,1),W(0,3,4.5,3),...D([1.6,1],[1.6,3],[3.2,1],[3.2,3])],
+ parts:[
+ {q:r`a) $i(\infty)$`,o:[[r`$3\ \text{A}$`,'هذا ix بس. التابع يضيف 2ix.'],[r`$2.25\ \text{A}$`,'هذا تيار الـ 4Ω والدائرة مفتوحة.'],[r`$6\ \text{A}$`,'هذا المصدر التابع بس.'],[r`$9\ \text{A}$`,0]],
+  s:[S(r`$i(0)=0$ لأن المفتاح كان مفتوح. بعد وقت طويل الملف short، يعني $i(\infty)=i_{sc}$:$$i_x=\frac{12}{4}=3\ \text{A}$$`,{sw:{s:false},hide:['l'],hl:['r4'],dim:['r4b'],add:[W(4.5,1,4.5,3)]}),
+     S(r`$$i(\infty)=i_x+2i_x=9\ \text{A}$$`,{sw:{s:false},hide:['l'],hl:['r4','g'],dim:['r4b'],add:[W(4.5,1,4.5,3),['a',null,4.85,2,'d','9 A','r']]})]},
+ {q:r`b) $R_{Th}$ and $\tau$`,o:[[r`$2\ \Omega,\ 0.25\ \text{s}$`,'طفيتي المصدر التابع. لازم يبقى.'],[r`$1\ \Omega,\ 0.5\ \text{s}$`,0],[r`$8\ \Omega,\ 0.0625\ \text{s}$`,'جمعتي المقاومتين.'],[r`$1\ \Omega,\ 2\ \text{s}$`,'قلبتيها. τ = L/R = 0.5/1.']],
+  s:[S(r`فيه تابع، فنحتاج $V_{oc}$. نشيل الملف: $3\cdot\dfrac{12-V}{4}=\dfrac V4\Rightarrow V_{oc}=9$ V`,{sw:{s:false},hide:['l'],hl:['r4','g','r4b'],add:[B(2.4,.08,'9 V')]}),
+     S(r`$$R_{Th}=\frac{V_{oc}}{i_{sc}}=\frac{9}{9}=1\ \Omega,\quad\tau=\frac{0.5}{1}=0.5\ \text{s}$$`,{sw:{s:false},eq:{k:'th',v:'9 V',r:'1 Ω'}})]},
+ {q:r`c) $i(t)$`,o:[[r`$9e^{-2t}\ \text{A}$`,'هذي تنزل. هنا التيار يطلع من 0 إلى 9.'],[r`$9(1-e^{-0.5t})\ \text{A}$`,'الأس 1/τ = 2.'],[r`$9(1-e^{-2t})\ \text{A}$`,0],[r`$9(1-e^{-4t})\ \text{A}$`,'هذي لو RTh = 2 (طفيتي التابع).']],
+  s:[S(r`$$i(t)=9+(0-9)e^{-2t}=9(1-e^{-2t})\ \text{A}$$`,{sw:{s:false},hl:['l'],eq:{k:'gr',a:0,b:9,u:'A',y:'i',tau:'0.5 s'}})]},
+ {q:r`d) $i_x(t)$, $t\ge0^+$`,o:[[r`$3-2.25e^{-2t}\ \text{A}$`,0],[r`$3(1-e^{-2t})\ \text{A}$`,'ix ما تبدأ من صفر. عند 0⁺ قيمتها 0.75.'],[r`$2.25e^{-2t}\ \text{A}$`,'هذا تيار الـ 4Ω اليمين (vL/4).'],[r`$3+2.25e^{-2t}\ \text{A}$`,'vL تنطرح من الـ 12.']],
+  s:[S(r`جهد العقدة = جهد الملف:$$v_L=L\frac{di}{dt}=0.5(18)e^{-2t}=9e^{-2t}\ \text{V}$$`,{sw:{s:false},hl:['l'],add:[B(2.4,.08,'9e^{−2t}')]}),
+     S(r`$$i_x=\frac{12-v_L}{4}=3-2.25e^{-2t}\ \text{A}$$`,{sw:{s:false},hl:['r4']})]}]},
+
+{id:'S8',g:'step',idea:'المصدر u(t)، والجهد ينزل',stmt:r`The source is $v_s=24-18u(t)$ V. Find $v(t)$ and $i_C(t)$ for $t>0$.`,
+ circ:[['V','vs',0,3,0,1,'v_s',{side:'l'}],['R','r3',0,1,1.8,1,'3 kΩ'],['R','r6',1.8,1,1.8,3,'6 kΩ'],['C','c',3.6,1,3.6,3,'10 µF',{v:[[3.3,1.6],[3.3,2.65],[3.15,2.1,'v']]}],W(1.8,1,3.6,1),W(0,3,3.6,3),...D([1.8,1],[1.8,3])],
+ parts:[
+ {q:r`a) $v_s$ before and after $t=0$`,o:[[r`$24\ \text{V},\ 18\ \text{V}$`,'بعد t=0 تطرحين 18، مو تصير 18.'],[r`$24\ \text{V},\ 6\ \text{V}$`,0],[r`$0,\ 6\ \text{V}$`,'الـ 24 موجودة دايم. الـ u(t) تضرب الـ 18 بس.'],[r`$6\ \text{V},\ 24\ \text{V}$`,'عكستيهم. u(t) = 0 قبل و 1 بعد.']],
+  s:[S(r`$u(t)$ صفر قبل t=0 وواحد بعدها:$$t<0:\ v_s=24-0=24\ \text{V}$$ $$t>0:\ v_s=24-18=6\ \text{V}$$`,{hl:['vs']})]},
+ {q:r`b) $v(0)$ and $v(\infty)$`,o:[[r`$24\ \text{V},\ 6\ \text{V}$`,'نسيتي الـ divider بين 3k و 6k.'],[r`$8\ \text{V},\ 2\ \text{V}$`,'هذا جهد الـ 3k. المكثف على الـ 6k.'],[r`$0,\ 4\ \text{V}$`,'المصدر كان 24 من زمان، فالمكثف مشحون.'],[r`$16\ \text{V},\ 4\ \text{V}$`,0]],
+  s:[S(r`المكثف open في الحالتين، ونفس الـ divider $\frac{6}{9}$:$$v(0)=24\cdot\tfrac69=16\ \text{V}$$`,{hide:['c'],hl:['r3','r6'],add:[B(2.7,.08,'16 V'),B(-.1,.08,'24 V')]}),
+     S(r`$$v(\infty)=6\cdot\tfrac69=4\ \text{V}$$`,{hide:['c'],hl:['r3','r6'],add:[B(2.7,.08,'4 V'),B(-.1,.08,'6 V')]})]},
+ {q:r`c) $v(t)$`,o:[[r`$4+12e^{-50t}\ \text{V}$`,0],[r`$4-12e^{-50t}\ \text{V}$`,'عند t=0 تعطي −8. لازم 16.'],[r`$16e^{-50t}\ \text{V}$`,'المصدر ما انطفى، صار 6V. فالنهاية 4 مو صفر.'],[r`$4+16e^{-50t}\ \text{V}$`,'المعامل الفرق: 16 − 4 = 12.']],
+  s:[S(r`نطفي المصدر: $R_{Th}=3\parallel6=2\ \text{k}\Omega$، $\tau=2k\times10\mu=20$ ms.`,{hide:['vs','c'],hl:['r3','r6'],add:[W(0,1,0,3)]}),
+     S(r`$$v(t)=4+(16-4)e^{-50t}=4+12e^{-50t}\ \text{V}$$ لا تظنين إن Step يعني دايم يطلع. هنا نزل.`,{hl:['c'],eq:{k:'gr',a:16,b:4,u:'V',y:'v',tau:'20 ms'}})]},
+ {q:r`d) $i_C(t)$ (into the + terminal)`,o:[[r`$6e^{-50t}\ \text{mA}$`,'المقدار صح، بس المكثف يفرّغ، فالإشارة سالبة.'],[r`$-12e^{-50t}\ \text{mA}$`,'راجعي: 10µ × 12 × 50 = 6 mA.'],[r`$-6e^{-50t}\ \text{mA}$`,0],[r`$4-6e^{-50t}\ \text{mA}$`,'تيار المكثف ينتهي عند صفر.']],
+  s:[S(r`$$i_C=C\frac{dv}{dt}=10\mu(12)(-50)e^{-50t}=-6e^{-50t}\ \text{mA}$$`,{hl:['c'],add:[['a',null,3.95,1.4,'u','6 mA','r']]}),
+     S(r`تحقق عند $0^+$ ($v=16$): يجي من المصدر $\frac{6-16}{3k}=-3.33$، وينزل في الـ 6k $\frac{16}{6k}=2.67$، فـ $i_C=-3.33-2.67=-6$ mA ✓`,{hl:['r3','r6']})]}]},
+
+{id:'S9',g:'step',idea:'من المعادلة نرجع للعناصر',stmt:r`A capacitor is connected to a Thévenin equivalent. For $t>0$: $v=15-10e^{-20t}$ V and $i=2e^{-20t}$ mA. Find $v(0)$, $V_{Th}$, $C$ and $R_{Th}$.`,
+ circ:[['V','vs',0,3,0,1,'V_{Th}',{side:'l'}],['R','rth',0,1,2.2,1,'R_{Th}'],['a',null,2.7,1.38,'r','i','d'],W(2.2,1,3.4,1),['C','c',3.4,1,3.4,3,'C',{v:[[3.1,1.75],[3.1,2.65],[2.95,2.2,'v']]}],W(0,3,3.4,3)],
+ parts:[
+ {q:r`a) $v(0)$ and $V_{Th}$`,o:[[r`$15\ \text{V},\ 5\ \text{V}$`,'عكستيهم. عند t=0 الـ e = 1.'],[r`$5\ \text{V},\ 10\ \text{V}$`,'النهاية هي الرقم اللي بدون exponential.'],[r`$5\ \text{V},\ 15\ \text{V}$`,0],[r`$-10\ \text{V},\ 15\ \text{V}$`,'−10 هو الفرق v(0) − v(∞)، مو البداية.']],
+  s:[S(r`عند t=0 ($e^0=1$): $v(0)=15-10=5$ V`,{hl:['c'],eq:{k:'gr',a:5,b:15,u:'V',y:'v',tau:'50 ms'}}),
+     S(r`عند t→∞: $v(\infty)=15$ V. وقتها ما فيه تيار، فهو نفسه $V_{Th}=15$ V.`,{hide:['c'],hl:['vs']})]},
+ {q:r`b) $C$`,o:[[r`$10\ \mu\text{F}$`,0],[r`$200\ \mu\text{F}$`,'نسيتي ضرب المشتقة في 20.'],[r`$100\ \text{mF}$`,'راجعي الوحدات: التيار بالملي.'],[r`$0.1\ \mu\text{F}$`,'قلبتي القسمة أو الوحدة: C = i ÷ (dv/dt).']],
+  s:[S(r`$\dfrac{dv}{dt}=200e^{-20t}$ V/s، و $i=C\dfrac{dv}{dt}$:$$C=\frac{2m}{200}=10\ \mu\text{F}$$`,{hl:['c']})]},
+ {q:r`c) $R_{Th}$`,o:[[r`$7.5\ \text{k}\Omega$`,'قسمتي 15 على 2mA. جهد المقاومة هو 15 − v = 10.'],[r`$2.5\ \text{k}\Omega$`,'استخدمتي v(0) = 5. جهد المقاومة 10.'],[r`$2\ \text{k}\Omega$`,'τ = 1/20 = 50 ms، مو 20 ms.'],[r`$5\ \text{k}\Omega$`,0]],
+  s:[S(r`$\tau=\dfrac{1}{20}=50$ ms:$$R_{Th}=\frac{\tau}{C}=\frac{50m}{10\mu}=5\ \text{k}\Omega$$ تحقق: $\dfrac{15-5}{5k}=2$ mA ✓`,{hl:['rth']})]}]},
+
+{id:'S11',sx:1.08,g:'step',nb:1,idea:'المكثف بين عقدتين، مو على الأرضي',stmt:r`The switch has been closed for a long time and opens at $t=0$. Find the capacitor voltage $v(t)$ and the voltage $v_B(t)$ across the $4\ \text{k}\Omega$.`,
+ circ:[['V','vs',0,3,0,1,'12 V',{side:'l'}],['R','r1',0,1,1.5,1,'1 kΩ'],['C','c',1.5,1,3,1,'20 µF',{v:[[1.95,1.42],[2.6,1.42],[2.27,1.66,'v']]}],['sw','s',3,1,3,3,'t = 0',{open:false,side:'l'}],['R','r4',4.1,1,4.1,3,'4 kΩ'],['I','is',5.6,3,5.6,1,'2 mA',{side:'r'}],W(3,1,5.6,1),W(0,3,5.6,3),...D([3,1],[3,3],[4.1,1],[4.1,3])],
+ parts:[
+ {q:r`a) $v(0)$ and $v(\infty)$`,o:[[r`$12\ \text{V},\ 8\ \text{V}$`,'8 هو جهد العقدة B. جهد المكثف هو الفرق 12 − 8.'],[r`$12\ \text{V},\ 4\ \text{V}$`,0],[r`$4\ \text{V},\ 12\ \text{V}$`,'عكستيهم. المفتاح كان مسكّر قبل.'],[r`$12\ \text{V},\ 20\ \text{V}$`,'جمعتي. جهد المكثف = VA − VB.']],
+  s:[S(r`جهد المكثف هنا <b>فرق بين عقدتين</b>: $v=V_A-V_B$. قبل t=0 المفتاح يقصّر B على الأرضي، والمكثف open:$$v(0)=12-0=12\ \text{V}$$`,{hide:['c'],hl:['s'],add:[B(1.5,.1,'A: 12 V'),B(3.1,.1,'B: 0 V')]}),
+     S(r`بعد وقت طويل: المفتاح مفتوح والمكثف open، فالـ 2mA كلها في الـ 4k:$$V_B=2m\times4k=8\ \text{V}$$ $$v(\infty)=12-8=4\ \text{V}$$`,{sw:{s:true},hide:['c'],hl:['r4','is'],add:[B(1.5,.1,'A: 12 V'),B(3.1,.1,'B: 8 V')]})]},
+ {q:r`b) $\tau$`,o:[[r`$16\ \text{ms}$`,'خليتي الـ 1k والـ 4k توازي. من طرف المكثف لطرفه الثاني نمر فيهم توالي.'],[r`$80\ \text{ms}$`,'نسيتي الـ 1k.'],[r`$20\ \text{ms}$`,'نسيتي الـ 4k. مصدر التيار المطفي open، فالـ 4k باقية.'],[r`$0.1\ \text{s}$`,0]],
+  s:[S(r`نطفي المصدرين: 12V ← short، و 2mA ← open. من طرف المكثف اليسار: 1k للأرضي، ثم 4k لطرفه اليمين، توالي:$$R_{Th}=1+4=5\ \text{k}\Omega,\quad\tau=5k\times20\mu=0.1\ \text{s}$$`,{sw:{s:true},hide:['c','vs','is'],hl:['r1','r4'],add:[W(0,1,0,3)]})]},
+ {q:r`c) $v(t)$`,o:[[r`$4+8e^{-10t}\ \text{V}$`,0],[r`$4-8e^{-10t}\ \text{V}$`,'عند t=0 تعطي −4. لازم 12.'],[r`$12+4e^{-10t}\ \text{V}$`,'بدلتي بين النهاية والفرق.'],[r`$4+12e^{-10t}\ \text{V}$`,'المعامل الفرق: 12 − 4 = 8.']],
+  s:[S(r`$$v(t)=4+(12-4)e^{-10t}=4+8e^{-10t}\ \text{V}$$`,{sw:{s:true},hl:['c'],eq:{k:'gr',a:12,b:4,u:'V',y:'v',tau:'0.1 s'}})]},
+ {q:r`d) $v_B(t)$, $t\ge0^+$`,o:[[r`$8\ \text{V}$`,'هذي النهاية بس. قبلها المكثف يمرر تيار.'],[r`$8-8e^{-10t}\ \text{V}$`,'استخدمتي 12 − v. نسيتي هبوط الـ 1k.'],[r`$8-6.4e^{-10t}\ \text{V}$`,0],[r`$8+6.4e^{-10t}\ \text{V}$`,'إشارة iC سالبة لأن جهد المكثف ينقص.']],
+  s:[S(r`تيار المكثف (من A إلى B):$$i_C=C\frac{dv}{dt}=20\mu(-80)e^{-10t}=-1.6e^{-10t}\ \text{mA}$$`,{sw:{s:true},hl:['c']}),
+     S(r`KCL عند B: يدخل $2$ mA و $i_C$، ويطلع في الـ 4k:$$v_B=4k(2-1.6e^{-10t})m=8-6.4e^{-10t}\ \text{V}$$`,{sw:{s:true},hl:['r4','is'],add:[B(3.1,.1,'v_B')]})]}]},
+
+{id:'S12',g:'step',nb:1,idea:'RL من a إلى b، والتيار ينزل لقيمة جديدة',stmt:r`The make-before-break switch has been at a for a long time and moves to b at $t=0$. $i$ is directed downward in the inductor. Find $i(t)$, $v(t)$, and the time when $i=3$ A.`,
+ circ:[['V','v36',0,3,0,1,'36 V',{side:'l'}],['R','r6',0,1,1.3,1,'6 Ω'],['sp','sw',1.9,1.5,1.3,1,2.5,1,'a','a','b',{bx:0,by:-.25,tx:.2,ty:.05}],['L','l',1.9,1.5,1.9,3,'0.75 H',{side:'l',off:.33,v:[[2.2,1.95],[2.2,2.85],[2.35,2.4,'v']]}],W(2.5,1,3.3,1),['R','r30',3.3,1,3.3,3,'30 Ω',{off:.25}],['R','r10',3.3,1,5,1,'10 Ω'],['V','v20',5,3,5,1,'20 V',{side:'r'}],W(0,3,5,3),...D([1.9,3],[3.3,1],[3.3,3])],
+ parts:[
+ {q:r`a) $i(0)$ and $i(\infty)$`,o:[[r`$6\ \text{A},\ 0$`,'بعد t=0 فيه مصدر 20V، فهي Step مو Natural.'],[r`$6\ \text{A},\ 0.5\ \text{A}$`,'حطيتي الـ 30Ω في الطريق. الملف short يقصّرها.'],[r`$2\ \text{A},\ 6\ \text{A}$`,'عكستيهم. a قبل و b بعد.'],[r`$6\ \text{A},\ 2\ \text{A}$`,0]],
+  s:[S(r`على a: الملف short:$$i(0)=\frac{36}{6}=6\ \text{A}$$`,{hide:['l'],hl:['v36','r6'],dim:['r30','r10','v20'],add:[W(1.9,1.5,1.9,3)]}),
+     S(r`على b بعد وقت طويل: الملف short يقصّر الـ 30Ω:$$i(\infty)=\frac{20}{10}=2\ \text{A}$$`,{sw:{sw:'b'},hide:['l'],hl:['v20','r10'],dim:['v36','r6','r30'],add:[W(1.9,1.5,1.9,3)]})]},
+ {q:r`b) $i(t)$`,o:[[r`$2+4e^{-10t}\ \text{A}$`,0],[r`$2-4e^{-10t}\ \text{A}$`,'عند t=0 تعطي −2. لازم 6.'],[r`$2+4e^{-40t}\ \text{A}$`,'استخدمتي الـ 30Ω بس. Rth = 10∥30.'],[r`$2+6e^{-10t}\ \text{A}$`,'المعامل الفرق: 6 − 2 = 4.']],
+  s:[S(r`نطفي الـ 20V:$$R_{Th}=10\parallel30=7.5\ \Omega,\quad\tau=\frac{0.75}{7.5}=0.1\ \text{s}$$`,{sw:{sw:'b'},hide:['v20'],hl:['r10','r30'],dim:['v36','r6'],add:[W(5,1,5,3)]}),
+     S(r`$$i(t)=2+(6-2)e^{-10t}=2+4e^{-10t}\ \text{A}$$`,{sw:{sw:'b'},dim:['v36','r6'],hl:['l'],eq:{k:'gr',a:6,b:2,u:'A',y:'i',tau:'0.1 s'}})]},
+ {q:r`c) $v(t)$, $t\ge0^+$`,o:[[r`$20-30e^{-10t}\ \text{V}$`,'جهد الملف ينتهي عند صفر.'],[r`$-30e^{-10t}\ \text{V}$`,0],[r`$30e^{-10t}\ \text{V}$`,'التيار ينقص، فالمشتقة سالبة.'],[r`$-3e^{-10t}\ \text{V}$`,'نسيتي ضرب المشتقة في 10.']],
+  s:[S(r`$$v=L\frac{di}{dt}=0.75(4)(-10)e^{-10t}=-30e^{-10t}\ \text{V}$$`,{sw:{sw:'b'},dim:['v36','r6'],hl:['l']}),
+     S(r`تحقق عند $0^+$ والملف فيه 6A:$$\frac{20-v}{10}=\frac{v}{30}+6\Rightarrow v=-30\ \text{V}\ ✓$$`,{sw:{sw:'b'},dim:['v36','r6'],hl:['r10','r30'],add:[B(3.3,.08,'−30 V')]})]},
+ {q:r`d) Time when $i=3$ A`,o:[[r`$69\ \text{ms}$`,'حسبتي ln(6/3). لازم تطرحين النهاية 2 أول.'],[r`$100\ \text{ms}$`,'هذي τ. عندها i = 3.47A.'],[r`$139\ \text{ms}$`,0],[r`$400\ \text{ms}$`,'نسيتي الـ ln.']],
+  s:[S(r`$$3=2+4e^{-10t}\Rightarrow e^{-10t}=\frac14$$ $$t=0.1\ln4=139\ \text{ms}$$`,{sw:{sw:'b'},dim:['v36','r6'],hl:['l'],eq:{k:'gr',a:6,b:2,u:'A',y:'i',tau:'0.1 s'}})]}]},
+{id:'S13',sx:1.14,g:'step',nb:2,idea:'RL: البداية سالبة بسبب اتجاه مصدر التيار',stmt:r`The make-before-break switch has been at a for a long time and moves to b at $t=0$. $i$ is directed downward in the inductor. Find $i(t)$, $v(t)$, and the time when $v=20$ V.`,
+ circ:[['I','is',0,1,0,3,'4 A',{side:'l'}],['R','r5',1.2,1,1.2,3,'5 Ω',{side:'l',off:.25}],W(0,1,1.9,1),['sp','sw',2.5,1.5,1.9,1,3.1,1,'a','a','b',{bx:0,by:-.25,tx:.2,ty:.05}],['L','l',2.5,1.5,2.5,3,'0.4 H',{side:'l',off:.33,v:[[2.8,1.95],[2.8,2.85],[2.95,2.4,'v']]}],['R','r4',3.1,1,4.8,1,'4 Ω'],['V','v24',4.8,3,4.8,1,'24 V',{side:'r'}],W(0,3,4.8,3),...D([1.2,1],[1.2,3],[2.5,3])],
+ parts:[
+ {q:r`a) $i(0)$ and $i(\infty)$`,o:[[r`$4\ \text{A},\ 6\ \text{A}$`,'سهم المصدر نازل، فتياره يرجع طالع في الملف، عكس سهم i.'],[r`$-4\ \text{A},\ 6\ \text{A}$`,0],[r`$0,\ 6\ \text{A}$`,'المصدر كان موصول من زمان، فالملف فيه تيار.'],[r`$-4\ \text{A},\ -6\ \text{A}$`,'الـ 24V يدفع التيار نازل في الملف، فموجب.']],
+  s:[S(r`على a: الملف short يقصّر الـ 5Ω. الـ 4A تنزل في المصدر وترجع <b>طالعة</b> في الملف، والسهم $i$ نازل:$$i(0)=-4\ \text{A}$$`,{hide:['l'],hl:['is'],dim:['r5','r4','v24'],add:[W(2.5,1.5,2.5,3),['a',null,2.15,2.3,'u','4 A','l']]}),
+     S(r`على b بعد وقت طويل: الملف short:$$i(\infty)=\frac{24}{4}=6\ \text{A}$$`,{sw:{sw:'b'},hide:['l'],hl:['v24','r4'],dim:['is','r5'],add:[W(2.5,1.5,2.5,3),['a',null,2.15,2.3,'d','6 A','l']]})]},
+ {q:r`b) $i(t)$`,o:[[r`$6-2e^{-10t}\ \text{A}$`,'حسبتي 4 − 6. البداية سالبة: −4 − 6 = −10.'],[r`$6+10e^{-10t}\ \text{A}$`,'عند t=0 تعطي 16. لازم −4.'],[r`$6-10e^{-22.5t}\ \text{A}$`,'جمعتي الـ 5Ω. هي على جهة a، انفصلت.'],[r`$6-10e^{-10t}\ \text{A}$`,0]],
+  s:[S(r`$$\tau=\frac{L}{R}=\frac{0.4}{4}=0.1\ \text{s}$$ $$i(t)=6+(-4-6)e^{-10t}=6-10e^{-10t}\ \text{A}$$`,{sw:{sw:'b'},hl:['l','r4'],dim:['is','r5'],eq:{k:'gr',a:-4,b:6,u:'A',y:'i',tau:'0.1 s'}})]},
+ {q:r`c) $v(t)$, $t\ge0^+$`,o:[[r`$40e^{-10t}\ \text{V}$`,0],[r`$24e^{-10t}\ \text{V}$`,'هذا لو البداية صفر. الـ 4A تضيف 16V على الـ 4Ω.'],[r`$8e^{-10t}\ \text{V}$`,'أخذتي 24 − 16. اتجاه التيار الأول يخلي الـ 16 تنجمع.'],[r`$-40e^{-10t}\ \text{V}$`,'التيار يزيد، فالمشتقة موجبة.']],
+  s:[S(r`$$v=L\frac{di}{dt}=0.4(100)e^{-10t}=40e^{-10t}\ \text{V}$$`,{sw:{sw:'b'},hl:['l'],dim:['is','r5']}),
+     S(r`هل منطقي إن الملف عليه 40V والمصدر 24V؟ إيه: عند $0^+$ التيار لسا −4A، فيسوي 16V على الـ 4Ω <b>تنجمع</b> مع المصدر: $24+16=40$ ✓ (الدكتور يسأل هذا السؤال في مثال السلايد.)`,{sw:{sw:'b'},hl:['r4','v24'],dim:['is','r5']})]},
+ {q:r`d) Time when $v=20$ V`,o:[[r`$200\ \text{ms}$`,'نسيتي الـ ln.'],[r`$18\ \text{ms}$`,'استخدمتي 24 بدل 40.'],[r`$69\ \text{ms}$`,0],[r`$6.9\ \text{ms}$`,'غلطة عشرة في τ.']],
+  s:[S(r`$$20=40e^{-10t}\Rightarrow t=0.1\ln2=69\ \text{ms}$$`,{sw:{sw:'b'},hl:['l'],dim:['is','r5'],eq:{k:'gr',a:40,b:0,u:'V',y:'v',tau:'0.1 s'}})]}]},
+
+{id:'S14',sx:1.12,g:'step',nb:2,idea:'RC: النهاية سالبة، ونستخدم ثفنن على جهة b',stmt:r`The switch has been at a for a long time and moves to b at $t=0$. Note the polarity of the 50 V source. Find $v_o(t)$ and $i_o(t)$ ($i_o$ is directed to the left, into the capacitor).`,
+ circ:[['V','v30',0,3,0,1,'30 V',{side:'l'}],['R','r10',0,1,1.5,1,'10 kΩ'],['R','r20',1.5,1,1.5,3,'20 kΩ',{side:'l',off:.25}],W(1.5,1,2.1,1),['sp','sw',2.7,1.5,2.1,1,3.3,1,'a','a','b',{bx:0,by:-.25,tx:.2,ty:.05}],['C','c',2.7,1.5,2.7,3,'5 µF',{side:'l',off:.38,v:[[3,1.95],[3,2.85],[3.15,2.4,'v_o']]}],['R','r2',3.3,1,4.6,1,'2 kΩ'],['a',null,3.95,.25,'l','i_o','u'],['R','r40',4.6,1,4.6,3,'40 kΩ',{off:.25}],['R','r10b',4.6,1,6,1,'10 kΩ'],['V','v50',6,1,6,3,'50 V',{side:'r'}],W(0,3,6,3),...D([1.5,1],[1.5,3],[2.7,3],[4.6,1],[4.6,3])],
+ parts:[
+ {q:r`a) $v_o(0)$ and $v_o(\infty)$`,o:[[r`$20\ \text{V},\ 40\ \text{V}$`,'الـ + حق الـ 50V تحت، فالنهاية سالبة.'],[r`$30\ \text{V},\ -40\ \text{V}$`,'الـ 20k تسحب تيار، ففيه هبوط على الـ 10k.'],[r`$20\ \text{V},\ -50\ \text{V}$`,'الـ 40k تسحب تيار، ففيه divider.'],[r`$20\ \text{V},\ -40\ \text{V}$`,0]],
+  s:[S(r`على a: المكثف open:$$v_o(0)=30\cdot\frac{20}{30}=20\ \text{V}$$`,{hide:['c'],hl:['r10','r20'],dim:['r2','r40','r10b','v50'],add:[B(1.5,.1,'20 V')]}),
+     S(r`على b بعد وقت طويل: المكثف open، فالـ 2k ما فيها تيار. والـ + تحت:$$v_o(\infty)=-50\cdot\frac{40}{50}=-40\ \text{V}$$`,{sw:{sw:'b'},hide:['c'],hl:['r40','r10b','v50'],dim:['v30','r10','r20'],add:[B(4.95,.1,'−40 V')]})]},
+ {q:r`b) $\tau$`,o:[[r`$50\ \text{ms}$`,0],[r`$40\ \text{ms}$`,'نسيتي الـ 2k. تيارها صفر في النهاية، بس في RTh تنحسب.'],[r`$260\ \text{ms}$`,'جمعتيهم كلهم. الـ 10 والـ 40 توازي.'],[r`$33\ \text{ms}$`,'هذي مقاومات جهة a. المفتاح تركها.']],
+  s:[S(r`نطفي الـ 50V ونطالع من المكثف:$$R_{Th}=2+(40\parallel10)=2+8=10\ \text{k}\Omega$$ $$\tau=10k\times5\mu=50\ \text{ms}$$`,{sw:{sw:'b'},hide:['c','v50'],hl:['r2','r40','r10b'],dim:['v30','r10','r20'],add:[W(6,1,6,3)],eq:{k:'th',v:'−40 V',r:'10 kΩ'}})]},
+ {q:r`c) $v_o(t)$`,o:[[r`$-40+20e^{-20t}\ \text{V}$`,'المعامل الفرق: 20 − (−40) = 60.'],[r`$-40+60e^{-20t}\ \text{V}$`,0],[r`$-40-60e^{-20t}\ \text{V}$`,'عند t=0 تعطي −100. لازم 20.'],[r`$20-60e^{-20t}\ \text{V}$`,'بدلتي بين البداية والنهاية.']],
+  s:[S(r`$$v_o(t)=-40+[20-(-40)]e^{-20t}=-40+60e^{-20t}\ \text{V}$$`,{sw:{sw:'b'},hl:['c'],dim:['v30','r10','r20'],eq:{k:'gr',a:20,b:-40,u:'V',y:'v_o',tau:'50 ms'}})]},
+ {q:r`d) $i_o(t)$, $t\ge0^+$`,o:[[r`$6e^{-20t}\ \text{mA}$`,'الجهد ينزل، فالمشتقة سالبة.'],[r`$-4e^{-20t}\ \text{mA}$`,'نسيتي الـ 20V اللي على المكثف: (−40 − 20)/10k.'],[r`$-6e^{-20t}\ \text{mA}$`,0],[r`$-4-2e^{-20t}\ \text{mA}$`,'تيار المكثف ينتهي عند صفر.']],
+  s:[S(r`$i_o$ داخل للمكثف من جهة الـ +، فهو تيار المكثف نفسه:$$i_o=C\frac{dv_o}{dt}=5\mu(60)(-20)e^{-20t}=-6e^{-20t}\ \text{mA}$$`,{sw:{sw:'b'},hl:['c','r2'],dim:['v30','r10','r20']}),
+     S(r`تحقق من مكافئ ثفنن عند $0^+$: $\dfrac{-40-20}{10k}=-6$ mA ✓`,{sw:{sw:'b'},hl:['r2'],dim:['v30','r10','r20'],eq:{k:'th',v:'−40 V',r:'10 kΩ'}})]}]},
+{id:'S10',g:'step',idea:'تبديلين ورا بعض (Step ثم Natural)',stmt:r`The capacitor is uncharged. At $t=0$ the switch is placed at a, and at $t=0.1$ s it moves to b. Find $v$ at $t=0.1$ s, and $v(t)$ after that.`,
+ circ:[['V','vs',0,3,0,1,'20 V',{side:'l'}],['R','r10',0,1,1.7,1,'10 kΩ'],['sp','sw',2.3,1.5,1.7,1,2.9,1,'a','a','b',{bx:0,by:-.25,tx:.2,ty:.05,lab:'0.1 s'}],['C','c',2.3,1.5,2.3,3,'10 µF',{side:'l',off:.33,v:[[2.6,1.95],[2.6,2.85],[2.8,2.4,'v']]}],W(2.9,1,4,1),['R','r5',4,1,4,3,'5 kΩ'],W(0,3,4,3),...D([2.3,3])],
+ parts:[
+ {q:r`a) $v(t)$ for $0<t<0.1$ s`,o:[[r`$20e^{-10t}\ \text{V}$`,'هنا يشحن من صفر، مو يفرّغ.'],[r`$20(1-e^{-10t})\ \text{V}$`,0],[r`$20(1-e^{-0.1t})\ \text{V}$`,'الأس 1/τ = 10.'],[r`$20(1-e^{-30t})\ \text{V}$`,'الـ 5k مو موصولة في المرحلة الأولى.']],
+  s:[S(r`المرحلة الأولى Step: $v(0)=0$، $v(\infty)=20$، $\tau=10k\times10\mu=0.1$ s$$v=20(1-e^{-10t})\ \text{V}$$`,{dim:['r5'],hl:['r10','c'],eq:{k:'gr',a:0,b:20,u:'V',y:'v',tau:'0.1 s'}})]},
+ {q:r`b) $v(0.1)$`,o:[[r`$20\ \text{V}$`,'ما لحق يوصل. مر عليه τ وحدة بس.'],[r`$7.36\ \text{V}$`,'هذا الباقي (36.8%). الشحن يوصل 63.2%.'],[r`$12.64\ \text{V}$`,0],[r`$10\ \text{V}$`,'بعد τ وحدة يوصل 63.2%، مو النص.']],
+  s:[S(r`$$v(0.1)=20(1-e^{-1})=12.64\ \text{V}$$ وهذي هي القيمة الابتدائية للمرحلة الثانية، لأن جهد المكثف ما يقفز.`,{dim:['r5'],hl:['c'],add:[B(2.3,.15,'12.64 V')]})]},
+ {q:r`c) $v(t)$ for $t>0.1$ s`,o:[[r`$12.64e^{-20t}\ \text{V}$`,'العداد يبدأ من 0.1، فلازم (t − 0.1).'],[r`$20e^{-20(t-0.1)}\ \text{V}$`,'البداية 12.64، ما وصل للـ 20.'],[r`$12.64e^{-10(t-0.1)}\ \text{V}$`,'τ تغيرت: الحين 5k × 10µ = 50 ms.'],[r`$12.64e^{-20(t-0.1)}\ \text{V}$`,0]],
+  s:[S(r`المرحلة الثانية Natural: المكثف مع الـ 5k بس:$$\tau=5k\times10\mu=50\ \text{ms}$$`,{sw:{sw:'b'},dim:['vs','r10'],hl:['c','r5']}),
+     S(r`نبدأ العد من 0.1:$$v=12.64e^{-20(t-0.1)}\ \text{V}$$`,{sw:{sw:'b'},dim:['vs','r10'],hl:['c'],eq:{k:'gr',a:12.64,b:0,u:'V',y:'v',tau:'50 ms'}})]}]}
+];
+
+// widen crowded drawings: x is scaled by sx
+for(const q of DATA)if(q.sx){const k=q.sx,m=e=>{const t=e[0];if(t==='w'){for(let i=0;i<e[2].length;i+=2)e[2][i]*=k}else if(t==='d'||t==='t'||t==='x')e[1]*=k;else if(t==='a')e[2]*=k;else{e[2]*=k;e[4]*=k;if(t==='sp')e[6]*=k;const o=e[7];if(o&&o.v)for(const p of o.v)p[0]*=k}};q.circ.forEach(m);q.parts.forEach(p=>p.s.forEach(s=>(s.add||[]).forEach(m)))}
+
+const BK={"T15":"Nilsson P4.66, P4.67","T16":"Sadiku 4.29","T17":"Sadiku 4.53 · Nilsson P4.73, P4.84","S13":"Nilsson P7.37","S14":"Nilsson P7.52, P7.55","T1": "Sadiku 4.33 \u00b7 Nilsson P4.63", "T2": "Sadiku 4.36 \u00b7 Nilsson P4.68", "T3": "Sadiku 4.56 \u00b7 Nilsson P4.71", "T4": "Nilsson P4.64", "T5": "Sadiku 4.44 \u00b7 Nilsson P4.65", "T6": "Sadiku 4.59 \u00b7 Nilsson P4.72", "T7": "Sadiku 4.47, 4.57", "T8": "Sadiku 4.48", "T9": "Sadiku 4.63, 4.64 \u00b7 Nilsson P4.77, P4.78", "T10": "Nilsson P4.69, P4.70", "T11": "Sadiku 4.37, 4.39, 4.49 \u00b7 Nilsson P4.67", "T12": "Sadiku 4.43", "T13": "Sadiku 4.44, 4.51", "T14": "Sadiku 4.52, 4.54, 4.55 \u00b7 Nilsson P4.74", "N1": "Sadiku 7.11", "N2": "Sadiku 7.4", "N3": "Nilsson P7.10", "N4": "Sadiku 7.53(a)", "N5": "Nilsson P7.30", "N6": "Sadiku 7.1, 7.8 \u00b7 Nilsson P7.21", "N7": "Sadiku 7.19 \u00b7 Nilsson P7.14", "N8": "Sadiku 7.48, 7.63", "S1": "Sadiku 7.41, 7.42(a)", "S2": "Sadiku 7.40(b)", "S3": "Sadiku 7.44 \u00b7 Nilsson P7.55, P7.56", "S4": "Sadiku 7.54(a)", "S5": "Sadiku 7.54(b)", "S6": "Sadiku 7.45", "S7": "Sadiku 7.43 \u00b7 Nilsson P7.41", "S8": "Sadiku 7.61, 7.64 \u00b7 Nilsson P7.53", "S9": "Nilsson P7.48", "S10": "Sadiku 7.7 \u00b7 Nilsson P7.78", "S11": "Sadiku 7.39(b), 7.47", "S12": "Nilsson P7.37"};
+
+const SL={"T1": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 40"], "T5": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 33"], "T15": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 36"], "T16": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 37"], "T17": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 41"], "N1": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 7"], "N2": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 11"], "S3": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 25"], "S12": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 16"], "S13": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 16"], "S14": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 20"], "T10": [3, "زيادة عن السلايدات: القياسات مو مشروحة"], "N5": [3, "زيادة عن السلايدات: ما فيه مثال RC مع dependent"], "N7": [3, "زيادة عن السلايدات: ما فيه مثال RL مع dependent"], "S7": [3, "زيادة عن السلايدات: ما فيه مثال Step مع dependent"], "N8": [3, "زيادة عن السلايدات: دالة u(t) مو مشروحة"], "S8": [3, "زيادة عن السلايدات: دالة u(t) مو مشروحة"], "N6": [3, "زيادة عن السلايدات: ما فيه مثال من المعادلة للعناصر"], "S9": [3, "زيادة عن السلايدات: ما فيه مثال من المعادلة للعناصر"]};
+
+const U=58;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// text with _sub and ^sup
+const tx=s=>{s=esc(s);return s.replace(/_\{([^}]*)\}|_(\S)/g,(m,a,b)=>`<tspan baseline-shift="sub" font-size="72%">${a??b}</tspan>`).replace(/\^\{([^}]*)\}/g,(m,a)=>`<tspan baseline-shift="super" font-size="70%">${a}</tspan>`)};
+const P=v=>+(v*U).toFixed(1);
+function lead(x1,y1,x2,y2,bl){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,mx=(x1+x2)/2,my=(y1+y2)/2,h=bl/2;
+ return {mx,my,ang:Math.atan2(y2-y1,x2-x1)*180/Math.PI,w:`<path class="e" d="M${P(x1)} ${P(y1)}L${P(mx-ux*h)} ${P(my-uy*h)}M${P(mx+ux*h)} ${P(my+uy*h)}L${P(x2)} ${P(y2)}"/>`}}
+function body(type,o){const u=U;let s='';
+ if(type==='R'||type==='RV'){let d=`M${-.45*u} 0`;const n=6;for(let i=0;i<n;i++){d+=`L${(-.45+.9*(i+.5)/n)*u} ${(i%2?1:-1)*.17*u}`}d+=`L${.45*u} 0`;s=`<path class="e" d="${d}"/>`;if(type==='RV')s+=`<path class="e" d="M${-.4*u} ${.38*u}L${.38*u} ${-.4*u}M${.38*u} ${-.4*u}l${-.2*u} ${.02*u}M${.38*u} ${-.4*u}l${-.02*u} ${.2*u}"/>`}
+ else if(type==='L'){let d=`M${-.5*u} 0`;for(let i=0;i<4;i++){d+=`a${.125*u} ${.15*u} 0 0 1 ${.25*u} 0`}s=`<path class="e" d="${d}"/>`}
+ else if(type==='C'){s=`<path class="e" d="M${-.08*u} ${-.3*u}V${.3*u}M${.08*u} ${-.3*u}V${.3*u}"/>`}
+ else if(type==='V'||type==='I'){s=`<circle class="bgc" r="${.36*u}"/>`;if(type==='I')s+=`<path class="e" d="M${-.2*u} 0H${.2*u}M${.2*u} 0l${-.1*u} ${-.08*u}M${.2*u} 0l${-.1*u} ${.08*u}"/>`}
+ else if(type==='DV'||type==='DI'){const r=.4*u;s=`<path class="bgc" d="M${-r} 0L0 ${-r*.75}L${r} 0L0 ${r*.75}Z"/>`;if(type==='DI')s+=`<path class="e" d="M${-.2*u} 0H${.2*u}M${.2*u} 0l${-.1*u} ${-.08*u}M${.2*u} 0l${-.1*u} ${.08*u}"/>`}
+ return s}
+const BL={R:.9,RV:.9,L:1,C:.16,V:.72,I:.72,DV:.8,DI:.8};
+function labelAt(mx,my,horiz,side,lab,off){off=off??.5;let x=mx,y=my,a='middle';
+ side=side||(horiz?'u':'r');
+ if(side==='u')y-=off;else if(side==='d')y+=off+.25;else if(side==='r'){x+=off;a='start';y+=.08}else{x-=off;a='end';y+=.08}
+ return `<text x="${P(x)}" y="${P(y)}" text-anchor="${a}">${tx(lab)}</text>`}
+function draw(e,st){const [t]=e;let s='';
+ if(t==='w'){const p=e[2];let d='M'+P(p[0])+' '+P(p[1]);for(let i=2;i<p.length;i+=2)d+='L'+P(p[i])+' '+P(p[i+1]);return `<path class="e" d="${d}"/>`}
+ if(t==='d')return `<circle class="f" cx="${P(e[1])}" cy="${P(e[2])}" r="4.2"/>`;
+ if(t==='t'){const side=e[4]||'r';return `<circle class="bgc" cx="${P(e[1])}" cy="${P(e[2])}" r="5.5" style="stroke-width:2"/>`+labelAt(e[1],e[2],true,side,e[3],.3)}
+ if(t==='x'){const o=e[4]||{};const a=o.a||'middle';const txt=tx(e[3]);if(o.box){const w=(String(e[3]).replace(/_\{?|\}/g,'').length*10+14);const x0=a==='middle'?P(e[1])-w/2:a==='start'?P(e[1])-6:P(e[1])-w+6;return `<g class="tg"><rect class="tag2" x="${x0}" y="${P(e[2])-18}" width="${w}" height="26" rx="5"/><text x="${P(e[1])}" y="${P(e[2])+1}" text-anchor="${a}">${txt}</text></g>`}
+  return `<text x="${P(e[1])}" y="${P(e[2])}" text-anchor="${a}"${o.s?` style="font-size:${o.s}px"`:''}>${txt}</text>`}
+ if(t==='a'){const [,,x,y,dir,lab,side]=e;const v={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]}[dir];const h=.24;
+  const x1=x-v[0]*h,y1=y-v[1]*h,x2=x+v[0]*h,y2=y+v[1]*h;const px=-v[1],py=v[0];
+  s=`<path class="e" style="stroke-width:1.8" d="M${P(x1)} ${P(y1)}L${P(x2)} ${P(y2)}"/><path class="f" d="M${P(x2)} ${P(y2)}L${P(x2-v[0]*.13+px*.07)} ${P(y2-v[1]*.13+py*.07)}L${P(x2-v[0]*.13-px*.07)} ${P(y2-v[1]*.13-py*.07)}Z"/>`;
+  if(lab)s+=labelAt(x,y,dir==='r'||dir==='l',side,lab,side==='d'?.12:.28);return s}
+ if(t==='box'){const [,,x1,y1,x2,y2,lab]=e;return `<rect class="e" x="${P(x1)}" y="${P(y1)}" width="${P(x2-x1)}" height="${P(y2-y1)}" rx="8" style="stroke-dasharray:6 5"/><text x="${P((x1+x2)/2)}" y="${P((y1+y2)/2)+5}" text-anchor="middle">${tx(lab)}</text>`}
+ if(t==='sw'){const [,id,x1,y1,x2,y2,lab,o]=e;const open=st&&id in st?st[id]:o.open;const L=lead(x1,y1,x2,y2,.9);
+  const blade=open?`<path class="e" d="M${-.45*U} 0L${.32*U} ${-.42*U}"/>`:`<path class="e" d="M${-.45*U} 0L${.45*U} 0"/>`;
+  s=L.w+`<g transform="translate(${P(L.mx)} ${P(L.my)}) rotate(${L.ang})"><circle class="f" cx="${-.45*U}" r="3.6"/><circle class="f" cx="${.45*U}" r="3.6"/>${blade}</g>`;
+  const horiz=Math.abs(y2-y1)<.01;s+=labelAt(L.mx,L.my,horiz,o.side||(horiz?'u':'l'),lab||'t = 0',.62);return s}
+ if(t==='sp'){const [,id,px,py,ax,ay,bx,by,pos,la,lb,o]=e;const p=st&&id in st?st[id]:pos;const [cx,cy]=p==='a'?[ax,ay]:[bx,by];
+  const dx=cx-px,dy=cy-py,d=Math.hypot(dx,dy),k=(d-.1)/d;
+  s=`<circle class="bgc" cx="${P(ax)}" cy="${P(ay)}" r="4.5" style="stroke-width:2"/><circle class="bgc" cx="${P(bx)}" cy="${P(by)}" r="4.5" style="stroke-width:2"/><circle class="f" cx="${P(px)}" cy="${P(py)}" r="4.5"/><path class="e" d="M${P(px)} ${P(py)}L${P(px+dx*k)} ${P(py+dy*k)}"/>`;
+  const oo=o||{};s+=`<text x="${P(ax+(oo.ax??0))}" y="${P(ay+(oo.ay??-.22))}" text-anchor="middle" style="font-size:17px">${tx(la)}</text><text x="${P(bx+(oo.bx??-.22))}" y="${P(by+(oo.by??.08))}" text-anchor="middle" style="font-size:17px">${tx(lb)}</text><text x="${P(px+(oo.tx??.15))}" y="${P(py+(oo.ty??-.32))}" text-anchor="start" style="font-size:17px">${oo.lab||"t = 0"}</text>`;return s}
+ // two-terminal
+ const [,id,x1,y1,x2,y2,lab,o={}]=e;const bl=BL[t];const L=lead(x1,y1,x2,y2,bl);const horiz=Math.abs(y2-y1)<.01;
+ s=L.w+`<g transform="translate(${P(L.mx)} ${P(L.my)}) rotate(${L.ang})">${body(t,o)}</g>`;
+ if(t==='V'||t==='DV'){const Ln=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/Ln,uy=(y2-y1)/Ln,k=.17,px=P(L.mx+ux*k),py=P(L.my+uy*k),mx=P(L.mx-ux*k),my=P(L.my-uy*k),h=.075*U;
+  s+=`<path class="e" style="stroke-width:1.8" d="M${px-h} ${py}H${px+h}M${px} ${py-h}V${py+h}M${mx-h} ${my}H${mx+h}"/>`}
+ if(lab)s+=labelAt(L.mx,L.my,horiz,o.side,lab,o.off??((t==='V'||t==='I'||t==='DV'||t==='DI')?.55:.42));
+ if(o.v){const [vp,vm,vn,vs]=o.v;s+=`<text x="${P(vp[0])}" y="${P(vp[1])}" text-anchor="middle" style="font-size:15px">+</text><text x="${P(vm[0])}" y="${P(vm[1])}" text-anchor="middle" style="font-size:17px">−</text>`+(vn?`<text x="${P(vn[0])}" y="${P(vn[1])}" text-anchor="middle">${tx(vn[2])}</text>`:'')}
+ return s}
+function bounds(list){let a=[1e9,1e9,-1e9,-1e9];const add=(x,y)=>{a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.max(a[2],x);a[3]=Math.max(a[3],y)};
+ for(const e of list){const t=e[0];if(t==='w'){for(let i=0;i<e[2].length;i+=2)add(e[2][i],e[2][i+1])}else if(t==='d'||t==='t'||t==='x'||t==='a')add(e[1+(t==='a'?1:0)],e[2+(t==='a'?1:0)]);else if(t==='sp'){add(e[2],e[3]);add(e[4],e[5]);add(e[6],e[7])}else if(t==='box'){add(e[2],e[3]);add(e[4],e[5])}else{add(e[2],e[3]);add(e[4],e[5])}}return a}
+function svgOf(list,st,vb){const hl=new Set(st.hl||[]),dim=new Set(st.dim||[]),hide=new Set(st.hide||[]);let s='';
+ for(const e of list){const id=typeof e[1]==='string'?e[1]:null;if(id&&hide.has(id))continue;const c=id&&hl.has(id)?'hl':id&&dim.has(id)?'dim':'';s+=`<g${c?` class="${c}"`:''}>${draw(e,st.sw)}</g>`}
+ for(const e of (st.add||[]))s+=`<g class="add">${draw(e,st.sw)}</g>`;
+ const W=+vb.split(' ')[2];return `<svg viewBox="${vb}" style="width:${Math.round(W*1.15)}px" role="img" aria-label="circuit">${s}</svg>`}
+function vbOf(list,steps){let all=[...list];for(const p of steps)for(const s of p)all=all.concat(s.add||[]);const b=bounds(all);return `${P(b[0]-1.45)} ${P(b[1]-.85)} ${P(b[2]-b[0]+2.75)} ${P(b[3]-b[1]+1.7)}`}
+// equivalent circuits
+function eqList(q){const v=q.v,r=q.r;if(q.k==='no')return [['I','s',0,3,0,1,v,{side:'l'}],['w',null,[0,1,2.4,1]],['w',null,[0,3,2.4,3]],['R','r',1.4,3,1.4,1,r],['t',2.4,1,'a'],['t',2.4,3,'b']];
+ const L=[['V','s',0,3,0,1,v,{side:'l'}],['R','r',0,1,2.2,1,r],['w',null,[0,3,3,3]],['t',3,1,'a','u'],['t',3,3,'b','d']];if(q.k==='thl'){L.push(['w',null,[2.2,1,4.4,1]],['w',null,[3,3,4.4,3]],['RV','rl',4.4,1,4.4,3,q.rl||'R_L'])}else L.splice(2,0,['w',null,[2.2,1,3,1]]);return L}
+function eqSvg(q){const l=eqList(q);const b=bounds(l);return `<div class="cap">${esc(q.cap||(q.k==='no'?'مكافئ نورتن':'مكافئ ثفنن'))}</div>`+svgOf(l,{},`${P(b[0]-1.6)} ${P(b[1]-.8)} ${P(b[2]-b[0]+3)} ${P(b[3]-b[1]+1.6)}`).replace('<svg','<svg style="max-width:300px"')}
+
+
+// response curve: from a (t=0) to b (t=∞)
+function curve(q){const hi=Math.max(q.a,q.b,0),lo=Math.min(q.a,q.b,0),Y=v=>120-(v-lo)/(hi-lo)*95,X=t=>50+t*42;let d='';
+ for(let i=0;i<=60;i++){const t=i/12;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(q.b+(q.a-q.b)*Math.exp(-t)).toFixed(1)}
+ return `<div class="cap">الشكل مع الزمن</div><svg viewBox="0 0 330 150" width="330" role="img" aria-label="response curve"><path class="e" style="stroke-width:1.5" d="M50 14V126M50 ${Y(0)}H270"/><path class="e" style="stroke-width:1.5;stroke-dasharray:5 5" d="M50 ${Y(q.b)}H262M${X(1)} ${Y(q.b+(q.a-q.b)/Math.E)}V128"/><path class="e" style="stroke:var(--c);stroke-width:3.5" d="${d}"/><circle class="f" cx="50" cy="${Y(q.a)}" r="4.5"/><g style="direction:ltr"><text x="42" y="${Y(q.a)+6}" text-anchor="end" style="font-size:16px">${String(q.a).replace('-','−')}</text><text x="268" y="${Y(q.b)+6}" style="font-size:16px">${q.b} ${q.u}</text><text x="${X(1)}" y="146" text-anchor="middle" style="font-size:15px">τ = ${q.tau}</text></g></svg>`}
+const $=i=>document.getElementById(i),G={th:['ثفنن','Thévenin'],nat:['ناتشورال','Natural'],step:['ستيب','Step']};
+const KEY='ee201-tns';let ST={a:{},cur:'T1'};try{ST={...ST,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let op={p:-1,k:0};
+const Q=()=>DATA.find(q=>q.id===ST.cur)||DATA[0],lv=q=>(SL[q.id]||[2])[0],num=q=>DATA.filter(x=>x.g===q.g).indexOf(q)+1,vis=()=>DATA.filter(q=>!ST.f||lv(q)<3),of=g=>vis().filter(q=>q.g===g);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const good=(q,i)=>ST.a[q.id+i]!==undefined&&ST.a[q.id+i]>=0&&q.parts[i].o[ST.a[q.id+i]][1]===0;
+const stat=q=>{const n=q.parts.filter((_,i)=>ST.a[q.id+i]!==undefined).length;return !n?'':n&&q.parts.some((_,i)=>ST.a[q.id+i]!==undefined&&!good(q,i))?'bad':n===q.parts.length?'ok':'part'};
+const lab={'':'ما حليتيه',bad:'فيه غلط',ok:'كله صح',part:'ناقص'};
+const math=el=>{if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+function chrome(){const q=Q();document.body.dataset.g=q.g;
+ $('tabs').innerHTML=Object.entries(G).map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===q.g}">${n[0]}<small>${of(g).filter(x=>stat(x)==='ok').length} من ${of(g).length} صح</small></button>`).join('');
+ $('nums').innerHTML=of(q.g).map((x,i)=>`<button data-q="${x.id}" class="${stat(x)}" aria-current="${x===q}" aria-label="سؤال ${num(x)}: ${lab[stat(x)]}">${num(x)}</button>`).join('');
+ $('mg').innerHTML=Object.entries(G).map(([g,n])=>`<div><h3 style="color:var(--${g})">${n[0]} ${n[1]}</h3>${of(g).map(x=>`<button data-q="${x.id}" class="${stat(x)}"><i></i><span>${x.idea}${lv(x)===1?' <b class="m1">مثال السلايد</b>':lv(x)===3?' <small>زيادة</small>':''}</span></button>`).join('')}</div>`).join('')}
+function fig(){const q=Q(),st=op.p>=0?q.parts[op.p].s[op.k]:{},vb=q.vb||(q.vb=vbOf(q.circ,q.parts.map(p=>p.s)));
+ document.querySelector('.cv').innerHTML=svgOf(q.circ,st,vb);const e=document.querySelector('.eqv');e.innerHTML=!st.eq?'':st.eq.k==='gr'?curve(st.eq):eqSvg(st.eq)}
+function parts(){const q=Q(),box=document.querySelector('.ps');
+ box.innerHTML=q.parts.map((p,i)=>{const v=ST.a[q.id+i],done=v!==undefined,on=op.p===i;const ci=p.o.findIndex(o=>o[1]===0);
+  let h=`<div class="p" data-i="${i}"><div class="pq">${p.q}</div><div class="os">${p.o.map((o,j)=>`<button class="o ${done&&j===ci?'r':done&&j===v?'x':''}" data-o="${j}" ${done?'disabled':''}><b>${'ABCD'[j]}</b><span>${o[0]}</span></button>`).join('')}</div>`;
+  if(!done)return h+`<div class="act"><button data-x="idk">ما عرفت، وريني الحل</button></div></div>`;
+  h+=`<div class="fb">${v===ci?'<b class="g1">صح.</b> قارني طريقتك بالحل.':v<0?`الجواب <b>${'ABCD'[ci]}</b>. امشي مع الحل وبعدين أعيديها.`:`<b class="b1">غلط.</b> ${p.o[v][1]}<br>الجواب <b>${'ABCD'[ci]}</b>.`}</div><div class="act"><button class="go" data-x="sol">${on?'إغلاق الحل':'الحل على الدائرة'}</button><button data-x="again">أعيديها</button></div>`;
+  if(on)h+=`<div class="sp"><div class="sn">خطوة ${op.k+1} من ${p.s.length}</div><div class="sx">${p.s[op.k].p}</div><div class="nv"><button data-x="pv" ${op.k?'':'disabled'}>السابق</button><button class="nx" data-x="nx" ${op.k<p.s.length-1?'':'disabled'}>التالي</button></div></div>`;
+  return h+'</div>'}).join('');math(box)}
+function show(){const q=Q(),V=vis(),j=V.indexOf(q),nx=V[j+1],pv=V[j-1];$('hide3').checked=!!ST.f;chrome();
+ $('q').innerHTML=`<div class="idea"><span>سؤال ${num(q)}</span><h2>${q.idea}</h2></div><div class="bk"><span class="lv l${lv(q)}">${(SL[q.id]||[2,'نفس طرق السلايدات، والدائرة مختلفة'])[1]}</span><br>مسائل قريبة في الكتاب: <bdi dir="ltr">${BK[q.id]}</bdi></div><div class="st">${q.stmt}</div><div class="g"><div class="fig"><div class="cv"></div><div class="eqv"></div></div><div class="ps"></div></div><div class="end">${pv?`<button data-q="${pv.id}">السؤال السابق</button>`:''}${nx?`<button class="pri" data-q="${nx.id}">السؤال التالي</button>`:''}<button id="tomap">خريطة الأفكار</button></div>`;
+ math(document.querySelector('.st'));fig();parts();save()}
+function go(id){ST.cur=id;op={p:-1,k:0};show();scrollTo(0,0)}
+$('hide3').addEventListener('change',e=>{ST.f=e.target.checked?1:0;if(ST.f&&lv(Q())===3)go(of(Q().g)[0].id);else show()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q();
+ if(b.dataset.q)return go(b.dataset.q);
+ if(b.dataset.g){const l=of(b.dataset.g);return go((l.find(x=>stat(x)==='')||l[0]).id)}
+ if(b.id==='tomap')return $('map').scrollIntoView();
+ if(b.id==='wrong'){const w=[];DATA.forEach(x=>x.parts.forEach((_,i)=>{const v=ST.a[x.id+i];if(v!==undefined&&!good(x,i)){delete ST.a[x.id+i];w.includes(x)||w.push(x)}}));if(!w.length){$('msg').textContent='ما عندك أخطاء للحين.';return}$('msg').textContent='';return go(w[0].id)}
+ if(b.id==='reset'){if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='متأكدة؟ اضغطي مرة ثانية للمسح';return}b.dataset.s='';b.textContent='ابدئي من جديد';ST.a={};return go('T1')}
+ const pe=b.closest('.p');if(!pe)return;const i=+pe.dataset.i,x=b.dataset.x;
+ if(b.dataset.o){ST.a[q.id+i]=+b.dataset.o}
+ else if(x==='idk'){ST.a[q.id+i]=-1;op={p:i,k:0}}
+ else if(x==='sol')op=op.p===i?{p:-1,k:0}:{p:i,k:0};
+ else if(x==='again'){delete ST.a[q.id+i];if(op.p===i)op={p:-1,k:0}}
+ else if(x==='nx')op.k++;else if(x==='pv')op.k--;
+ const y=pe.getBoundingClientRect().top;chrome();fig();parts();save();
+ const n=document.querySelector(`.p[data-i="${i}"]`);
+ const f=document.querySelector('.fig').getBoundingClientRect(),t=(n.querySelector('.sp')||n).getBoundingClientRect();
+ if(op.p===i&&n.querySelector('.sp')&&innerWidth<=860){scrollBy(0,t.top-f.bottom-8)}else scrollBy(0,n.getBoundingClientRect().top-y);
+ const foc=x&&n.querySelector(`[data-x="${x}"]:not(:disabled)`);if(foc)foc.focus({preventScroll:true})});
+show();
+}
+</script>
+<img src="https://hits.sh/shortttti.github.io/ee-ex.svg" alt="" width="1" height="1" referrerpolicy="no-referrer" loading="eager" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true">
+</body>
+</html>
