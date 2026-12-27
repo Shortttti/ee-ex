@@ -747,6 +747,47 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 show();
 }
 </script>
+<!-- الملاحظات والتقييم -->
+<style>
+#fbb{position:fixed;bottom:16px;left:16px;z-index:20;border:0;border-radius:30px;background:var(--c);color:var(--bg);font-weight:700;padding:9px 18px;min-height:46px;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+#fbd{width:min(460px,calc(100vw - 28px));max-height:92vh;overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px;text-align:start}
+#fbd::backdrop{background:rgba(5,10,28,.6)}
+#fbd h2{font-size:24px;margin:0 0 6px;outline:0}#fbd p{margin:0 0 8px;color:var(--mute)}
+#fbd label{display:block;font-weight:600;margin-top:10px}
+#fbd input,#fbd textarea{display:block;width:100%;font:inherit;font-weight:400;color:inherit;background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:4px}
+#fbd textarea{min-height:110px;resize:vertical}
+#fbr{display:flex;gap:6px;justify-content:center;margin:12px 0}
+#fbr button{width:52px;height:52px;padding:0;font-size:26px;border:2px solid var(--line);border-radius:12px;background:var(--soft)}
+#fbr button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+#fbd #fbo{min-height:1.7em;margin:8px 0;color:var(--bad);font-weight:600}
+.fbrow{display:flex;gap:8px}.fbrow button{min-height:46px;border-radius:10px;border:1.5px solid var(--c);background:none;color:var(--c);padding:0 20px;font-weight:600}.fbrow .fbgo{background:var(--c);color:var(--bg)}
+body{padding-bottom:64px}
+</style>
+<button id="fbb" hidden>💬 ملاحظة</button>
+<dialog id="fbd" aria-labelledby="fbt"></dialog>
+<script>
+{
+const KEY='f300a287-5ccf-4a34-a367-7f327307ebb7',SITE='تدريب ثفنن و Natural و Step',d=document.getElementById('fbd'),b=document.getElementById('fbb');
+const where=()=>[document.querySelector('#tabs [aria-pressed=true]')?.firstChild.textContent,document.querySelector('.idea')?.innerText.replace(/\s+/g,' ')].filter(Boolean).join(' · ')||'—';
+const open=auto=>{let rate=0;
+ d.innerHTML=`<h2 id="fbt" tabindex="-1" autofocus>${auto?'أهلًا فيك!':'رأيك يهمني'}</h2><p>${auto?'لو عندك ملاحظة أو اقتراح أو لقيت غلط، اكتبه هنا ويوصلني على طول.':'عندك ملاحظة أو اقتراح أو لقيت غلط؟ اكتبه هنا ويوصلني على طول.'}</p>
+ <div id="fbr" role="group" aria-label="التقييم">${['😕','😐','🙂','😀','🤩'].map((e,i)=>`<button data-r="${i+1}" aria-pressed="false" aria-label="${i+1} من 5">${e}</button>`).join('')}</div>
+ <label>اسمك (اختياري)<input id="fbn" maxlength="60" autocomplete="off"></label><label>ملاحظتك<textarea id="fbm" maxlength="2000"></textarea></label>
+ <p id="fbo" role="status"></p><div class="fbrow"><button class="fbgo" id="fbs">أرسل</button><button id="fbx">${auto?'لا شكرًا':'إلغاء'}</button></div>`;
+ const $=i=>d.querySelector('#'+i);$('fbx').onclick=()=>d.close();
+ $('fbr').onclick=e=>{const t=e.target.closest('button');if(!t)return;rate=+t.dataset.r;d.querySelectorAll('#fbr button').forEach(x=>x.setAttribute('aria-pressed',x===t))};
+ $('fbs').onclick=async()=>{const msg=$('fbm').value.trim();if(!msg&&!rate){$('fbo').textContent='اكتب ملاحظة أو اختر تقييم.';return}
+  const s=$('fbs');s.disabled=true;s.textContent='يرسل…';$('fbo').textContent='';
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'ملاحظة جديدة على موقع '+SITE,from_name:SITE,'الاسم':$('fbn').value.trim()||'بدون اسم','التقييم':rate?rate+' / 5':'—','الملاحظة':msg||'—','الصفحة':where()})});
+   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+   d.innerHTML='<h2 id="fbt">شكرًا!</h2><p>وصلتني ملاحظتك.</p><div class="fbrow"><button class="fbgo">تمام</button></div>';d.querySelector('button').onclick=()=>d.close()}
+  catch(e){s.disabled=false;s.textContent='أرسل';$('fbo').textContent='ما انرسلت، تأكد من الإنترنت وجرب مرة ثانية.'}};
+ d.showModal()};
+if(/\.github\.io$/.test(location.hostname)){b.hidden=false;b.onclick=()=>open(false);
+ let seen=false;try{seen=localStorage.getItem('eeex_fb');localStorage.setItem('eeex_fb','1')}catch(e){seen=true}
+ if(!seen)setTimeout(()=>{const a=document.activeElement;if(!d.open&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))open(true)},4000)}
+}
+</script>
 <img src="https://hits.sh/shortttti.github.io/ee-ex.svg" alt="" width="1" height="1" referrerpolicy="no-referrer" loading="eager" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true">
 </body>
 </html>
