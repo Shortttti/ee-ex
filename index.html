@@ -9,11 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Red+Hat+Display:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1226);--soft:light-dark(#f2f4fa,#131d3b);--ink:light-dark(#101828,#e8ecf6);--mute:light-dark(#566079,#a2acc8);--line:light-dark(#d5dbea,#2a3763);--band:#0b1f4b;--th:light-dark(#0b7a75,#4fd1c9);--nat:light-dark(#1d4ed8,#8aa8ff);--step:light-dark(#d10f58,#ff6b9f);--node:light-dark(#7c3aed,#b79bff);--mesh:light-dark(#b45309,#ffb454);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#ff8a8a);--c:var(--th)}
+:root{color-scheme:light dark;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#ff8a8a);
+--band:#9d174d;--bt:#fff;--bs:#ffdbe8;--tab:#7a0f3a;--bg:light-dark(#fff,#1c0e17);--soft:light-dark(#fdedf4,#321a29);--ink:light-dark(#2b0f1d,#fdeaf2);--mute:light-dark(#7a4a5f,#d3a9bc);--line:light-dark(#efcbda,#5a3349);--c:light-dark(#be185d,#ff8fb9)}
+:root[data-t=bahr]{--band:#0b6b78;--bs:#d3f4f7;--tab:#07505b;--bg:light-dark(#fff,#07191d);--soft:light-dark(#e6f6f7,#10303a);--ink:light-dark(#062a31,#e4f8fa);--mute:light-dark(#3f6971,#98c2ca);--line:light-dark(#bfe0e4,#265560);--c:light-dark(#0b7285,#5fdcec)}
+:root[data-t=shams]{--band:#ffc93c;--bt:#3b2300;--bs:#5a3a05;--tab:#f0ad0e;--bg:light-dark(#fff,#1d1606);--soft:light-dark(#fff5d6,#352a0e);--ink:light-dark(#2f2104,#fdf3d9);--mute:light-dark(#6e5720,#d0bb85);--line:light-dark(#f0dca3,#5c4a1c);--c:light-dark(#b4460a,#ffc24d)}
+:root{--th:var(--c);--nat:var(--c);--step:var(--c);--node:var(--c);--mesh:var(--c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic","Red Hat Display",system-ui,sans-serif;overflow-x:clip}
-body[data-g=node]{--c:var(--node)}body[data-g=mesh]{--c:var(--mesh)}body[data-g=nat]{--c:var(--nat)}body[data-g=step]{--c:var(--step)}
 h1,h2{line-height:1.25;margin:0}button{font:inherit;color:inherit;cursor:pointer}
 .w{max-width:1120px;margin:0 auto;padding:0 16px}
 [hidden]{display:none!important}
@@ -24,12 +27,12 @@ h1,h2{line-height:1.25;margin:0}button{font:inherit;color:inherit;cursor:pointer
 </head>
 <body data-g="node">
 <style>
-header{background:var(--band);color:#fff;padding:18px 0 0}
+header{background:var(--band);color:var(--bt);padding:18px 0 0}
 header h1{font-size:clamp(25px,4.4vw,38px)}
-header p{margin:4px 0 14px;color:#cdd6ee;font-size:16px}
+header p{margin:4px 0 14px;color:var(--bs);font-size:16px}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.tabs button{border:0;background:#1a3270;color:#fff;border-radius:12px 12px 0 0;padding:8px 6px 10px;font-weight:700;min-height:60px;line-height:1.3}
-.tabs small{display:block;font-weight:400;font-size:14px;color:#cdd6ee}
+.tabs button{border:0;background:var(--tab);color:var(--bt);border-radius:12px 12px 0 0;padding:8px 6px 10px;font-weight:700;min-height:60px;line-height:1.3}
+.tabs small{display:block;font-weight:400;font-size:14px;color:var(--bs)}
 .tabs [aria-pressed=true]{background:var(--bg);color:var(--ink)}.tabs [aria-pressed=true] small{color:var(--mute)}
 @media(max-width:560px){.tabs{gap:3px}.tabs button{font-size:14.5px;padding:8px 1px}.tabs small{font-size:13px}}
 .nums{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0 4px}
@@ -38,7 +41,7 @@ header p{margin:4px 0 14px;color:#cdd6ee;font-size:16px}
 .nums [aria-current=true]{outline:3px solid var(--c);outline-offset:2px}
 </style>
 <header><div class="w">
-<h1>تدريب دوائر EE 201</h1>
+<div class="ht"><h1>تدريب دوائر EE 201</h1><div id="th" role="group" aria-label="لون الموقع"></div></div>
 <p>ابني المعادلة، اختاري جوابك، وشوفي الحل على الدائرة نفسها.</p>
 <div class="tabs" id="tabs"></div>
 </div></header>
@@ -104,11 +107,24 @@ svg .fl0{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-da
 @keyframes cf{to{transform:translateY(105vh) rotate(620deg);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}}
 </style>
+<style>
+.ht{display:flex;justify-content:space-between;align-items:center;gap:8px}#th{display:flex;flex:none}
+#th button{width:40px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}#th button::before{content:"";width:24px;height:24px;border-radius:50%;border:2.5px solid var(--bt)}#th [aria-pressed=true]::before{width:32px;height:32px}
+#th [data-t=toot]::before{background:#d6246e}#th [data-t=bahr]::before{background:#17a2b8}#th [data-t=shams]::before{background:#ffc93c}
+#chb{background:var(--c);color:var(--bg);border:0;border-radius:12px;min-height:44px;padding:4px 18px;font-weight:700}
+.tip{margin:0 auto;text-align:center;font-size:16px}.eqv .rst{flex:none;border:2px solid var(--line);background:none;border-radius:10px;min-height:44px;padding:2px 12px;font-size:15px;display:block;margin:4px auto}
+svg .hit[data-tap]{fill:var(--c);fill-opacity:.09}svg .hit[data-tap]:hover{fill-opacity:.2}
+.lv2 p{margin:0 0 6px}
+#chd{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 20px));max-height:94vh;background:var(--bg);color:var(--ink);overflow-y:auto}#chd::backdrop{background:#0009}
+#chd h3{margin:8px 0 2px;font-size:19px}#chd p{margin:4px 0}#chd .sub{color:var(--mute);font-size:15px}#chd .cv svg{display:block;max-width:100%;height:auto;max-height:34vh;margin:8px auto;direction:ltr}#chd .bt{margin-top:10px}#chd .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#chd .act button,.chh button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:46px;padding:4px 18px;font-weight:600}#chd .act .go{background:var(--c);border-color:var(--c);color:var(--bg)}
+.chh{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:8px}.chh button{font-size:15px}.big{font:700 74px/1.1 "Red Hat Display",sans-serif;color:var(--c)}
+.tb{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.tb i{display:block;height:100%;background:var(--c)}.bt .yes{border-color:var(--ok);background:var(--soft)}#chd .bt button:disabled{color:inherit;opacity:1}#chd .bt button.no{opacity:.6}
+</style>
 <main class="w">
 <div class="nums" id="nums" role="group" aria-label="الأسئلة"></div>
-<div class="bar"><label class="fl"><input type="checkbox" id="hide3"> أخفي الأسئلة الزيادة عن السلايدات</label><div class="sc" id="sc" aria-live="polite"></div></div>
+<div class="bar"><label class="fl"><input type="checkbox" id="hide3"> أخفي الأسئلة الزيادة عن السلايدات</label><button id="chb">تحدي الدقيقة</button><div class="sc" id="sc" aria-live="polite"></div></div>
 <div id="q"></div>
-</main>
+</main><dialog id="chd" aria-label="تحدي الدقيقة"></dialog>
 
 <style>
 .map{background:var(--soft);padding:26px 0 40px}
@@ -1072,7 +1088,7 @@ const stat=q=>{const n=q.parts.filter((_,i)=>ST.a[q.id+i]!==undefined).length;re
 const lab={'':'ما حليتيه',bad:'فيه غلط',ok:'كله صح',part:'ناقص'};
 const math=el=>{if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
 const pts=()=>Object.values(ST.w).filter(x=>x>0).length*10+Object.keys(ST.b).filter(k=>ST.b[k]).length*5;
-function party(){const c=document.createElement('div');c.className='cf';c.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${(i*37)%100}%;background:${PAL[i%5]};animation-delay:${(i%9)*.07}s"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),2600)}
+function party(h){const c=document.createElement('div');c.className='cf';c.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${(i*37)%100}%;background:${PAL[i%5]};animation-delay:${(i%9)*.07}s"></i>`).join('');(h||document.body).append(c);setTimeout(()=>c.remove(),2600)}
 function chrome(){const q=Q();document.body.dataset.g=q.g;$('sc').innerHTML=`<span>${pts()} نقطة</span>${ST.sk>1?`<span class="hot">${ST.sk} صح ورا بعض</span>`:''}`;
  $('tabs').innerHTML=Object.entries(G).map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===q.g}">${n[0]}<small>${of(g).filter(x=>stat(x)==='ok').length}/${of(g).length}</small></button>`).join('');
  $('nums').innerHTML=of(q.g).map((x,i)=>`<button data-q="${x.id}" class="${stat(x)}" aria-current="${x===q}" aria-label="سؤال ${num(x)}: ${lab[stat(x)]}">${num(x)}</button>`).join('');
@@ -1080,7 +1096,8 @@ function chrome(){const q=Q();document.body.dataset.g=q.g;$('sc').innerHTML=`<sp
 const vbx=q=>q.vb||(q.vb=vbOf([...q.circ,...(q.nv?q.nv.N.map(n=>['x',n[1]+(n[3]||0),n[2]+(n[4]??-.92),'']):[]),...(q.ms?[['x',q.ms[0][1],3.15,'']]:[]),...(q.pad?[['x',...q.pad,'']]:[])],q.parts.map(p=>p.s)));
 function bnow(q){const E=eqs(q),b=bd[q.id]||(bd[q.id]={e:0,f:{},t:0});return {E,b,x:E[b.e]}}
 function fig(){const q=Q(),cv=document.querySelector('.cv'),ev=document.querySelector('.eqv');let st=op.p>=0?q.parts[op.p].s[op.k]:{};ev.innerHTML='';
- if(live&&has(q))return drawLive();
+ if(live)return live.k?drawLab():drawLive();
+ if(op.p<0&&!has(q))return tapFig(q);
  if(op.p<0&&has(q)&&ST.b[q.id]===undefined){const {b,x}=bnow(q),col={};let over='';x.T.forEach((t,i)=>{if(b.f[i]){col[t.id]=colr(i);over+=mark(x,t,colr(i))}});
   const t=x.T[b.t];over+=x.T.map((t,i)=>{const e=EL(q,t.id),h=Math.abs(e[3]-e[5])<.01,m=[(e[2]+e[4])/2,(e[3]+e[5])/2],L=Math.hypot(e[2]-e[4],e[3]-e[5]);const w=h?L-.1:.9,g=h?.9:L-.1;return `<rect class="hit" data-t="${i}" x="${P(m[0]-w/2)}" y="${P(m[1]-g/2)}" width="${P(w)}" height="${P(g)}"/>`}).join('');
   cv.innerHTML=svgOf(q.circ,{col,pul:{[t.id]:colr(b.t)},over:base(q,{on:x.name})+over},vbx(q));return}
@@ -1111,11 +1128,11 @@ function parts(){const q=Q(),box=document.querySelector('.ps');
   if(!done)return h+`<div class="act"><button data-x="idk">ما عرفت، وريني الحل</button></div></div>`;
   h+=`<div class="fb">${v===ci?'<b class="g1">صح.</b> قارني طريقتك بالحل.':v<0?`الجواب <b>${'ABCD'[ci]}</b>. امشي مع الحل وبعدين أعيديها.`:`<b class="b1">غلط.</b> ${p.o[v][1]}<br>الجواب <b>${'ABCD'[ci]}</b>.`}</div><div class="act"><button class="go" data-x="sol">${on?'إغلاق الحل':'الحل على الدائرة'}</button><button data-x="again">أعيديها</button></div>`;
   if(on)h+=`<div class="sp"><div class="sn">خطوة ${op.k+1} من ${p.s.length}</div><div class="sx">${p.s[op.k].p}</div><div class="nv"><button data-x="pv" ${op.k?'':'disabled'}>السابق</button><button class="nx" data-x="nx" ${op.k<p.s.length-1?'':'disabled'}>التالي</button></div></div>`;
-  return h+'</div>'}).join('')+liveBox(q);math(box);if(live)drawLive()}
+  return h+'</div>'}).join('')+(has(q)?liveBox(q):labBox(q));math(box);if(live)live.k?drawLab():drawLive()}
 function show(){const q=Q(),V=vis(),j=V.indexOf(q),nx=V[j+1],pv=V[j-1];$('hide3').checked=!!ST.f;chrome();
  $('q').innerHTML=`<div class="idea"><span>سؤال ${num(q)}</span><h2>${q.idea}</h2></div><div class="bk"><span class="lv l${lv(q)}">${(SL[q.id]||[2,'نفس طرق السلايدات، والدائرة مختلفة'])[1]}</span><br>مسائل قريبة في الكتاب: <bdi dir="ltr">${BK[q.id]}</bdi></div><div class="st">${q.stmt}</div><div class="g"><div class="fig"><div class="cv"></div><div class="eqv"></div></div><div class="ps"></div></div><div class="end">${pv?`<button data-q="${pv.id}">السؤال السابق</button>`:''}${nx?`<button class="pri" data-q="${nx.id}">السؤال التالي</button>`:''}<button id="tomap">خريطة الأفكار</button></div>`;
  math(document.querySelector('.st'));fig();parts();save()}
-function go(id){ST.cur=id;op={p:-1,k:0};live=null;show();scrollTo(0,0)}
+function go(id){ST.cur=id;op={p:-1,k:0};live=null;tog={};tmsg='';show();scrollTo(0,0)}
 $('hide3').addEventListener('change',e=>{ST.f=e.target.checked?1:0;if(ST.f&&lv(Q())===3)go(of(Q().g)[0].id);else show()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q();
  if(b.dataset.q)return go(b.dataset.q);
@@ -1124,8 +1141,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='wrong'){const w=[];DATA.forEach(x=>x.parts.forEach((_,i)=>{const v=ST.a[x.id+i];if(v!==undefined&&!good(x,i)){delete ST.a[x.id+i];w.includes(x)||w.push(x)}}));if(!w.length){$('msg').textContent='ما عندك أخطاء للحين.';return}$('msg').textContent='';return go(w[0].id)}
  if(b.id==='reset'){if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='متأكدة؟ اضغطي مرة ثانية للمسح';return}b.dataset.s='';b.textContent='ابدئي من جديد';ST.a={};ST.b={};ST.w={};ST.sk=0;bd={};return go(DATA[0].id)}
  if(b.dataset.b!==undefined)return pick(+b.dataset.b);
- if(['sk','rb','on','off'].includes(b.dataset.x)){const y=b.getBoundingClientRect().top,k=b.dataset.x;if(k==='sk'){ST.b[q.id]=0}else if(k==='rb'){delete ST.b[q.id];delete bd[q.id];op={p:-1,k:0};live=null}else if(k==='on'){const s=q.circ.find(e=>e[0]==='V'||e[0]==='I');live={id:s[1],v:val(s[6])};op={p:-1,k:0}}else live=null;
-  chrome();parts();fig();save();if(k==='on'&&innerWidth<=860){const l=document.querySelector('.lv2'),f=document.querySelector('.fig');scrollBy(0,l.getBoundingClientRect().top-f.getBoundingClientRect().bottom-8)}return}
+ if(['sk','rb','on','off','rst','pl'].includes(b.dataset.x)){const y=b.getBoundingClientRect().top,k=b.dataset.x;if(k==='rst'){tog={};tmsg='';return tapFig(q)}if(k==='pl'){if(live.v>=5)live.v=0;live.play=!live.play;$('pl').textContent=live.play?'وقفي':'شغّلي';return}if(k==='sk'){ST.b[q.id]=0}else if(k==='rb'){delete ST.b[q.id];delete bd[q.id];op={p:-1,k:0};live=null}else if(k==='on'&&!has(q)){labOn(q);op={p:-1,k:0};tog={};tmsg=''}else if(k==='on'){const s=q.circ.find(e=>e[0]==='V'||e[0]==='I');live={id:s[1],v:val(s[6])};op={p:-1,k:0}}else live=null;
+  chrome();parts();fig();save();if(k==='on'&&live.k==='t')requestAnimationFrame(tick);if(k==='on'&&innerWidth<=860){const l=document.querySelector('.lv2'),f=document.querySelector('.fig');scrollBy(0,l.getBoundingClientRect().top-f.getBoundingClientRect().bottom-8)}return}
  const pe=b.closest('.p');if(!pe)return;const i=+pe.dataset.i,x=b.dataset.x;live=null;
  if(b.dataset.o){ST.a[q.id+i]=+b.dataset.o;const ok=good(q,i);if(ST.w[q.id+i]===undefined)ST.w[q.id+i]=ok?1:0;ST.sk=ok?ST.sk+1:0;if(stat(q)==='ok')party()}
  else if(x==='idk'){ST.a[q.id+i]=-1;if(ST.w[q.id+i]===undefined)ST.w[q.id+i]=0;ST.sk=0;op={p:i,k:0}}
@@ -1141,8 +1158,83 @@ function pick(j){const q=Q(),{E,b,x}=bnow(q),t=x.T[b.t],bx=document.querySelecto
  if(t.o[j][1]===0){b.f[b.t]=1;const nx=x.T.findIndex((_,i)=>!b.f[i]);if(nx>=0){b.t=nx;b.m='<span style="color:var(--ok)">صح!</span>'}else if(b.e<E.length-1){b.e++;b.f={};b.t=0;b.no={};b.m='<span style="color:var(--ok)">كملتي المعادلة! الحين الثانية.</span>'.replace('الثانية',['','الثانية','الثالثة'][b.e])}else{ST.b[q.id]=1;party()}}
  else{(b.no||(b.no={}))[b.t+'_'+j]=1;b.m='<span style="color:var(--bad)">لا.</span> '+t.o[j][1]}
  chrome();parts();fig();save();scrollBy(0,document.querySelector('.bd').getBoundingClientRect().top-y)}
-$('q').addEventListener('click',e=>{const r=e.target.closest('.hit');if(!r)return;const q=Q(),{b}=bnow(q),i=+r.dataset.t;if(b.f[i])return;b.t=i;b.m='';parts();fig()});
-$('q').addEventListener('input',e=>{if(e.target.id!=='sl'||!live)return;live.v=+e.target.value;const s=EL(Q(),live.id);$('slv').textContent=nf(live.v)+(s[0]==='V'?' V':' A');drawLive()});
+$('q').addEventListener('click',e=>{const r=e.target.closest('.hit');if(!r)return;if(r.dataset.tap)return tap(r.dataset.tap);const q=Q(),{b}=bnow(q),i=+r.dataset.t;if(b.f[i])return;b.t=i;b.m='';parts();fig()});
+$('q').addEventListener('input',e=>{if(e.target.id!=='sl'||!live)return;live.v=+e.target.value;if(live.k){if(live.play){live.play=0;$('pl').textContent='شغّلي'}return drawLab()}const s=EL(Q(),live.id);$('slv').textContent=nf(live.v)+(s[0]==='V'?' V':' A');drawLive()});
+/* ---- tap the circuit (Thevenin / Natural / Step) ---- */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tog={},tmsg='';const TAPS=['V','I','L','C','sw','sp'];
+const mid=e=>e[0]==='sp'?[(e[2]+e[4]+e[6])/3,(e[3]+e[5]+e[7])/3]:[(e[2]+e[4])/2,(e[3]+e[5])/2];
+const flip=q=>Object.fromEntries(q.circ.filter(e=>e[0]==='sw'||e[0]==='sp').map(e=>[e[1],e[0]==='sw'?!e[7].open:e[8]==='a'?'b':'a']));
+function tapFig(q){const cv=document.querySelector('.cv'),ev=document.querySelector('.eqv'),els=q.circ.filter(e=>TAPS.includes(e[0])),sw={},f=flip(q);let over='';
+ const list=q.circ.map(e=>{if(!tog[e[1]]||!TAPS.includes(e[0]))return e;if(e[1] in f){sw[e[1]]=f[e[1]];return e}
+  const gap=e[0]==='I'||e[0]==='C',o=e[7]||{},h=Math.abs(e[3]-e[5])<.01,[mx,my]=mid(e),at=k=>`${P(e[2]+(e[4]-e[2])*k)} ${P(e[3]+(e[5]-e[3])*k)}`;
+  over+=`<g class="col" style="--k:var(--c)"><path class="e" d="${gap?`M${at(0)}L${at(.34)}M${at(.66)}L${at(1)}`:`M${at(0)}L${at(1)}`}"/>${gap?`<path class="e" d="M${at(.34)}h.01M${at(.66)}h.01" style="stroke-width:9;stroke-linecap:round"/>`:''}${labelAt(mx,my,h,o.side,gap?'open':'short',o.off??.42)}</g>`;return ['w',null,[e[2],e[3],e[2],e[3]]]});
+ over+=els.map(e=>{const [x,y]=mid(e);return `<rect class="hit" data-tap="${e[1]}" x="${P(x-.55)}" y="${P(y-.55)}" width="${P(1.1)}" height="${P(1.1)}" rx="10"/>`}).join('');
+ cv.innerHTML=svgOf(list,{sw,over},vbx(q));
+ ev.innerHTML=els.length?`<p class="tip" role="status">${tmsg||'<b>جربي:</b> اضغطي على أي مصدر أو مفتاح أو ملف أو مكثف في الرسمة.'}</p>${Object.keys(tog).length?'<button class="rst" data-x="rst">رجّعي الدائرة</button>':''}`:''}
+function tap(id){const q=Q(),e=EL(q,id),f=flip(q);if(tog[id])delete tog[id];else tog[id]=1;const on=tog[id];
+ if(id in f)tmsg=e[0]==='sw'?`المفتاح الحين <b>${(on?f[id]:e[7].open)?'مفتوح':'مقفول'}</b>. ${on?'هذي دائرة t > 0.':'هذي دائرة t < 0.'}`:on?'المفتاح تحرك. هذي دائرة <b>t &gt; 0</b>.':'المفتاح رجع. هذي دائرة <b>t &lt; 0</b>.';
+ else if(!on)tmsg='رجع العنصر مكانه.';
+ else tmsg={V:'طفيتي مصدر الجهد: 0 V يعني <b>سلك (short)</b>.',I:'طفيتي مصدر التيار: 0 A يعني <b>فتحة (open)</b>.',L:'الملف بعد وقت طويل (dc) يصير <b>سلك (short)</b>.',C:'المكثف بعد وقت طويل (dc) يصير <b>فتحة (open)</b>.'}[e[0]];
+ const src=q.circ.filter(e=>e[0]==='V'||e[0]==='I');if(on&&q.g==='th'&&src.length&&src.every(e=>tog[e[1]]))tmsg='كل المصادر مطفية. الحين احسبي <b dir="ltr">R<sub>Th</sub></b> وإنتي تطالعين من a و b.';
+ tapFig(q)}
+/* ---- labs that open after solving ---- */
+const pre=u=>({k:1e3,m:1e-3,'µ':1e-6}[u]||1);
+function thOf(q){const all=q.parts.flatMap(p=>p.s).map(s=>s.eq).filter(Boolean),e=all.find(e=>e.k==='thl')||all.find(e=>e.k==='th')||all.find(e=>e.k==='no');if(!e)return;const k=/k/.test(e.r),r=val(e.r)/(k?1e3:1),v=e.k==='no'?val(e.v)*val(e.r):val(e.v);return {v,r,k}}
+const grOf=q=>q.parts.flatMap(p=>p.s).map(s=>s.eq).find(e=>e&&e.k==='gr');
+function dynOf(q){if(q._d!==undefined)return q._d;const g=grOf(q);q._d=null;if(!g)return null;const e=q.circ.find(e=>e[0]==='L'||e[0]==='C'),isC=e[0]==='C',f=flip(q),x=(o)=>{const s=solve(q.circ,o);return isC?s.v([e[2],e[3]],[e[4],e[5]]):-s.iV(e[1])},u=/^m/.test(g.u)?1e-3:1,near=(a,b)=>Math.abs(a-b*u)<=.02*Math.max(Math.abs(g.a*u),Math.abs(g.b*u));
+ const st=(g.u.slice(-1)==='V')===isC;if(!st)return null;
+ for(const sg of [1,-1]){const x1=sg*x({sw:f}),x0=Object.keys(f).length?sg*x({}):g.a*u;if(near(x1,g.b)&&near(x0,g.a))return q._d={isC,id:e[1],x0:sg*x0,x1:sg*x1,f}}return null}
+function dynI(q,d,n){const x=d.x1+(d.x0-d.x1)*Math.exp(-n),s=solve(q.circ,{sw:d.f,[d.isC?'C':'L']:x}),I={};
+ for(const e of q.circ){const k=e[0],id=e[1];if(k==='R')I[id]=s.iR(id);else if(k==='V'||k==='DV')I[id]=s.iV(id);else if(k==='I')I[id]=val(e[6]);else if(k==='DI'){const p=e[7].dep;I[id]=p.g*(p.k==='i'?s.iR(p.of):s.vof(p.of))}else if(k==='L')I[id]=x;else if(k==='C')I[id]=-s.iV(id)}return I}
+const lab_=q=>q.g==='th'?thOf(q)&&'rl':q.g==='nat'||q.g==='step'?grOf(q)&&'t':null;
+const lname=s=>s.replace(/_(\w+)/,'<sub>$1</sub>');
+function labBox(q){const k=lab_(q);if(!k||!q.parts.every((_,i)=>ST.a[q.id+i]!==undefined))return '';
+ if(!live)return k==='rl'?`<div class="lv2"><h3>خلصتي! ركّبي مقاومة الحمل</h3><p>غيّري R<sub>L</sub> ودوّري القيمة اللي تاخذ أكبر قدرة.</p><div class="act"><button class="go" data-x="on">ابدئي</button></div></div>`:`<div class="lv2"><h3>خلصتي! شغّلي الزمن</h3><p>شوفي وش يصير بعد t = 0 لحظة بلحظة.</p><div class="act"><button class="go" data-x="on">شغّلي</button></div></div>`;
+ if(k==='rl')return `<div class="lv2"><h3>لعبة أكبر قدرة</h3><label for="sl">حركي <span dir="ltr">R<sub>L</sub></span>: <b dir="ltr" id="slv"></b></label><input type="range" id="sl" min="0" max="40" step="1" value="${live.v}"><div class="ch"></div><p class="bm" id="lm" role="status"></p><div class="act"><button data-x="off">إغلاق</button></div></div>`;
+ return `<div class="lv2"><h3 dir="ltr" style="text-align:right" id="slv"></h3><label for="sl">حركي الزمن بنفسك</label><input type="range" id="sl" min="0" max="5" step="0.01" value="${live.v}"><p class="bm" id="lm"></p><div class="act"><button class="go" id="pl" data-x="pl">${live.play?'وقفي':'شغّلي'}</button><button data-x="off">إغلاق</button></div></div>`}
+
+function drawLab(){const q=Q(),cv=document.querySelector('.cv'),ev=document.querySelector('.eqv'),lm=$('lm');
+ if(live.k==='rl'){const t=thOf(q),R=t.r*live.v/10,I=t.v/(t.r+R),V=I*R,p=I*I*R,pm=t.v*t.v/4/t.r,u=t.k?' kΩ':' Ω',m=t.k?'m':'',best=live.v===10;live.pk=Math.max(live.pk||0,p/pm);if(best)live.won=1;
+  const l=eqList({k:'thl',v:nf(t.v)+' V',r:nf(t.r)+u,rl:nf(R)+u}),b=bounds(l);cv.innerHTML=svgOf(l,{hl:['rl']},`${P(b[0]-1.6)} ${P(b[1]-.8)} ${P(b[2]-b[0]+3.4)} ${P(b[3]-b[1]+1.6)}`);
+  const X=n=>46+n*6,Y=v=>122-v*95,pw=n=>{const r=n/10;return 4*r/(1+r)**2};let d='';for(let i=0;i<=(live.won?40:live.v);i+=.5)d+=(i?'L':'M')+X(i)+' '+Y(pw(i)).toFixed(1);
+  ev.innerHTML=`<div class="cap">القدرة مع <span dir="ltr">R<sub>L</sub></span></div><svg viewBox="0 0 330 150" width="330" role="img" aria-label="power curve"><path class="e" style="stroke-width:1.5" d="M46 14V122H292"/><path class="e" style="stroke:var(--c);stroke-width:3.5" d="${d}"/>${live.won?`<path class="e" style="stroke-width:1.5;stroke-dasharray:5 5" d="M${X(10)} ${Y(1)}V122"/><text x="${X(10)}" y="142" text-anchor="middle" style="font-size:15px">${nf(t.r)+u}</text>`:''}<circle cx="${X(live.v)}" cy="${Y(pw(live.v))}" r="8" fill="var(--c)"/></svg>`;
+  $('slv').textContent=nf(R)+u;document.querySelector('.ch').innerHTML=`<span>I = ${nf(I)} ${m}A</span><span>V = ${nf(V)} V</span><span>P = ${nf(p)} ${m}W</span>`;
+  lm.innerHTML=best?'<span style="color:var(--ok)">لقيتيها!</span> أكبر قدرة لما <span dir="ltr">R<sub>L</sub> = R<sub>Th</sub></span>.':live.v<10?'القدرة لسا تزيد. كبّري المقاومة.':'عدّيتي القمة. صغّري المقاومة.';
+  if(best&&!live.p1){live.p1=1;party()}return}
+ const g=grOf(q),d=dynOf(q),n=live.v,y=g.b+(g.a-g.b)*Math.exp(-n);
+ if(!cv.querySelector('[data-lab]')||!ev.querySelector('[data-dot]')){const f=flip(q);let over='';if(d){live.I0=dynI(q,d,0);const J=dynI(q,d,9);live.mx=Math.max(1e-9,...Object.values(live.I0).map(Math.abs),...Object.values(J).map(Math.abs));live.ph={};
+   q.circ.forEach(e=>{if(e[1] in live.I0&&['V','R','I','L','C','DV','DI'].includes(e[0]))over+=`<path class="fl0" data-f="${e[1]}" d="M${P(e[2])} ${P(e[3])}L${P(e[4])} ${P(e[5])}"/>`})}
+  cv.innerHTML=svgOf(q.circ,{sw:f,over:over+'<g data-lab></g>'},vbx(q));ev.innerHTML=curve(g).replace('</svg>','<g data-dot></g></svg>')}
+ if(d){live.I=dynI(q,d,n);cv.querySelectorAll('[data-f]').forEach(p=>p.style.opacity=Math.abs(live.I[p.dataset.f])<.015*live.mx?0:1)}
+ const hi=Math.max(g.a,g.b,0),lo=Math.min(g.a,g.b,0),Y=120-(y-lo)/(hi-lo)*95,X=50+n*42;
+ ev.querySelector('[data-dot]').innerHTML=`<path class="e" style="stroke:var(--c);stroke-width:1.5;stroke-dasharray:3 4" d="M${X} 14V126"/><circle cx="${X}" cy="${Y}" r="8" fill="var(--c)"/>`;
+ $('slv').innerHTML=`t = ${n.toFixed(2)} τ &nbsp; ${lname(g.y)} = ${nf(y)} ${g.u}`;
+ const dn=Math.round((1-Math.exp(-n))*100);lm.innerHTML=n>=4.99?'بعد 5τ نعتبرها وصلت للقيمة النهائية.':n===0?'هذي لحظة 0⁺، البداية.':`قطعت <b>${dn}%</b> من الطريق للنهاية.${Math.abs(n-1)<.06?' لاحظي: بعد τ وحدة تكون 63%.':''}`}
+let lt=0;function tick(t){const dt=Math.min(.05,(t-lt)/1000||0);lt=t;if(!live||live.k!=='t')return;
+ if(live.play){live.v=Math.min(5,live.v+dt*.7);if(live.v>=5)live.play=0;$('sl').value=live.v;$('pl').textContent=live.play?'وقفي':'من البداية';drawLab()}
+ if(live.I&&!RM)document.querySelectorAll('.cv [data-f]').forEach(p=>{const i=p.dataset.f;live.ph[i]=(live.ph[i]||0)-live.I[i]/live.mx*70*dt;p.style.strokeDashoffset=live.ph[i]%17.1});
+ requestAnimationFrame(tick)}
+function labOn(q){const k=lab_(q);live=k==='rl'?{k,v:2}:{k:'t',v:0,play:RM?0:1}}
+/* ---- one-minute challenge ---- */
+let ch=null;const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function chQ(){if(Math.random()<.6){const q=rnd(DATA.filter(has)),x=rnd(eqs(q)),i=Math.floor(Math.random()*x.T.length),t=x.T[i];if(t.id===ch.last)return chQ();ch.last=t.id;
+  return {q,ask:`${Gk[x.k]} ${x.k==='n'?'عند':'على حلقة'} $${x.name}$: وش حد العنصر اللي يلمع؟`,sub:x.k==='n'?'نجمع التيارات الخارجة':'مع عقارب الساعة، هبوط الجهد موجب',o:shuf(t.o.map(o=>['$'+o[0]+'$',o[1]])),svg:svgOf(q.circ,{pul:{[t.id]:'var(--c)'},over:base(q,{on:x.name})},vbx(q))}}
+ const pool=DATA.filter(q=>!has(q)&&q.circ.some(e=>['V','I','L','C','DI','DV'].includes(e[0]))),q=rnd(pool),e=rnd(q.circ.filter(e=>['V','I','L','C','DI','DV'].includes(e[0]))),k=e[0],dc=k==='L'||k==='C',r={V:0,L:0,I:1,C:1,DI:2,DV:2}[k],why={V:'مصدر جهد مطفي = 0 V = سلك.',I:'مصدر تيار مطفي = 0 A = فتحة.',L:'في dc جهد الملف صفر، فهو سلك.',C:'في dc تيار المكثف صفر، فهو فتحة.',DI:'المصدر التابع ما ينطفي أبدًا.',DV:'المصدر التابع ما ينطفي أبدًا.'}[k];
+ return {q,ask:dc?'بعد وقت طويل (dc steady state)، وش يصير العنصر اللي يلمع؟':'نبغى R<sub>Th</sub> ونطفي المصادر المستقلة. وش يصير اللي يلمع؟',sub:'',o:['سلك (short)','فتحة (open)','يبقى مثل ما هو'].map((t,i)=>[t,i===r?0:why]),svg:svgOf(q.circ,{pul:{[e[1]]:'var(--c)'}},vbx(q))}}
+function chShow(){const d=$('chd');if(!ch.on){d.innerHTML=ch.end?`<h2>خلص الوقت!</h2><p class="big">${ch.s}</p><p>${ch.s>=ch.old&&ch.s?'هذا أعلى رقم لك!':`أعلى رقم لك: ${ST.best||0}`}</p>${ch.bad.length?`<p>راجعي هذي:</p><div class="act">${[...new Set(ch.bad)].slice(0,5).map(id=>{const q=DATA.find(q=>q.id===id);return `<button data-c="go" data-id="${id}">${G[q.g][0]} ${num(q)}</button>`}).join('')}</div>`:''}<div class="act"><button class="go" data-c="st">مرة ثانية</button><button data-c="x">إغلاق</button></div>`:`<h2>تحدي الدقيقة</h2><p>عنصر يلمع وثلاث خيارات. كم تجاوبين صح في 60 ثانية؟</p><p>إذا غلطتي يوقف الوقت لين تقرين السبب.</p>${ST.best?`<p>أعلى رقم لك: <b>${ST.best}</b></p>`:''}<div class="act"><button class="go" data-c="st">يلا</button><button data-c="x">إغلاق</button></div>`;return}
+ const c=ch.c;d.innerHTML=`<div class="chh"><b>${ch.s} صح</b><button data-c="x">خروج</button></div><div class="tb"><i id="tb"></i></div><div class="cv">${c.svg}</div><h3>${c.ask}</h3>${c.sub?`<p class="sub">${c.sub}</p>`:''}<div class="bt">${c.o.map((o,i)=>`<button data-c="${i}" class="${ch.w===undefined?'':o[1]===0?'yes':i===ch.w?'no':''}" ${ch.w===undefined?'':'disabled'}>${o[0]}</button>`).join('')}</div>${ch.w===undefined?'':`<p class="bm">${c.o[ch.w][1]}</p><div class="act"><button class="go" data-c="nx">كملي</button></div>`}`;math(d);chBar()}
+const chBar=()=>{const b=$('tb');if(b)b.style.width=Math.max(0,ch.left/60*100)+'%'};
+function chTick(t){if(!ch||!ch.on)return;const dt=Math.min(1,(t-(ch.t||t))/1000);ch.t=t;if(ch.w===undefined)ch.left-=dt;if(ch.left<=0){ch.on=0;ch.end=1;ch.old=ST.best||0;ST.best=Math.max(ch.old,ch.s);save();chShow();if(ch.s&&ch.s>=ch.old)party($('chd'));return}chBar();requestAnimationFrame(chTick)}
+function chAct(b){const c=b.dataset.c,d=$('chd');if(c==='x'){ch=null;d.close()}else if(c==='go'){ch=null;d.close();go(b.dataset.id)}else if(c==='st'){ch={on:1,s:0,left:60,bad:[]};ch.c=chQ();chShow();requestAnimationFrame(chTick)}else if(c==='nx'){ch.w=undefined;ch.t=0;ch.c=chQ();chShow()}
+ else if(ch.c.o[+c][1]===0){ch.s++;ch.c=chQ();chShow()}else{ch.w=+c;ch.bad.push(ch.c.q.id);chShow()}}
+$('chb').onclick=()=>{ch={on:0};chShow();$('chd').showModal()};
+$('chd').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b&&!b.disabled)chAct(b)});$('chd').addEventListener('close',()=>ch=null);
+/* ---- colours ---- */
+const TH={toot:'توت',bahr:'بحر',shams:'شمس'};
+function paint(){document.documentElement.dataset.t=ST.t||'toot';$('th').innerHTML=Object.entries(TH).map(([k,n])=>`<button data-t="${k}" aria-label="لون ${n}" title="${n}" aria-pressed="${k===(ST.t||'toot')}"></button>`).join('')}
+$('th').onclick=e=>{const b=e.target.closest('[data-t]');if(b){ST.t=b.dataset.t;save();paint()}};paint();
+
 show();
 }
 </script>
