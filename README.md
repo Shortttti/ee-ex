@@ -1,6 +1,6 @@
 # تدريب ثفنن و Natural و Step
 
-تدريب على دوائر EE 201: 39 دائرة في Thévenin و Natural Response و Step Response، والحل خطوة خطوة على نفس الدائرة.
+تدريب على دوائر EE 201: 51 دائرة في Thévenin و Natural Response و Step Response، والحل خطوة خطوة على نفس الدائرة.
 
 الموقع: https://shortttti.github.io/ee-ex/
 
