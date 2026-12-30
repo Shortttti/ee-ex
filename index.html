@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تدريب ثفنن و Natural و Step</title>
-<meta name="description" content="موقع تدريب على دوائر EE 201: ثفنن، والاستجابة الطبيعية Natural Response، واستجابة الخطوة Step Response لدوائر RL و RC. كل سؤال دائرة مرسومة بفكرة مختلفة وخيارات متعددة، وبعد الإجابة ينفتح الحل خطوة بخطوة مطبّق على نفس الدائرة مع سبب كل خيار غلط. فيه خريطة أفكار تتلون حسب الإجابات ومراجعة للأخطاء.">
+<title>تدريب دوائر EE 201</title>
+<meta name="description" content="موقع تدريب تفاعلي على دوائر EE 201: Node Voltage و Mesh Current و Thévenin و Natural Response و Step Response. الطالبة تبني معادلات KCL و KVL بالضغط على عناصر الدائرة، وتجاوب خيارات متعددة، ويطلع لها الحل خطوة بخطوة ملوّن على نفس الرسمة، وبعدها تشغّل الدائرة وتشوف التيار يمشي وتغيّر قيمة المصدر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Red+Hat+Display:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1226);--soft:light-dark(#f2f4fa,#131d3b);--ink:light-dark(#101828,#e8ecf6);--mute:light-dark(#566079,#a2acc8);--line:light-dark(#d5dbea,#2a3763);--band:#0b1f4b;--th:light-dark(#0b7a75,#4fd1c9);--nat:light-dark(#1d4ed8,#8aa8ff);--step:light-dark(#d10f58,#ff6b9f);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#ff8a8a);--c:var(--th)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1226);--soft:light-dark(#f2f4fa,#131d3b);--ink:light-dark(#101828,#e8ecf6);--mute:light-dark(#566079,#a2acc8);--line:light-dark(#d5dbea,#2a3763);--band:#0b1f4b;--th:light-dark(#0b7a75,#4fd1c9);--nat:light-dark(#1d4ed8,#8aa8ff);--step:light-dark(#d10f58,#ff6b9f);--node:light-dark(#7c3aed,#b79bff);--mesh:light-dark(#b45309,#ffb454);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#ff8a8a);--c:var(--th)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic","Red Hat Display",system-ui,sans-serif;overflow-x:clip}
-body[data-g=nat]{--c:var(--nat)}body[data-g=step]{--c:var(--step)}
+body[data-g=node]{--c:var(--node)}body[data-g=mesh]{--c:var(--mesh)}body[data-g=nat]{--c:var(--nat)}body[data-g=step]{--c:var(--step)}
 h1,h2{line-height:1.25;margin:0}button{font:inherit;color:inherit;cursor:pointer}
 .w{max-width:1120px;margin:0 auto;padding:0 16px}
 [hidden]{display:none!important}
@@ -22,23 +22,24 @@ h1,h2{line-height:1.25;margin:0}button{font:inherit;color:inherit;cursor:pointer
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-g="th">
+<body data-g="node">
 <style>
 header{background:var(--band);color:#fff;padding:18px 0 0}
 header h1{font-size:clamp(25px,4.4vw,38px)}
 header p{margin:4px 0 14px;color:#cdd6ee;font-size:16px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .tabs button{border:0;background:#1a3270;color:#fff;border-radius:12px 12px 0 0;padding:8px 6px 10px;font-weight:700;min-height:60px;line-height:1.3}
 .tabs small{display:block;font-weight:400;font-size:14px;color:#cdd6ee}
 .tabs [aria-pressed=true]{background:var(--bg);color:var(--ink)}.tabs [aria-pressed=true] small{color:var(--mute)}
+@media(max-width:560px){.tabs{gap:3px}.tabs button{font-size:14.5px;padding:8px 1px}.tabs small{font-size:13px}}
 .nums{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0 4px}
 .nums button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font:700 16px "Red Hat Display",sans-serif;padding:0}
 .nums .part{border-color:var(--c)}.nums .ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}.nums .bad{background:var(--bad);border-color:var(--bad);color:var(--bg)}
 .nums [aria-current=true]{outline:3px solid var(--c);outline-offset:2px}
 </style>
 <header><div class="w">
-<h1>تدريب ثفنن و Natural و Step</h1>
-<p>حلّي على ورقة، اختاري جوابك، وبعدها ينفتح الحل على الدائرة.</p>
+<h1>تدريب دوائر EE 201</h1>
+<p>ابني المعادلة، اختاري جوابك، وشوفي الحل على الدائرة نفسها.</p>
 <div class="tabs" id="tabs"></div>
 </div></header>
 
@@ -79,9 +80,33 @@ svg .dim{opacity:.2}
 svg .add .e,svg .add .bgc{stroke:var(--c);stroke-width:3}svg .add .f,svg .add text{fill:var(--c)}
 svg .tag2{fill:var(--bg);stroke:var(--c);stroke-width:1.5}
 </style>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+.sc{display:flex;gap:8px;font-weight:700;font-size:15px}.sc span{background:var(--soft);border-radius:20px;padding:3px 13px}.sc .hot{background:var(--c);color:var(--bg)}
+.bd{border:2px solid var(--c);border-radius:14px;padding:12px 14px;margin:8px 0 4px}
+.bd h3{margin:0;font-size:19px}.bd p{margin:4px 0}
+.bq{direction:ltr;text-align:center;background:var(--soft);border-radius:10px;margin:8px 0;padding:10px 6px;overflow-x:auto;font-size:1.05em}
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:ltr}
+.bt button{min-height:62px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;font-size:1.05em}
+.bt button.no{border-color:var(--bad);opacity:.5;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bm{min-height:1.7em;font-weight:600}
+.hit{cursor:pointer;fill:transparent}
+svg .pul .e,svg .pul .bgc{stroke:var(--k);stroke-width:4.2;animation:pu 1s ease-in-out infinite}svg .col .e,svg .col .bgc{stroke:var(--k);stroke-width:3.6}svg .col text,svg .pul text,svg .col .f,svg .pul .f{fill:var(--k)}
+@keyframes pu{50%{stroke-width:7.5;opacity:.6}}
+svg .nt text{fill:var(--c);font-weight:700}svg .nt.on .tag2{fill:var(--c)}svg .nt.on text{fill:var(--bg)}
+svg .lp.on .lpp{stroke-dasharray:9 6;animation:lo .7s linear infinite}@keyframes lo{to{stroke-dashoffset:-15}}
+svg .fl0{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 17}
+@keyframes fw{to{stroke-dashoffset:-17.1}}@keyframes bw{to{stroke-dashoffset:17.1}}
+.lv2{border:2px solid var(--c);border-radius:14px;padding:12px 14px;margin:12px 0}.lv2 h3{margin:0 0 4px;font-size:19px}.lv2 input{width:100%;min-height:44px;accent-color:var(--c);direction:ltr}
+.ch{display:flex;flex-wrap:wrap;gap:7px;direction:ltr;margin-top:6px}.ch span{background:var(--soft);border-radius:8px;padding:3px 10px;font:600 15px "Red Hat Display",sans-serif}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:cf 1.7s ease-in forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(620deg);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+</style>
 <main class="w">
 <div class="nums" id="nums" role="group" aria-label="الأسئلة"></div>
-<label class="fl"><input type="checkbox" id="hide3"> أخفي الأسئلة الزيادة عن السلايدات</label>
+<div class="bar"><label class="fl"><input type="checkbox" id="hide3"> أخفي الأسئلة الزيادة عن السلايدات</label><div class="sc" id="sc" aria-live="polite"></div></div>
 <div id="q"></div>
 </main>
 
@@ -114,6 +139,147 @@ const D=(...p)=>p.map(q=>['d',q[0],q[1]]);
 const S=(p,o={})=>({p,...o});
 // option: [text, 0] = correct, [text, reason] = wrong
 const DATA=[
+/* ================= NODE ================= */
+{id:'A1',g:'node',idea:'عقدة وحدة، ومصدر جهد ومصدر تيار',stmt:r`Use the node-voltage method to find $V_1$, the current in the $4\ \Omega$ (left to right), and the power of the 40 V source.`,
+ nv:{N:[['V_1',1.7,1,0,-.5]],K:[['40',0,1],['0',0,3]]},
+ circ:[['V','v',0,3,0,1,'40 V',{side:'l'}],['R','r4',0,1,1.7,1,'4 Ω'],['R','r12',1.7,1,1.7,3,'12 Ω'],['R','r6',3.1,1,3.1,3,'6 Ω'],['I','is',4.5,3,4.5,1,'2 A',{side:'r'}],W(1.7,1,4.5,1),W(0,3,4.5,3),...D([1.7,1],[1.7,3],[3.1,1],[3.1,3])],
+ parts:[
+ {q:r`a) $V_1$`,o:[[r`$20\ \text{V}$`,'نسيتي مصدر الـ 2A. هو يدخل العقدة ويرفع الجهد.'],[r`$24\ \text{V}$`,0],[r`$16\ \text{V}$`,'إشارة الـ 2A غلط: هي داخلة، يعني −2 في مجموع الخارج.'],[r`$40\ \text{V}$`,'هذا جهد المصدر قبل الـ 4Ω.']],
+  s:['A',S(r`نضرب في 12:$$3V_1-120+V_1+2V_1-24=0$$ $$6V_1=144\Rightarrow V_1=24\ \text{V}$$`,{add:[]})]},
+ {q:r`b) Current in the $4\ \Omega$`,o:[[r`$4\ \text{A}$`,0],[r`$-4\ \text{A}$`,'من اليسار لليمين: نطرح V1 من 40، مو العكس.'],[r`$10\ \text{A}$`,'قسمتي 40 على 4. الطرف الثاني جهده 24 مو صفر.'],[r`$6\ \text{A}$`,'قسمتي V1 على 4. جهد المقاومة هو الفرق.']],
+  s:[S(r`جهد المقاومة = فرق طرفينها:$$i=\frac{40-24}{4}=4\ \text{A}$$ تحقق: داخل $4+2=6$، وطالع $\frac{24}{12}+\frac{24}{6}=6$ ✓`,{hl:['r4'],add:[['a',null,.85,.12,'r','4 A','u']]})]},
+ {q:r`c) Power of the 40 V source`,o:[[r`$160\ \text{W}$ absorbed`,'التيار يطلع من الـ + حقه، يعني يعطي طاقة.'],[r`$96\ \text{W}$ delivered`,'ضربتي في V1. جهد المصدر 40.'],[r`$160\ \text{W}$ delivered`,0],[r`$64\ \text{W}$ delivered`,'هذي قدرة الـ 4Ω (i²R).']],
+  s:[S(r`الـ 4A تطلع من طرف الـ +، فالمصدر <b>يعطي</b> (delivered):$$P=40(4)=160\ \text{W}$$`,{hl:['v'],add:[['a',null,.35,1.35,'u','4 A','r']]})]}]},
+
+{id:'A2',g:'node',idea:'عقدتين بين مصدرين جهد',stmt:r`Use the node-voltage method to find $V_1$, $V_2$, and the current in the $6\ \Omega$ from left to right.`,
+ nv:{N:[['V_1',1.6,1],['V_2',3.4,1]],K:[['32',0,1],['64',5,1],['0',0,3]]},
+ circ:[['V','va',0,3,0,1,'32 V',{side:'l'}],['R','r4',0,1,1.6,1,'4 Ω'],['R','r12',1.6,1,1.6,3,'12 Ω'],['R','r6',1.6,1,3.4,1,'6 Ω'],['R','r12b',3.4,1,3.4,3,'12 Ω'],['R','r4b',3.4,1,5,1,'4 Ω'],['V','vb',5,3,5,1,'64 V',{side:'r'}],W(0,3,5,3),...D([1.6,1],[1.6,3],[3.4,1],[3.4,3])],
+ parts:[
+ {q:r`a) $V_1$ and $V_2$`,o:[[r`$42\ \text{V},\ 30\ \text{V}$`,'عكستيهم. V2 أقرب للمصدر الأكبر (64).'],[r`$24\ \text{V},\ 48\ \text{V}$`,'حليتي كل جهة لحالها بـ divider. الـ 6Ω تربطهم.'],[r`$32\ \text{V},\ 64\ \text{V}$`,'هذي المصادر. بينها وبين العقد مقاومات.'],[r`$30\ \text{V},\ 42\ \text{V}$`,0]],
+  s:['A',S(r`نضرب الاثنين في 12 ونرتب:$$6V_1-2V_2=96$$ $$-2V_1+6V_2=192$$`),S(r`نضرب الأولى في 3 ونجمع مع الثانية: $16V_1=480$$$V_1=30\ \text{V},\qquad V_2=\frac{6(30)-96}{2}=42\ \text{V}$$`)]},
+ {q:r`b) Current in the $6\ \Omega$`,o:[[r`$2\ \text{A}$`,'من اليسار لليمين: V1 − V2 سالب.'],[r`$-2\ \text{A}$`,0],[r`$12\ \text{A}$`,'جمعتي الجهود. جهد المقاومة هو الفرق.'],[r`$-12\ \text{A}$`,'نسيتي القسمة على 6.']],
+  s:[S(r`$$i=\frac{V_1-V_2}{6}=\frac{30-42}{6}=-2\ \text{A}$$ السالب معناه إن التيار الحقيقي رايح <b>يسار</b>، من الجهد العالي للواطي.`,{hl:['r6'],add:[['a',null,2.8,1.33,'l','2 A','d']]})]},
+ {q:r`c) Power of the 64 V source`,o:[[r`$352\ \text{W}$ delivered`,0],[r`$352\ \text{W}$ absorbed`,'التيار يطلع من الـ + حقه.'],[r`$231\ \text{W}$ delivered`,'استخدمتي V2. جهد المصدر 64.'],[r`$1024\ \text{W}$ delivered`,'قسمتي 64 على 4. الطرف الثاني جهده 42.']],
+  s:[S(r`تيار الـ 4Ω اليمين $=\frac{64-42}{4}=5.5$ A طالع من الـ +:$$P=64(5.5)=352\ \text{W delivered}$$`,{hl:['vb','r4b']})]}]},
+
+{id:'A3',g:'node',idea:'مصادر تيار بس، وواحد بين عقدتين',stmt:r`Find $V_1$ and $V_2$ using nodal analysis, then the current in the $3\ \Omega$ from $V_1$ to $V_2$.`,
+ nv:{N:[['V_1',.6,1,-.75,-.1],['V_2',2.8,1,.7,-.55]],K:[['0',.6,3]]},
+ circ:[['R','r6',.6,1,.6,3,'6 Ω',{side:'l'}],['R','r3',.6,1,2.8,1,'3 Ω',{side:'d',off:.3}],W(.6,1,.6,-.1),['I','i4',.6,-.1,2.8,-.1,'4 A'],W(2.8,-.1,2.8,1),['R','r6b',2.8,1,2.8,3,'6 Ω'],['I','i7',4.3,3,4.3,1,'7 A',{side:'r'}],W(2.8,1,4.3,1),W(.6,3,4.3,3),...D([.6,1],[2.8,1],[2.8,3])],
+ parts:[
+ {q:r`a) $V_1$ and $V_2$`,o:[[r`$30\ \text{V},\ 12\ \text{V}$`,'عكستيهم. الـ 7A والـ 4A داخلين لـ V2، فهي الأعلى.'],[r`$12\ \text{V},\ 30\ \text{V}$`,0],[r`$21.6\ \text{V},\ 20.4\ \text{V}$`,'عكستي سهم الـ 4A: هي طالعة من V1 وداخلة لـ V2.'],[r`$-24\ \text{V},\ 66\ \text{V}$`,'نسيتي الـ 3Ω اللي تربط العقدتين.']],
+  s:['A',S(r`نضرب في 6 ونرتب:$$3V_1-2V_2=-24$$ $$-2V_1+3V_2=66$$`),S(r`نضرب الأولى في 3 والثانية في 2 ونجمع: $5V_1=60$$$V_1=12\ \text{V},\qquad V_2=30\ \text{V}$$`)]},
+ {q:r`b) Current in the $3\ \Omega$`,o:[[r`$6\ \text{A}$`,'من V1 إلى V2: ‏12 − 30 سالب.'],[r`$4\ \text{A}$`,'هذا المصدر اللي فوقها، مو تيارها.'],[r`$-6\ \text{A}$`,0],[r`$-18\ \text{A}$`,'نسيتي القسمة على 3.']],
+  s:[S(r`$$i=\frac{12-30}{3}=-6\ \text{A}$$ يعني فعليًا 6A من V2 إلى V1.<br>تحقق عند V1: يدخل 6، ويطلع $4+\frac{12}{6}=6$ ✓`,{hl:['r3'],add:[['a',null,1.85,.62,'l','6 A','l']]})]}]},
+
+{id:'A4',g:'node',idea:'Dependent voltage source في الطرف',stmt:r`Use the node-voltage method to find $V_1$ and $V_2$, then the power dissipated in the middle $4\ \Omega$ resistor.`,
+ nv:{N:[['V_1',1.6,1],['V_2',3.4,1]],K:[['40',0,1],['3i_\\phi',5,1],['0',0,3]],dp:[r`المصدر التابع يحتاج معادلة زيادة. $i_\phi$ هو تيار الـ 4Ω الوسطى من $V_1$ إلى $V_2$:$$i_\phi=\frac{V_1-V_2}{4}$$`,'r4m']},
+ circ:[['V','v',0,3,0,1,'40 V',{side:'l'}],['R','r4',0,1,1.6,1,'4 Ω'],['R','r8',1.6,1,1.6,3,'8 Ω'],['R','r4m',1.6,1,3.4,1,'4 Ω'],['a',null,2.8,1.33,'r','i_φ','d'],['R','r8b',3.4,1,3.4,3,'8 Ω'],['R','r2',3.4,1,5,1,'2 Ω'],['DV','e',5,3,5,1,'3i_φ',{side:'r',dep:{k:'i',of:'r4m',g:3}}],W(0,3,5,3),...D([1.6,1],[1.6,3],[3.4,1],[3.4,3])],
+ parts:[
+ {q:r`a) $V_1$ and $V_2$`,o:[[r`$20\ \text{V},\ 10\ \text{V}$`,0],[r`$18.1\ \text{V},\ 5.2\ \text{V}$`,'اعتبرتي المصدر التابع صفر.'],[r`$10\ \text{V},\ 20\ \text{V}$`,'عكستيهم. V1 جنب المصدر.'],[r`$20\ \text{V},\ 7.5\ \text{V}$`,'7.5 هو جهد المصدر التابع، مو V2.']],
+  s:['A',S(r`نعوض $i_\phi$ ونضرب الأولى في 8 والثانية في 8:$$5V_1-2V_2=80$$ $$-5V_1+10V_2=0\Rightarrow V_2=\frac{V_1}{2}$$`),S(r`$$5V_1-V_1=80\Rightarrow V_1=20\ \text{V},\quad V_2=10\ \text{V}$$`)]},
+ {q:r`b) Power in the middle $4\ \Omega$`,o:[[r`$10\ \text{W}$`,'نسيتي التربيع: i²R.'],[r`$100\ \text{W}$`,'استخدمتي V1 بدل فرق الجهد.'],[r`$25\ \text{W}$`,0],[r`$6.25\ \text{W}$`,'هذا i² بس. اضربيه في 4.']],
+  s:[S(r`$$i_\phi=\frac{20-10}{4}=2.5\ \text{A},\qquad P=(2.5)^2(4)=25\ \text{W}$$`,{hl:['r4m']})]},
+ {q:r`c) Voltage of the dependent source`,o:[[r`$3\ \text{V}$`,'الـ 3 معامل. اضربيه في iφ.'],[r`$-7.5\ \text{V}$`,'iφ موجب (V1 أعلى من V2).'],[r`$30\ \text{V}$`,'ضربتي في V2. التابع يتحكم فيه التيار.'],[r`$7.5\ \text{V}$`,0]],
+  s:[S(r`$$3i_\phi=3(2.5)=7.5\ \text{V}$$`,{hl:['e','r4m']})]}]},
+
+{id:'A5',g:'node',idea:'Dependent current source يدخل العقدة',stmt:r`Using nodal analysis, find $V_1$, $V_2$ and the current $i_x$.`,
+ nv:{N:[['V_1',1.6,1],['V_2',3.3,1]],K:[['30',0,1],['0',0,3]],dp:[r`نكتب المتغير المتحكم بدلالة العقد. $i_x$ نازل من $V_1$ في الـ 12Ω:$$i_x=\frac{V_1}{12}\Rightarrow 3i_x=\frac{V_1}{4}$$`,'r12']},
+ circ:[['V','v',0,3,0,1,'30 V',{side:'l'}],['R','r6',0,1,1.6,1,'6 Ω'],['R','r12',1.6,1,1.6,3,'12 Ω'],['a',null,1.25,2.6,'d','i_x','l'],['R','r6m',1.6,1,3.3,1,'6 Ω'],['DI','g',3.3,3,3.3,1,'3i_x',{side:'r',dep:{k:'i',of:'r12',g:3}}],['R','r6b',4.8,1,4.8,3,'6 Ω'],W(3.3,1,4.8,1),W(0,3,4.8,3),...D([1.6,1],[1.6,3],[3.3,1],[3.3,3])],
+ parts:[
+ {q:r`a) $V_1$ and $V_2$`,o:[[r`$15\ \text{V},\ 7.5\ \text{V}$`,'تجاهلتي المصدر التابع.'],[r`$24\ \text{V},\ 30\ \text{V}$`,0],[r`$30\ \text{V},\ 24\ \text{V}$`,'عكستيهم. جرّبي تعوضينهم في معادلة V1.'],[r`$24\ \text{V},\ 12\ \text{V}$`,'راجعي معادلة V2: التابع داخل، يعني سالب في مجموع الخارج.']],
+  s:['A',S(r`نعوض $3i_x=V_1/4$ ونضرب في 12:$$5V_1-2V_2=60$$ $$4V_2-5V_1=0\Rightarrow V_2=1.25V_1$$`),S(r`$$5V_1-2.5V_1=60\Rightarrow V_1=24\ \text{V},\quad V_2=30\ \text{V}$$`)]},
+ {q:r`b) $i_x$`,o:[[r`$2.5\ \text{A}$`,'استخدمتي V2. الـ ix في فرع V1.'],[r`$6\ \text{A}$`,'هذا المصدر التابع (3ix).'],[r`$0.5\ \text{A}$`,'قلبتي القسمة: V ÷ R.'],[r`$2\ \text{A}$`,0]],
+  s:[S(r`$$i_x=\frac{24}{12}=2\ \text{A}$$ والتابع يعطي 6A. تحقق عند V2: داخل 6، وطالع $\frac{30}{6}+\frac{30-24}{6}=6$ ✓`,{hl:['r12','g']})]}]},
+
+{id:'A6',g:'node',idea:'المصدر التابع يتحكم فيه جهد نفس العقدة',stmt:r`Apply nodal analysis to find $V_x$ and the current of the dependent source.`,
+ pad:[5.45,2],nv:{N:[['V_x',1.4,1,0,-.5]],K:[['0',0,3]]},
+ circ:[['I','is',0,3,0,1,'6 A',{side:'l'}],['R','r5',1.4,1,1.4,3,'5 Ω'],['R','r20',2.8,1,2.8,3,'20 Ω'],['DI','g',4.3,1,4.3,3,'0.15V_x',{side:'r',dep:{k:'v',of:'r20',g:.15}}],W(0,1,4.3,1),W(0,3,4.3,3),...D([1.4,1],[1.4,3],[2.8,1],[2.8,3])],
+ parts:[
+ {q:r`a) $V_x$`,o:[[r`$24\ \text{V}$`,'نسيتي المصدر التابع.'],[r`$60\ \text{V}$`,'إشارة التابع غلط: سهمه نازل، يعني طالع من العقدة.'],[r`$15\ \text{V}$`,0],[r`$30\ \text{V}$`,'هذا 6 × 5 بس. فيه فرعين ثانيين.']],
+  s:['A',S(r`كل الحدود فيها $V_x$:$$V_x(0.2+0.05+0.15)=6\Rightarrow V_x=\frac{6}{0.4}=15\ \text{V}$$`)]},
+ {q:r`b) Current of the dependent source`,o:[[r`$2.25\ \text{A}$`,0],[r`$0.15\ \text{A}$`,'هذا المعامل. اضربيه في Vx.'],[r`$3\ \text{A}$`,'هذا تيار الـ 5Ω.'],[r`$0.75\ \text{A}$`,'هذا تيار الـ 20Ω.']],
+  s:[S(r`$$0.15(15)=2.25\ \text{A}$$ تحقق: $3+0.75+2.25=6$ ✓`,{hl:['g']})]}]},
+
+{id:'A7',g:'node',idea:'مصدر تيار فوق مقاومة بين عقدتين',stmt:r`Find $V_1$ and $V_2$ using nodal analysis, then the power delivered by the 34 V source.`,
+ nv:{N:[['V_1',1.5,1,-.5,-.95],['V_2',3.5,1,.65,-.55]],K:[['34',0,1],['0',0,3]]},
+ circ:[['V','v',0,3,0,1,'34 V',{side:'l'}],['R','r2',0,1,1.5,1,'2 Ω'],['R','r4',1.5,1,1.5,3,'4 Ω'],W(1.5,1,1.5,-.1),['I','is',1.5,-.1,3.5,-.1,'3 A'],W(3.5,-.1,3.5,1),['R','r8',1.5,1,3.5,1,'8 Ω',{side:'d',off:.3}],['R','r4b',3.5,1,3.5,3,'4 Ω'],W(0,3,3.5,3),...D([1.5,1],[1.5,3],[3.5,1])],
+ parts:[
+ {q:r`a) $V_1$ and $V_2$`,o:[[r`$22.7\ \text{V},\ 0\ \text{V}$`,'هذا V1 بدون الفرع اليمين كله.'],[r`$14\ \text{V},\ 18\ \text{V}$`,'عكستيهم.'],[r`$22.8\ \text{V},\ -0.4\ \text{V}$`,'عكستي سهم الـ 3A: هي طالعة من V1 وداخلة لـ V2.'],[r`$18\ \text{V},\ 14\ \text{V}$`,0]],
+  s:['A',S(r`نضرب الاثنين في 8 ونرتب:$$7V_1-V_2=112$$ $$-V_1+3V_2=24$$`),S(r`من الأولى $V_2=7V_1-112$، نعوض:$$20V_1=360\Rightarrow V_1=18\ \text{V},\quad V_2=14\ \text{V}$$`)]},
+ {q:r`b) Power delivered by the 34 V source`,o:[[r`$578\ \text{W}$`,'قسمتي 34 على 2. الطرف الثاني جهده 18.'],[r`$272\ \text{W}$`,0],[r`$144\ \text{W}$`,'ضربتي في V1. جهد المصدر 34.'],[r`$128\ \text{W}$`,'هذي قدرة الـ 2Ω.']],
+  s:[S(r`$$i=\frac{34-18}{2}=8\ \text{A},\qquad P=34(8)=272\ \text{W}$$`,{hl:['v','r2'],add:[['a',null,.35,1.35,'u','8 A','r']]})]}]},
+
+/* ================= MESH ================= */
+{id:'B1',g:'mesh',idea:'حلقتين ومصدرين جهد',stmt:r`Use the mesh-current method to find $i_1$ and $i_2$, then the current in the shared $4\ \Omega$ (downward).`,
+ ms:[['i_1',.95,2.5,['v','r2','r4']],['i_2',3.15,2.5,['r4','r2b','vb']]],ans:[2,-1],
+ circ:[['V','v',0,3,0,1,'16 V',{side:'l'}],['R','r2',0,1,1.9,1,'2 Ω'],['R','r4',1.9,1,1.9,3,'4 Ω'],['R','r2b',1.9,1,4,1,'2 Ω'],['V','vb',4,3,4,1,'14 V',{side:'r'}],W(0,3,4,3),...D([1.9,1],[1.9,3])],
+ parts:[
+ {q:r`a) $i_1$ and $i_2$`,o:[[r`$2\ \text{A},\ 1\ \text{A}$`,'المقدار صح، بس الـ 14V يدفع عكس اتجاه الحلقة، فـ i2 سالب.'],[r`$8\ \text{A},\ -7\ \text{A}$`,'نسيتي الـ 4Ω المشتركة في الحلقتين.'],[r`$2\ \text{A},\ -1\ \text{A}$`,0],[r`$-1\ \text{A},\ 2\ \text{A}$`,'عكستيهم.']],
+  s:['A',S(r`نرتب:$$6i_1-4i_2=16$$ $$-4i_1+6i_2=-14$$`),S(r`نضرب الأولى في 3 والثانية في 2 ونجمع: $10i_1=20$$$i_1=2\ \text{A},\qquad i_2=-1\ \text{A}$$ السالب معناه إن تيار الحلقة الثانية فعليًا <b>عكس</b> عقارب الساعة.`)]},
+ {q:r`b) Current in the $4\ \Omega$ (downward)`,o:[[r`$1\ \text{A}$`,'جمعتي. في المشتركة نطرح: i1 − i2، و 2 − (−1) = 3.'],[r`$3\ \text{A}$`,0],[r`$2\ \text{A}$`,'هذا i1 بس. الحلقة الثانية بعد تمر فيها.'],[r`$-3\ \text{A}$`,'i1 نازل في الـ 4Ω، فهو الموجب.']],
+  s:[S(r`$i_1$ ينزل في الـ 4Ω، و $i_2$ يطلع فيها:$$i=i_1-i_2=2-(-1)=3\ \text{A}\downarrow$$`,{hl:['r4'],add:[['a',null,1.5,1.5,'d','3 A','l']]})]},
+ {q:r`c) Power of the 14 V source`,o:[[r`$14\ \text{W}$ delivered`,0],[r`$14\ \text{W}$ absorbed`,'i2 سالب، يعني التيار فعليًا يطلع من الـ + حقه.'],[r`$42\ \text{W}$ delivered`,'استخدمتي تيار الـ 4Ω. المصدر في الحلقة الثانية بس.'],[r`$28\ \text{W}$ delivered`,'استخدمتي i1.']],
+  s:[S(r`$i_2$ مرسوم داخل من الـ +، فالقدرة $=14(-1)=-14$ W. السالب = <b>يعطي</b> 14 W.`,{hl:['vb']})]}]},
+
+{id:'B2',g:'mesh',sx:1.02,idea:'ثلاث حلقات وقدرة المصادر',stmt:r`Use the mesh-current method to find $i_1$, $i_2$, $i_3$, then the power of each voltage source.`,
+ ms:[['i_1',.95,2.5,['v','r1','s1']],['i_2',3.15,2.5,['s1','r2','s2']],['i_3',5.05,2.5,['s2','r3','vb']]],ans:[6,2,-1],
+ circ:[['V','v',0,3,0,1,'28 V',{side:'l'}],['R','r1',0,1,1.9,1,'2 Ω'],['R','s1',1.9,1,1.9,3,'4 Ω'],['R','r2',1.9,1,3.8,1,'2 Ω'],['R','s2',3.8,1,3.8,3,'4 Ω'],['R','r3',3.8,1,5.9,1,'2 Ω'],['V','vb',5.9,3,5.9,1,'14 V',{side:'r'}],W(0,3,5.9,3),...D([1.9,1],[1.9,3],[3.8,1],[3.8,3])],
+ parts:[
+ {q:r`a) $i_1$, $i_2$, $i_3$`,o:[[r`$6,\ 2,\ -1\ \text{A}$`,0],[r`$6,\ 2,\ 1\ \text{A}$`,'إشارة i3: الـ 14V يدفع عكس اتجاه الحلقة.'],[r`$4.7,\ 0,\ -2.3\ \text{A}$`,'حليتي كل حلقة لحالها ونسيتي التيارات المشتركة.'],[r`$-1,\ 2,\ 6\ \text{A}$`,'عكستي الترتيب.']],
+  s:['A',S(r`نرتب:$$6i_1-4i_2=28$$ $$-4i_1+10i_2-4i_3=0$$ $$-4i_2+6i_3=-14$$`),S(r`من الأولى $i_1=\frac{28+4i_2}{6}$، ومن الثالثة $i_3=\frac{-14+4i_2}{6}$. نعوض في الثانية ونضرب في 6:$$-112-16i_2+60i_2+56-16i_2=0\Rightarrow i_2=2$$ $$i_1=6\ \text{A},\quad i_3=-1\ \text{A}$$`)]},
+ {q:r`b) Power of the 28 V source`,o:[[r`$56\ \text{W}$ delivered`,'استخدمتي i2. المصدر في الحلقة الأولى.'],[r`$168\ \text{W}$ absorbed`,'i1 يطلع من الـ + حقه، يعني يعطي.'],[r`$112\ \text{W}$ delivered`,'استخدمتي i1 − i2. المصدر مو مشترك.'],[r`$168\ \text{W}$ delivered`,0]],
+  s:[S(r`المصدر في الحلقة الأولى بس، فتياره $i_1$ طالع من الـ +:$$P=28(6)=168\ \text{W delivered}$$`,{hl:['v']})]},
+ {q:r`c) Power of the 14 V source`,o:[[r`$14\ \text{W}$ absorbed`,'i3 سالب، فالتيار فعليًا يطلع من الـ +.'],[r`$84\ \text{W}$ delivered`,'استخدمتي i1.'],[r`$14\ \text{W}$ delivered`,0],[r`$28\ \text{W}$ absorbed`,'استخدمتي i2.']],
+  s:[S(r`$$P=14\,i_3=14(-1)=-14\ \text{W}$$ السالب = <b>يعطي</b> 14 W.<br>تحقق: المقاومات تمتص $2(36)+4(16)+2(4)+4(9)+2(1)=182=168+14$ ✓`,{hl:['vb']})]}]},
+
+{id:'B3',g:'mesh',idea:'ثلاث حلقات: وحدة فوق وثنتين تحت',stmt:r`Use mesh analysis to find $i_1$, $i_2$ and $i_3$, then the current in the vertical $4\ \Omega$ (downward).`,
+ ms:[['i_1',.95,2.5,['v','ra','rb']],['i_2',3.2,2.5,['rb','rc','rd']],['i_3',2,.1,['re','rc','ra']]],ans:[5,3,2],
+ circ:[['V','v',0,3,0,1,'14 V',{side:'l'}],W(0,1,0,-.7),['R','re',0,-.7,4,-.7,'4 Ω'],W(4,-.7,4,1),['R','ra',0,1,2,1,'2 Ω'],['R','rb',2,1,2,3,'4 Ω'],['R','rc',2,1,4,1,'2 Ω'],['R','rd',4,1,4,3,'2 Ω'],W(0,3,4,3),...D([0,1],[2,1],[2,3],[4,1])],
+ parts:[
+ {q:r`a) $i_1$, $i_2$, $i_3$`,o:[[r`$2,\ 3,\ 5\ \text{A}$`,'عكستي الترتيب. الحلقة اللي فيها المصدر هي الأولى.'],[r`$5,\ 3,\ 2\ \text{A}$`,0],[r`$3.5,\ 1.75,\ 0\ \text{A}$`,'نسيتي الحلقة الفوقية.'],[r`$5,\ -3,\ -2\ \text{A}$`,'المصدر الوحيد يدفع كل التيارات مع عقارب الساعة.']],
+  s:['A',S(r`نرتب:$$6i_1-4i_2-2i_3=14$$ $$-4i_1+8i_2-2i_3=0$$ $$-2i_1-2i_2+8i_3=0$$`),S(r`من الثالثة $i_1=4i_3-i_2$. نعوض في الثانية: $12i_2=18i_3\Rightarrow i_2=1.5i_3$، و $i_1=2.5i_3$. وفي الأولى:$$15i_3-6i_3-2i_3=14\Rightarrow i_3=2$$ $$i_1=5\ \text{A},\quad i_2=3\ \text{A}$$`)]},
+ {q:r`b) Current in the vertical $4\ \Omega$`,o:[[r`$8\ \text{A}$`,'جمعتي. الحلقتين يمرون فيها عكس بعض.'],[r`$5\ \text{A}$`,'هذا i1 بس.'],[r`$2\ \text{A}$`,0],[r`$-2\ \text{A}$`,'i1 نازل فهو الموجب، وهو الأكبر.']],
+  s:[S(r`$$i=i_1-i_2=5-3=2\ \text{A}\downarrow$$`,{hl:['rb'],add:[['a',null,1.6,1.65,'d','2 A','l']]})]}]},
+
+{id:'B4',g:'mesh',idea:'حلقة فيها مصدر تيار على الطرف (تيارها معروف)',stmt:r`Find $i_1$ and $i_2$ using mesh analysis, then the voltage $v$ across the 2 A source.`,
+ ms:[['i_1',.95,2.5,['v','r4','r2']],['i_2',3.05,2.5,['r2','r3','is'],'-2']],ans:[3,-2],
+ circ:[['V','v',0,3,0,1,'22 V',{side:'l'}],['R','r4',0,1,1.9,1,'4 Ω'],['R','r2',1.9,1,1.9,3,'2 Ω'],['R','r3',1.9,1,4.1,1,'3 Ω'],['I','is',4.1,3,4.1,1,'2 A',{side:'r',v:[[4.45,1.5],[4.45,2.8]]}],['x',4.75,1.55,'v'],W(0,3,4.1,3),...D([1.9,1],[1.9,3])],
+ parts:[
+ {q:r`a) $i_2$`,o:[[r`$2\ \text{A}$`,'سهم المصدر طالع، و i2 على اليمين نازل، فهم عكس بعض.'],[r`$0$`,'المصدر موجود ويفرض التيار.'],[r`$-2\ \text{A}$`,0],[r`Needs a KVL equation`,'ما نحتاج KVL. مصدر التيار على الطرف يعطينا تيار الحلقة مباشرة.']],
+  s:[S(r`المصدر على الطرف الخارجي، ما يمر فيه إلا $i_2$. و $i_2$ مع عقارب الساعة ينزل على اليمين، والسهم طالع:$$i_2=-2\ \text{A}$$ ما نكتب KVL لهذي الحلقة لأن جهد مصدر التيار مجهول.`,{hl:['is']})]},
+ {q:r`b) $i_1$`,o:[[r`$3\ \text{A}$`,0],[r`$4.33\ \text{A}$`,'أخذتي i2 = +2. هي −2.'],[r`$3.67\ \text{A}$`,'نسيتي i2 في الـ 2Ω المشتركة.'],[r`$5.5\ \text{A}$`,'نسيتي الـ 2Ω كلها.']],
+  s:['A',S(r`نعوض $i_2=-2$:$$-22+4i_1+2i_1+4=0\Rightarrow 6i_1=18\Rightarrow i_1=3\ \text{A}$$`)]},
+ {q:r`c) $v$ across the 2 A source`,o:[[r`$10\ \text{V}$`,'هذا جهد الـ 2Ω المشتركة. باقي الـ 3Ω.'],[r`$4\ \text{V}$`,'الـ 3Ω تنجمع: التيار جاي من جهة المصدر.'],[r`$22\ \text{V}$`,'هذا المصدر الثاني.'],[r`$16\ \text{V}$`,0]],
+  s:[S(r`جهد الـ 2Ω: $2(i_1-i_2)=2(5)=10$ V. والـ 2A تمر في الـ 3Ω من اليمين لليسار، فجهة المصدر أعلى بـ 6V:$$v=10+3(2)=16\ \text{V}$$`,{hl:['r2','r3','is'],add:[['a',null,3,.12,'l','2 A','u']]})]}]},
+
+{id:'B5',g:'mesh',idea:'Dependent voltage source يتحكم فيه تيار المشتركة',stmt:r`Use mesh analysis to find $i_1$, $i_2$ and $i_x$, then the power of the dependent source.`,
+ ms:[['i_1',.85,2.5,['v','r2','r4']],['i_2',3.05,2.5,['r4','r2b','e']]],ans:[6,3],dp:[r`$i_x$ نازل في الـ 4Ω المشتركة، نفس اتجاه $i_1$ وعكس $i_2$:$$i_x=i_1-i_2$$`,'r4'],
+ circ:[['V','v',0,3,0,1,'24 V',{side:'l'}],['R','r2',0,1,1.9,1,'2 Ω'],['R','r4',1.9,1,1.9,3,'4 Ω'],['a',null,1.42,1.5,'d','i_x','l'],['R','r2b',1.9,1,4,1,'2 Ω'],['DV','e',4,3,4,1,'2i_x',{side:'r',dep:{k:'i',of:'r4',g:2}}],W(0,3,4,3),...D([1.9,1],[1.9,3])],
+ parts:[
+ {q:r`a) $i_1$ and $i_2$`,o:[[r`$7.2\ \text{A},\ 4.8\ \text{A}$`,'اعتبرتي المصدر التابع صفر.'],[r`$3\ \text{A},\ 6\ \text{A}$`,'عكستيهم.'],[r`$4\ \text{A},\ 0$`,'تجاهلتي الحلقة الثانية كلها.'],[r`$6\ \text{A},\ 3\ \text{A}$`,0]],
+  s:['A',S(r`نعوض $2i_x=2i_1-2i_2$ ونرتب:$$6i_1-4i_2=24$$ $$-2i_1+4i_2=0\Rightarrow i_1=2i_2$$`),S(r`$$12i_2-4i_2=24\Rightarrow i_2=3\ \text{A},\quad i_1=6\ \text{A}$$`)]},
+ {q:r`b) $i_x$`,o:[[r`$9\ \text{A}$`,'جمعتي. هم عكس بعض في الـ 4Ω.'],[r`$3\ \text{A}$`,0],[r`$6\ \text{A}$`,'هذا i1، أو جهد التابع.'],[r`$-3\ \text{A}$`,'ix نازل نفس i1.']],
+  s:[S(r`$$i_x=6-3=3\ \text{A}$$`,{hl:['r4']})]},
+ {q:r`c) Power of the dependent source`,o:[[r`$18\ \text{W}$ absorbed`,0],[r`$18\ \text{W}$ delivered`,'i2 يدخل من الـ +، يعني يمتص.'],[r`$36\ \text{W}$ absorbed`,'استخدمتي i1. المصدر في الحلقة الثانية.'],[r`$6\ \text{W}$ absorbed`,'هذا جهده بالفولت. اضربيه في i2.']],
+  s:[S(r`جهده $2i_x=6$ V، و $i_2=3$ A داخل من الـ +:$$P=6(3)=18\ \text{W absorbed}$$ المصدر التابع مو شرط يعطي طاقة.`,{hl:['e']})]}]},
+
+{id:'B6',g:'mesh',idea:'ثلاث حلقات و Dependent بين الفوقية واليمين',stmt:r`Find $i_1$, $i_2$, $i_3$ and $V_x$ using the mesh-current method.`,
+ ms:[['i_1',.85,2.5,['v','ra','rb']],['i_2',3.2,2.5,['rb','e','rd']],['i_3',2,.1,['re','e','ra']]],ans:[4,2,2],dp:[r`$V_x$ جهد الـ 2Ω المشتركة، والـ + فوق (جهة دخول $i_1$):$$V_x=2(i_1-i_2)$$`,'rb'],
+ circ:[['V','v',0,3,0,1,'12 V',{side:'l'}],W(0,1,0,-.7),['R','re',0,-.7,4,-.7,'2 Ω'],W(4,-.7,4,1),['R','ra',0,1,2,1,'4 Ω'],['R','rb',2,1,2,3,'2 Ω',{v:[[1.7,1.5],[1.7,2.75],[1.52,2.1,'V_x']]}],['DV','e',2,1,4,1,'V_x',{dep:{k:'v',of:'rb',g:1}}],['R','rd',4,1,4,3,'4 Ω'],W(0,3,4,3),...D([0,1],[2,1],[2,3],[4,1])],
+ parts:[
+ {q:r`a) $i_1$, $i_2$, $i_3$`,o:[[r`$4,\ 2,\ 2\ \text{A}$`,0],[r`$2,\ 2,\ 4\ \text{A}$`,'عكستي الترتيب.'],[r`$4,\ 2,\ -2\ \text{A}$`,'راجعي إشارة التابع في الحلقة الفوقية: i3 يمر فيه من + إلى −.'],[r`$4.5,\ 1.5,\ 3\ \text{A}$`,'اعتبرتي المصدر التابع صفر.']],
+  s:['A',S(r`نعوض $V_x=2i_1-2i_2$ ونرتب:$$6i_1-2i_2-4i_3=12$$ $$-4i_1+8i_2=0\Rightarrow i_1=2i_2$$ $$-2i_1-2i_2+6i_3=0$$`),S(r`من الثالثة: $6i_3=6i_2\Rightarrow i_3=i_2$. وفي الأولى:$$12i_2-2i_2-4i_2=12\Rightarrow i_2=2$$ $$i_1=4\ \text{A},\quad i_3=2\ \text{A}$$`)]},
+ {q:r`b) $V_x$`,o:[[r`$8\ \text{V}$`,'استخدمتي i1 بس. فيها بعد i2 عكسه.'],[r`$12\ \text{V}$`,'هذا المصدر، أو جمعتي التيارين.'],[r`$4\ \text{V}$`,0],[r`$2\ \text{V}$`,'هذا التيار. اضربيه في 2Ω.']],
+  s:[S(r`$$V_x=2(4-2)=4\ \text{V}$$`,{hl:['rb']})]}]},
+
+{id:'B7',g:'mesh',idea:'مصدر جهد في الفرع المشترك',stmt:r`Use mesh analysis to find $i_1$ and $i_2$, then the power of the 8 V source.`,
+ ms:[['i_1',.95,2.5,['v','r4','r2','vs']],['i_2',3.2,2,['vs','r2','r6']]],ans:[4,2],
+ circ:[['V','v',0,3,0,1,'28 V',{side:'l'}],['R','r4',0,1,1.9,1,'4 Ω'],['R','r2',1.9,1,1.9,2,'2 Ω'],['V','vs',1.9,3,1.9,2,'8 V',{side:'r'}],W(1.9,1,4,1),['R','r6',4,1,4,3,'6 Ω'],W(0,3,4,3),...D([1.9,1],[1.9,3])],
+ parts:[
+ {q:r`a) $i_1$ and $i_2$`,o:[[r`$5.1\ \text{A},\ 1.3\ \text{A}$`,'نسيتي الـ 8V في الحلقتين.'],[r`$2\ \text{A},\ 4\ \text{A}$`,'عكستيهم.'],[r`$4\ \text{A},\ 2\ \text{A}$`,0],[r`$4\ \text{A},\ -2\ \text{A}$`,'الـ 8V يرفع الجهد في الحلقة الثانية، فـ i2 موجب.']],
+  s:['A',S(r`لاحظي إن الـ 8V تطلع في المعادلتين <b>بإشارتين مختلفتين</b>. نرتب:$$6i_1-2i_2=20$$ $$-2i_1+8i_2=8$$`),S(r`من الثانية $i_1=4i_2-4$. نعوض:$$24i_2-24-2i_2=20\Rightarrow i_2=2\ \text{A},\quad i_1=4\ \text{A}$$`)]},
+ {q:r`b) Power of the 8 V source`,o:[[r`$16\ \text{W}$ delivered`,'التيار الصافي (2A) نازل، يدخل من الـ +، يعني يمتص.'],[r`$16\ \text{W}$ absorbed`,0],[r`$32\ \text{W}$ absorbed`,'استخدمتي i1 بس. المصدر مشترك، فتياره i1 − i2.'],[r`$48\ \text{W}$ absorbed`,'جمعتي التيارين.']],
+  s:[S(r`التيار فيه $i_1-i_2=2$ A نازل، داخل من الـ +:$$P=8(2)=16\ \text{W absorbed}$$`,{hl:['vs'],add:[['a',null,1.6,1.4,'d','2 A','l']]})]}]},
 /* ================= THEVENIN ================= */
 {id:'T1',g:'th',idea:'مقاومة معلّقة ما فيها تيار',stmt:r`Find the Thévenin equivalent at a–b, then use it to find the current in a load $R_L=8\ \Omega$ connected to a–b.`,
  circ:[['V','v',0,3,0,1,'48 V',{side:'l'}],['R','r8',0,1,2,1,'8 Ω'],['R','r24',2,1,2,3,'24 Ω'],['R','r4',2,1,4,1,'4 Ω'],W(0,3,4,3),...D([2,1],[2,3]),['t',4,1,'a','u'],['t',4,3,'b','d']],
@@ -754,9 +920,9 @@ const DATA=[
 // widen crowded drawings: x is scaled by sx
 for(const q of DATA)if(q.sx){const k=q.sx,m=e=>{const t=e[0];if(t==='w'){for(let i=0;i<e[2].length;i+=2)e[2][i]*=k}else if(t==='d'||t==='t'||t==='x')e[1]*=k;else if(t==='a')e[2]*=k;else{e[2]*=k;e[4]*=k;if(t==='sp')e[6]*=k;const o=e[7];if(o&&o.v)for(const p of o.v)p[0]*=k}};q.circ.forEach(m);q.parts.forEach(p=>p.s.forEach(s=>(s.add||[]).forEach(m)))}
 
-const BK={"T15": "Nilsson P4.66, P4.67", "S13": "Nilsson P7.37", "S14": "Nilsson P7.52, P7.55", "T1": "Sadiku 4.33 · Nilsson P4.63", "T2": "Sadiku 4.36 · Nilsson P4.68", "T3": "Sadiku 4.56 · Nilsson P4.71", "T4": "Nilsson P4.64", "T5": "Sadiku 4.44 · Nilsson P4.65", "T6": "Sadiku 4.59 · Nilsson P4.72", "T10": "Nilsson P4.69, P4.70", "T11": "Sadiku 4.37, 4.39, 4.49 · Nilsson P4.67", "T12": "Sadiku 4.43", "T13": "Sadiku 4.44, 4.51", "N1": "Sadiku 7.11", "N2": "Sadiku 7.4", "N3": "Nilsson P7.10", "N4": "Sadiku 7.53(a)", "N5": "Nilsson P7.30", "N6": "Sadiku 7.1, 7.8 · Nilsson P7.21", "N7": "Sadiku 7.19 · Nilsson P7.14", "N8": "Sadiku 7.48, 7.63", "S1": "Sadiku 7.41, 7.42(a)", "S2": "Sadiku 7.40(b)", "S3": "Sadiku 7.44 · Nilsson P7.55, P7.56", "S4": "Sadiku 7.54(a)", "S5": "Sadiku 7.54(b)", "S6": "Sadiku 7.45", "S7": "Sadiku 7.43 · Nilsson P7.41", "S8": "Sadiku 7.61, 7.64 · Nilsson P7.53", "S9": "Nilsson P7.48", "S10": "Sadiku 7.7 · Nilsson P7.78", "S11": "Sadiku 7.39(b), 7.47", "S12": "Nilsson P7.37", "T18": "Sadiku 4.33", "T19": "Sadiku 4.38", "T20": "Sadiku 4.39", "T21": "Sadiku 4.41", "T22": "Sadiku 4.56", "T23": "Sadiku 4.50", "T24": "Sadiku 4.59", "T25": "Sadiku 4.36, 4.61", "N9": "Sadiku 7.11", "N10": "Sadiku 7.5", "N11": "Sadiku 7.23", "N12": "Sadiku 7.10", "N13": "Sadiku 7.14", "S15": "Sadiku 7.39(a)", "S16": "Sadiku 7.40(a)", "S17": "Sadiku 7.54(a)", "S18": "Sadiku 7.50", "S19": "Sadiku 7.53(a)"};
+const BK={"T15": "Nilsson P4.66, P4.67", "S13": "Nilsson P7.37", "S14": "Nilsson P7.52, P7.55", "T1": "Sadiku 4.33 · Nilsson P4.63", "T2": "Sadiku 4.36 · Nilsson P4.68", "T3": "Sadiku 4.56 · Nilsson P4.71", "T4": "Nilsson P4.64", "T5": "Sadiku 4.44 · Nilsson P4.65", "T6": "Sadiku 4.59 · Nilsson P4.72", "T10": "Nilsson P4.69, P4.70", "T11": "Sadiku 4.37, 4.39, 4.49 · Nilsson P4.67", "T12": "Sadiku 4.43", "T13": "Sadiku 4.44, 4.51", "N1": "Sadiku 7.11", "N2": "Sadiku 7.4", "N3": "Nilsson P7.10", "N4": "Sadiku 7.53(a)", "N5": "Nilsson P7.30", "N6": "Sadiku 7.1, 7.8 · Nilsson P7.21", "N7": "Sadiku 7.19 · Nilsson P7.14", "N8": "Sadiku 7.48, 7.63", "S1": "Sadiku 7.41, 7.42(a)", "S2": "Sadiku 7.40(b)", "S3": "Sadiku 7.44 · Nilsson P7.55, P7.56", "S4": "Sadiku 7.54(a)", "S5": "Sadiku 7.54(b)", "S6": "Sadiku 7.45", "S7": "Sadiku 7.43 · Nilsson P7.41", "S8": "Sadiku 7.61, 7.64 · Nilsson P7.53", "S9": "Nilsson P7.48", "S10": "Sadiku 7.7 · Nilsson P7.78", "S11": "Sadiku 7.39(b), 7.47", "S12": "Nilsson P7.37", "T18": "Sadiku 4.33", "T19": "Sadiku 4.38", "T20": "Sadiku 4.39", "T21": "Sadiku 4.41", "T22": "Sadiku 4.56", "T23": "Sadiku 4.50", "T24": "Sadiku 4.59", "T25": "Sadiku 4.36, 4.61", "N9": "Sadiku 7.11", "N10": "Sadiku 7.5", "N11": "Sadiku 7.23", "N12": "Sadiku 7.10", "N13": "Sadiku 7.14", "S15": "Sadiku 7.39(a)", "S16": "Sadiku 7.40(a)", "S17": "Sadiku 7.54(a)", "S18": "Sadiku 7.50", "S19": "Sadiku 7.53(a)", "A1": "Sadiku 3.1, 3.11", "A2": "Sadiku 3.11, 3.25", "A3": "Sadiku 3.2, 3.4", "A4": "Sadiku 3.8", "A5": "Sadiku 3.12", "A6": "Sadiku 3.7", "A7": "Sadiku 3.14, 3.22", "B1": "Sadiku 3.39", "B2": "Sadiku 3.42", "B3": "Sadiku 3.56", "B4": "Sadiku 3.51, 3.53", "B5": "Sadiku 3.37, 3.46", "B6": "Sadiku Example 3.6, Practice 3.6", "B7": "Sadiku 3.48, 3.54"};
 
-const SL={"T1": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 40"], "T5": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 33"], "T15": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 36"], "N1": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 7"], "N2": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 11"], "S3": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 25"], "S12": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 16"], "S13": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 16"], "S14": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 20"], "T10": [3, "زيادة عن السلايدات: القياسات مو مشروحة"], "N5": [3, "زيادة عن السلايدات: ما فيه مثال RC مع dependent"], "N7": [3, "زيادة عن السلايدات: ما فيه مثال RL مع dependent"], "S7": [3, "زيادة عن السلايدات: ما فيه مثال Step مع dependent"], "N8": [3, "زيادة عن السلايدات: دالة u(t) مو مشروحة"], "S8": [3, "زيادة عن السلايدات: دالة u(t) مو مشروحة"], "N6": [3, "زيادة عن السلايدات: ما فيه مثال من المعادلة للعناصر"], "S9": [3, "زيادة عن السلايدات: ما فيه مثال من المعادلة للعناصر"], "T18": [2, "على شكل مسألة من الكتاب", 1], "T19": [2, "على شكل مسألة من الكتاب", 1], "T20": [2, "على شكل مسألة من الكتاب", 1], "T21": [2, "على شكل مسألة من الكتاب", 1], "T22": [2, "على شكل مسألة من الكتاب", 1], "T23": [2, "على شكل مسألة من الكتاب", 1], "T24": [2, "على شكل مسألة من الكتاب", 1], "T25": [2, "على شكل مسألة من الكتاب", 1], "N9": [2, "على شكل مسألة من الكتاب", 1], "N10": [2, "على شكل مسألة من الكتاب", 1], "N11": [2, "على شكل مسألة من الكتاب", 1], "N12": [2, "على شكل مسألة من الكتاب", 1], "N13": [2, "على شكل مسألة من الكتاب", 1], "S15": [2, "على شكل مسألة من الكتاب", 1], "S16": [2, "على شكل مسألة من الكتاب", 1], "S17": [2, "على شكل مسألة من الكتاب", 1], "S18": [2, "على شكل مسألة من الكتاب", 1], "S19": [2, "على شكل مسألة من الكتاب", 1]};
+const SL={"T1": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 40"], "T5": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 33"], "T15": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 36"], "N1": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 7"], "N2": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 11"], "S3": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 25"], "S12": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 16"], "S13": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 16"], "S14": [1, "على شكل مثال الدكتور: شابتر 7 صفحة 20"], "T10": [3, "زيادة عن السلايدات: القياسات مو مشروحة"], "N5": [3, "زيادة عن السلايدات: ما فيه مثال RC مع dependent"], "N7": [3, "زيادة عن السلايدات: ما فيه مثال RL مع dependent"], "S7": [3, "زيادة عن السلايدات: ما فيه مثال Step مع dependent"], "N8": [3, "زيادة عن السلايدات: دالة u(t) مو مشروحة"], "S8": [3, "زيادة عن السلايدات: دالة u(t) مو مشروحة"], "N6": [3, "زيادة عن السلايدات: ما فيه مثال من المعادلة للعناصر"], "S9": [3, "زيادة عن السلايدات: ما فيه مثال من المعادلة للعناصر"], "T18": [2, "على شكل مسألة من الكتاب", 1], "T19": [2, "على شكل مسألة من الكتاب", 1], "T20": [2, "على شكل مسألة من الكتاب", 1], "T21": [2, "على شكل مسألة من الكتاب", 1], "T22": [2, "على شكل مسألة من الكتاب", 1], "T23": [2, "على شكل مسألة من الكتاب", 1], "T24": [2, "على شكل مسألة من الكتاب", 1], "T25": [2, "على شكل مسألة من الكتاب", 1], "N9": [2, "على شكل مسألة من الكتاب", 1], "N10": [2, "على شكل مسألة من الكتاب", 1], "N11": [2, "على شكل مسألة من الكتاب", 1], "N12": [2, "على شكل مسألة من الكتاب", 1], "N13": [2, "على شكل مسألة من الكتاب", 1], "S15": [2, "على شكل مسألة من الكتاب", 1], "S16": [2, "على شكل مسألة من الكتاب", 1], "S17": [2, "على شكل مسألة من الكتاب", 1], "S18": [2, "على شكل مسألة من الكتاب", 1], "S19": [2, "على شكل مسألة من الكتاب", 1], "A1": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 12"], "A2": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 11"], "A4": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 13"], "B1": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 20"], "B2": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 21"], "B6": [1, "على شكل مثال الدكتور: شابتر 4 صفحة 22"], "A3": [2, "على شكل مسألة من الكتاب", 1], "A5": [2, "على شكل مسألة من الكتاب", 1], "A6": [2, "على شكل مسألة من الكتاب", 1], "A7": [2, "على شكل مسألة من الكتاب", 1], "B3": [2, "على شكل مسألة من الكتاب", 1], "B4": [2, "على شكل مسألة من الكتاب", 1], "B5": [2, "على شكل مسألة من الكتاب", 1], "B7": [2, "على شكل مسألة من الكتاب", 1]};
 
 const U=58;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -807,9 +973,9 @@ function draw(e,st){const [t]=e;let s='';
 function bounds(list){let a=[1e9,1e9,-1e9,-1e9];const add=(x,y)=>{a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.max(a[2],x);a[3]=Math.max(a[3],y)};
  for(const e of list){const t=e[0];if(t==='w'){for(let i=0;i<e[2].length;i+=2)add(e[2][i],e[2][i+1])}else if(t==='d'||t==='t'||t==='x'||t==='a')add(e[1+(t==='a'?1:0)],e[2+(t==='a'?1:0)]);else if(t==='sp'){add(e[2],e[3]);add(e[4],e[5]);add(e[6],e[7])}else if(t==='box'){add(e[2],e[3]);add(e[4],e[5])}else{add(e[2],e[3]);add(e[4],e[5])}}return a}
 function svgOf(list,st,vb){const hl=new Set(st.hl||[]),dim=new Set(st.dim||[]),hide=new Set(st.hide||[]);let s='';
- for(const e of list){const id=typeof e[1]==='string'?e[1]:null;if(id&&hide.has(id))continue;const c=id&&hl.has(id)?'hl':id&&dim.has(id)?'dim':'';s+=`<g${c?` class="${c}"`:''}>${draw(e,st.sw)}</g>`}
+ for(const e of list){const id=typeof e[1]==='string'?e[1]:null;if(id&&hide.has(id))continue;const c=id&&hl.has(id)?'hl':id&&dim.has(id)?'dim':'',k=id&&((st.pul||{})[id]||(st.col||{})[id]);s+=`<g${k?` class="${(st.pul||{})[id]?'pul':'col'}" style="--k:${k}"`:c?` class="${c}"`:''}>${draw(e,st.sw)}</g>`}
  for(const e of (st.add||[]))s+=`<g class="add">${draw(e,st.sw)}</g>`;
- const W=+vb.split(' ')[2];return `<svg viewBox="${vb}" style="width:${Math.round(W*1.15)}px" role="img" aria-label="circuit">${s}</svg>`}
+ s+=st.over||'';const W=+vb.split(' ')[2];return `<svg viewBox="${vb}" style="width:${Math.round(W*1.15)}px" role="img" aria-label="circuit">${s}</svg>`}
 function vbOf(list,steps){let all=[...list];for(const p of steps)for(const s of p)all=all.concat(s.add||[]);const b=bounds(all);return `${P(b[0]-1.45)} ${P(b[1]-.85)} ${P(b[2]-b[0]+2.75)} ${P(b[3]-b[1]+1.7)}`}
 // equivalent circuits
 function eqList(q){const v=q.v,r=q.r;if(q.k==='no')return [['I','s',0,3,0,1,v,{side:'l'}],['w',null,[0,1,2.4,1]],['w',null,[0,3,2.4,3]],['R','r',1.4,3,1.4,1,r],['t',2.4,1,'a'],['t',2.4,3,'b']];
@@ -817,46 +983,152 @@ function eqList(q){const v=q.v,r=q.r;if(q.k==='no')return [['I','s',0,3,0,1,v,{s
 function eqSvg(q){const l=eqList(q);const b=bounds(l);return `<div class="cap">${esc(q.cap||(q.k==='no'?'مكافئ نورتن':'مكافئ ثفنن'))}</div>`+svgOf(l,{},`${P(b[0]-1.6)} ${P(b[1]-.8)} ${P(b[2]-b[0]+3)} ${P(b[3]-b[1]+1.6)}`).replace('<svg','<svg style="max-width:300px"')}
 
 
+const val=s=>{const m=/([\d.]+)\s*(k|m|µ)?/.exec(s);return m?+m[1]*({k:1e3,m:1e-3,'µ':1e-6}[m[2]]||1):NaN};
+// o:{sw,L,C ('short'|'open'|number i/v source), kill, set:{id:value}, extra:[], meas}
+function solve(c,o={}){const segs=[],E=[];const pts=[];const key=p=>p.map(x=>Math.round(x*1000)).join();
+ c=[...c,...(o.extra||[])];
+ for(const e of c){if(e[0]==='w'){for(let i=0;i+3<e[2].length;i+=2)segs.push([[e[2][i],e[2][i+1]],[e[2][i+2],e[2][i+3]]])}
+  else if(e[0]==='sw'){const op=(o.sw&&e[1] in o.sw)?o.sw[e[1]]:e[7].open;pts.push([e[2],e[3]],[e[4],e[5]]);if(!op)E.push(['short',e[1],[e[2],e[3]],[e[4],e[5]]])}
+  else if(e[0]==='sp'){const p=(o.sw&&o.sw[e[1]])||e[8];pts.push([e[2],e[3]],[e[4],e[5]],[e[6],e[7]]);E.push(['short',e[1],[e[2],e[3]],p==='a'?[e[4],e[5]]:[e[6],e[7]]])}
+  else if(['V','I','R','L','C','DV','DI'].includes(e[0])){E.push([e[0],e[1],[e[2],e[3]],[e[4],e[5]],e[6],e[7]||{}])}
+  else if(e[0]==='t')pts.push([e[1],e[2]])}
+ for(const e of E)pts.push(e[2],e[3]);for(const s of segs)pts.push(...s);
+ const par={};const f=k=>{while(par[k]!==k)k=par[k];return k};for(const p of pts)par[key(p)]=key(p);const un=(a,b)=>{par[f(key(a))]=f(key(b))};
+ for(const [a,b] of segs)for(const p of pts){const cr=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);if(Math.abs(cr)<1e-6&&p[0]>=Math.min(a[0],b[0])-1e-6&&p[0]<=Math.max(a[0],b[0])+1e-6&&p[1]>=Math.min(a[1],b[1])-1e-6&&p[1]<=Math.max(a[1],b[1])+1e-6)un(a,p)}
+ for(const e of E)if(e[0]==='short')un(e[2],e[3]);
+ const nodes=[...new Set(pts.map(p=>f(key(p))))];const ix=Object.fromEntries(nodes.map((n,i)=>[n,i]));const N=p=>ix[f(key(p))];
+ let n=nodes.length;const vs=[];const rows=n;const G=[];let els=[];
+ for(const e of E){if(e[0]==='short')continue;let t=e[0],v=o.set&&e[1] in o.set?o.set[e[1]]:val(e[4]||'');
+  if(t==='L'){if(typeof o.L==='number'){els.push(['I',e[1],N(e[2]),N(e[3]),o.L]);continue}els.push(['V',e[1],N(e[3]),N(e[2]),0]);continue}
+  if(t==='C'){if(typeof o.C==='number')els.push(['V',e[1],N(e[3]),N(e[2]),o.C]);continue}
+  if((t==='V'||t==='I')&&o.kill&&e[1]!=='test')v=0;
+  els.push([t,e[1],N(e[2]),N(e[3]),v,(e[5]||{}).dep])}
+ const nv=els.filter(e=>e[0]==='V'||e[0]==='DV');const M=n+nv.length;const A=Array.from({length:M},()=>Array(M+1).fill(0));
+ const by=Object.fromEntries(els.map(e=>[e[1],e]));
+ for(const e of els){const [t,id,a,b,v,d]=e;if(t==='R'){const g=1/v;A[a][a]+=g;A[b][b]+=g;A[a][b]-=g;A[b][a]-=g}
+  if(t==='I'){A[a][M]-=v;A[b][M]+=v}
+  if(t==='DI'){const c=by[d.of],k=d.k==='i'?d.g/c[4]:d.g;A[a][c[2]]+=k;A[a][c[3]]-=k;A[b][c[2]]-=k;A[b][c[3]]+=k}
+  if(t==='V'||t==='DV'){const j=n+nv.indexOf(e);A[a][j]+=1;A[b][j]-=1;A[j][b]+=1;A[j][a]-=1;if(t==='V')A[j][M]=v;else{const c=by[d.of],k=d.k==='i'?d.g/c[4]:d.g;A[j][c[2]]-=k;A[j][c[3]]+=k}}}
+ for(let i=0;i<n;i++)A[i][i]+=1e-13;// float
+ A[0][0]+=1; // soft ground ref
+ for(let i=0;i<M;i++){let p=i;for(let k=i;k<M;k++)if(Math.abs(A[k][i])>Math.abs(A[p][i]))p=k;[A[i],A[p]]=[A[p],A[i]];if(Math.abs(A[i][i])<1e-18)continue;for(let k=0;k<M;k++)if(k!==i){const q=A[k][i]/A[i][i];if(q)for(let j=i;j<=M;j++)A[k][j]-=q*A[i][j]}}
+ const X=A.map((x,i)=>Math.abs(x[i])<1e-18?0:x[M]/x[i]);
+ return {net:p=>f(key(p)),v:(p,q)=>X[N(p)]-X[N(q)],vof:id=>{const e=by[id];return X[e[2]]-X[e[3]]},iR:id=>{const e=by[id];return (X[e[2]]-X[e[3]])/e[4]},iV:id=>X[n+nv.indexOf(by[id])]}}
+
+/* ---- node / mesh helpers: every equation is generated from the drawing itself ---- */
+const PAL=['#d9480f','#2f7bf0','#12924f','#a855f7','#c2255c'],LC=['#2f7bf0','#12924f','#d9480f'];
+const EL=(q,id)=>q.circ.find(e=>e[1]===id),two=['R','V','I','DV','DI'];
+const tl=s=>String(s).replace(/ ?(V|A|Ω)$/,'').replace(' k','k').replace('φ','\\phi').replace(/Ω$/,'');
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const mix=(o,s)=>{const h=hash(s)%6,p=[[0,1,2],[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1]][h];return p.map(i=>o[i]).filter(Boolean)};
+const unit=(e,rev)=>{const [a,b]=rev?[[e[4],e[5]],[e[2],e[3]]]:[[e[2],e[3]],[e[4],e[5]]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);return {a,b,d:[(b[0]-a[0])/L,(b[1]-a[1])/L],m:[(a[0]+b[0])/2,(a[1]+b[1])/2],L}};
+function eqs(q){if(q._e)return q._e;const out=[];
+ if(q.nv){const s=solve(q.circ),names=[...q.nv.N,...q.nv.K],nm=p=>{const k=s.net(p),x=names.find(n=>s.net([n[1],n[2]])===k);return x?x[0]:null},z=q.nv.K.find(k=>k[0]==='0'),V=p=>s.v(p,[z[1],z[2]]);
+  for(const n of q.nv.N){const T=[],k=s.net([n[1],n[2]]);
+   for(const e of q.circ){if(!two.includes(e[0]))continue;const p1=[e[2],e[3]],p2=[e[4],e[5]],a1=s.net(p1)===k,a2=s.net(p2)===k;if(a1===a2)continue;const u=unit(e,a2),lb=tl(e[6]);
+    if(e[0]==='R'){const m=nm(u.b);const c=m==='0'?`\\frac{${n[0]}}{${lb}}`:`\\frac{${n[0]}-${m}}{${lb}}`;
+     T.push({id:e[1],u,c,num:(V(u.a)-V(u.b))/val(e[6]),o:mix(m==='0'?[[c,0],[`-\\frac{${n[0]}}{${lb}}`,'كل التيارات نحسبها خارجة من العقدة، فالمقاومة اللي للأرضي حدها موجب.'],[`${lb}${n[0]}`,'قانون أوم: التيار = الجهد ÷ المقاومة، مو ضرب.']]:[[c,0],[`\\frac{${m}-${n[0]}}{${lb}}`,'هذا التيار الداخل. اتفقنا كلها خارجة، فنبدأ بجهد عقدتنا.'],[`\\frac{${n[0]}}{${lb}}`,`الطرف الثاني جهده مو صفر، لازم تطرحين $${m}$.`]],q.id+e[1]+n[0])})}
+    else{const into=a2,c=(into?'-':'')+lb;T.push({id:e[1],u:unit(e),src:1,c,num:0,cur:into?-1:1,e,o:mix([[c,0],[into?lb:'-'+lb,into?'سهم المصدر داخل للعقدة، وإحنا نجمع الخارج، فيصير سالب.':'سهم المصدر طالع من العقدة، فيصير موجب.'],['0','مصدر التيار يدخل في الـ KCL مثل أي فرع.']],q.id+e[1]+n[0])})}}
+   out.push({k:'n',n,name:n[0],T})}}
+ if(q.ms)q.ms.forEach((m,mi)=>{if(m[4])return;const T=m[3].map(id=>{const e=EL(q,id),c0=[m[1],m[2]],u0=unit(e),r=[u0.m[0]-c0[0],u0.m[1]-c0[1]],tan=[-r[1],r[0]],rev=tan[0]*u0.d[0]+tan[1]*u0.d[1]<0,u=unit(e,rev),lb=tl(e[6]),j=q.ms.findIndex((x,k)=>k!==mi&&x[3].includes(id)),i=m[0];
+   if(e[0]==='R'){const k=lb==='1'?'':lb;if(j<0){const c=k+i;return {id,u,c0,c,vl:(e[7]||{}).v,num:val(e[6])*q.ans[mi],o:mix([[c,0],['-'+c,'نمشي مع اتجاه التيار، فالمقاومة تنزّل الجهد: حدها موجب.'],[`\\frac{${i}}{${lb}}`,'جهد المقاومة = التيار × المقاومة، مو قسمة.']],q.id+id+i)}}
+     const o=q.ms[j][0],c=`${k}(${i}-${o})`;return {id,u,c0,c,vl:(e[7]||{}).v,num:val(e[6])*(q.ans[mi]-q.ans[j]),o:mix([[c,0],[k+i,`هذي مقاومة مشتركة، يمر فيها بعد $${o}$ عكس اتجاهك.`],[`${k}(${i}+${o})`,`الحلقتين كلها مع عقارب الساعة، فـ $${o}$ يمر عكس $${i}$ هنا: نطرح.`]],q.id+id+i)}}
+   const c=(rev?'':'-')+lb;return {id,u,c0,src:1,c,num:0,e,cur:rev?1:-1,o:mix([[c,0],[rev?'-'+lb:lb,rev?'ندخل المصدر من الـ + ونطلع من الـ −، يعني نزول: موجب.':'ندخل المصدر من الـ − ونطلع من الـ +، يعني صعود: سالب.'],['0','المصدر داخل الحلقة، لازم يدخل في الـ KVL.']],q.id+id+i)}});
+  out.push({k:'m',m,mi,name:m[0],T})});
+ return q._e=out}
+const colr=i=>PAL[i%PAL.length];
+const eqTex=(E,n=99)=>E.T.map((t,i)=>{const s=i<n?`\\textcolor{${colr(i)}}{${t.c.replace(/^-/,'')}}`:'\\square';return (t.c[0]==='-'&&i<n?(i?'-':'-'):i?'+':'')+s}).join(' ')+' = 0';
+/* overlays */
+const poly=(x,y,d,c,s=.13)=>{const n=[-d[1],d[0]];return `<path d="M${P(x+d[0]*s)} ${P(y+d[1]*s)}L${P(x-d[0]*s+n[0]*s*.9)} ${P(y-d[1]*s+n[1]*s*.9)}L${P(x-d[0]*s-n[0]*s*.9)} ${P(y-d[1]*s-n[1]*s*.9)}Z" fill="${c}"/>`};
+function mark(E,t,c){const {u}=t;if(E.k==='n'){const g=t.src?.5:.17,x=t.src?u.m[0]+u.d[0]*g:u.a[0]+u.d[0]*g,y=t.src?u.m[1]+u.d[1]*g:u.a[1]+u.d[1]*g;return poly(x,y,u.d,c)}
+ if(t.src)return poly(u.m[0]-u.d[0]*.52,u.m[1]-u.d[1]*.52,u.d,c);
+ const w=[t.c0[0]-u.m[0],t.c0[1]-u.m[1]],l=Math.abs(u.d[0])>.5?[0,Math.sign(w[1])]:[Math.sign(w[0]),0],z=.27,pt=k=>[P(u.m[0]+u.d[0]*k+l[0]*z),P(u.m[1]+u.d[1]*k+l[1]*z)+6];if(l[0]<0&&t.vl)return '';const a=pt(-.4),b=pt(.4);
+ return `<text x="${a[0]}" y="${a[1]}" text-anchor="middle" style="fill:${c};font-size:21px;font-weight:700">+</text><text x="${b[0]}" y="${b[1]}" text-anchor="middle" style="fill:${c};font-size:21px;font-weight:700">−</text>`}
+function loop(m,i,txt,on,dim){const x=P(m[1]),y=P(m[2]),r=txt?24:19,c=LC[i%3];return `<g class="lp${on?' on':''}" style="${dim?'opacity:.25':''}"><path d="M${x-r*.7} ${y+r*.7}A${r} ${r} 0 1 1 ${x+r*.7} ${y+r*.7}" fill="none" stroke="${c}" stroke-width="${on?4:2.6}" class="lpp"/><path d="M${x+r*.7-7} ${y+r*.7+1}l1 8l8 -6z" fill="${c}"/><text x="${x}" y="${y+6}" text-anchor="middle" style="fill:${c};font-size:${txt?15:17}px">${tx(txt?txt+(txt.length<4?' A':''):m[0])}</text></g>`}
+function tagOf(n,txt,on){return `<g class="nt${on?' on':''}">${draw(['x',n[1]+(n[3]||0),n[2]+(n[4]??-.92),txt||n[0],{box:true,a:'middle'}])}</g>`}
+function gnd(z){const x=P(z[1]),y=P(z[2]);return `<path class="e" d="M${x} ${y}v12M${x-13} ${y+12}h26M${x-8} ${y+17}h16M${x-3} ${y+22}h6"/>`}
+function base(q,o={}){let s='';if(q.nv){for(const n of q.nv.N)s+=tagOf(n,o.val&&o.val[n[0]],o.on===n[0]);s+=gnd(q.nv.K.find(k=>k[0]==='0'))}
+ if(q.ms)q.ms.forEach((m,i)=>s+=loop(m,i,o.val&&o.val[m[0]],o.on===m[0],o.on&&o.on!==m[0]&&!o.val));return s}
+const Gk={n:'KCL',m:'KVL'};
+/* automatic solution steps */
+function expand(q){let done=0;if(!q.nv&&!q.ms)return;const E=eqs(q),A=[];
+ A.push(q.nv?{p:`<b>نجهز الدائرة.</b> العقدة التحتية هي المرجع (reference) وجهدها صفر. العقد المجهولة: $${q.nv.N.map(n=>n[0]).join('$ و $')}$، يعني نحتاج ${E.length===1?'معادلة وحدة':'معادلتين'}.`}:{p:`<b>نجهز الدائرة.</b> لكل حلقة تيار، كلها <b>مع عقارب الساعة</b>: $${q.ms.map(m=>m[0]).join('$ و $')}$.${q.ms.some(m=>m[4])?' وفيه حلقة تيارها معروف من مصدر التيار.':''} والعنصر المشترك بين حلقتين تياره هو <b>الفرق</b>.`});
+ const dp=(q.nv||q).dp;if(dp)A.push({p:dp[0],hl:[dp[1]]});
+ for(const x of E)A.push({p:(x.k==='n'?`<b>KCL عند $${x.name}$.</b> كل التيارات <b>خارجة</b> من العقدة. لون كل حد هو لون عنصره على الدائرة:`:`<b>KVL على حلقة $${x.name}$.</b> نمشي مع السهم: المقاومة من + إلى − (موجب)، والمصدر على حسب الطرف اللي ندخل منه:`)+`$$${eqTex(x)}$$`,E:x});
+ q.parts.forEach(p=>{const i=p.s.indexOf('A');if(i>=0){p.s.splice(i,1,...A);p.s[p.s.length-1].val=1;done=1}else if(done)p.s.forEach(s=>s.val=1)})}
+DATA.forEach(expand);
+
 // response curve: from a (t=0) to b (t=∞)
 function curve(q){const hi=Math.max(q.a,q.b,0),lo=Math.min(q.a,q.b,0),Y=v=>120-(v-lo)/(hi-lo)*95,X=t=>50+t*42;let d='';
  for(let i=0;i<=60;i++){const t=i/12;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(q.b+(q.a-q.b)*Math.exp(-t)).toFixed(1)}
  return `<div class="cap">الشكل مع الزمن</div><svg viewBox="0 0 330 150" width="330" role="img" aria-label="response curve"><path class="e" style="stroke-width:1.5" d="M50 14V126M50 ${Y(0)}H270"/><path class="e" style="stroke-width:1.5;stroke-dasharray:5 5" d="M50 ${Y(q.b)}H262M${X(1)} ${Y(q.b+(q.a-q.b)/Math.E)}V128"/><path class="e" style="stroke:var(--c);stroke-width:3.5" d="${d}"/><circle class="f" cx="50" cy="${Y(q.a)}" r="4.5"/><g style="direction:ltr"><text x="42" y="${Y(q.a)+6}" text-anchor="end" style="font-size:16px">${String(q.a).replace('-','−')}</text><text x="268" y="${Y(q.b)+6}" style="font-size:16px">${q.b} ${q.u}</text><text x="${X(1)}" y="146" text-anchor="middle" style="font-size:15px">τ = ${q.tau}</text></g></svg>`}
-const $=i=>document.getElementById(i),G={th:['ثفنن','Thévenin'],nat:['ناتشورال','Natural'],step:['ستيب','Step']};
-const KEY='ee201-tns';let ST={a:{},cur:'T1'};try{ST={...ST,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
-let op={p:-1,k:0};
+const $=i=>document.getElementById(i),G={node:['نود','Node Voltage'],mesh:['ميش','Mesh Current'],th:['ثفنن','Thévenin'],nat:['ناتشورال','Natural'],step:['ستيب','Step']};
+const KEY='ee201-tns';let ST={a:{},cur:'A1',b:{},w:{},sk:0};try{ST={...ST,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let op={p:-1,k:0},bd={},live=null;const has=q=>q.nv||q.ms;
 const Q=()=>DATA.find(q=>q.id===ST.cur)||DATA[0],lv=q=>(SL[q.id]||[2])[0],num=q=>DATA.filter(x=>x.g===q.g).indexOf(q)+1,vis=()=>DATA.filter(q=>!ST.f||lv(q)<3),of=g=>vis().filter(q=>q.g===g);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const good=(q,i)=>ST.a[q.id+i]!==undefined&&ST.a[q.id+i]>=0&&q.parts[i].o[ST.a[q.id+i]][1]===0;
 const stat=q=>{const n=q.parts.filter((_,i)=>ST.a[q.id+i]!==undefined).length;return !n?'':n&&q.parts.some((_,i)=>ST.a[q.id+i]!==undefined&&!good(q,i))?'bad':n===q.parts.length?'ok':'part'};
 const lab={'':'ما حليتيه',bad:'فيه غلط',ok:'كله صح',part:'ناقص'};
 const math=el=>{if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
-function chrome(){const q=Q();document.body.dataset.g=q.g;
- $('tabs').innerHTML=Object.entries(G).map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===q.g}">${n[0]}<small>${of(g).filter(x=>stat(x)==='ok').length} من ${of(g).length} صح</small></button>`).join('');
+const pts=()=>Object.values(ST.w).filter(x=>x>0).length*10+Object.keys(ST.b).filter(k=>ST.b[k]).length*5;
+function party(){const c=document.createElement('div');c.className='cf';c.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${(i*37)%100}%;background:${PAL[i%5]};animation-delay:${(i%9)*.07}s"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),2600)}
+function chrome(){const q=Q();document.body.dataset.g=q.g;$('sc').innerHTML=`<span>${pts()} نقطة</span>${ST.sk>1?`<span class="hot">${ST.sk} صح ورا بعض</span>`:''}`;
+ $('tabs').innerHTML=Object.entries(G).map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===q.g}">${n[0]}<small>${of(g).filter(x=>stat(x)==='ok').length}/${of(g).length}</small></button>`).join('');
  $('nums').innerHTML=of(q.g).map((x,i)=>`<button data-q="${x.id}" class="${stat(x)}" aria-current="${x===q}" aria-label="سؤال ${num(x)}: ${lab[stat(x)]}">${num(x)}</button>`).join('');
  $('mg').innerHTML=Object.entries(G).map(([g,n])=>`<div><h3 style="color:var(--${g})">${n[0]} ${n[1]}</h3>${of(g).map(x=>`<button data-q="${x.id}" class="${stat(x)}"><i></i><span>${x.idea}${lv(x)===1?' <b class="m1">مثال السلايد</b>':lv(x)===3?' <small>زيادة</small>':(SL[x.id]||[])[2]?' <b class="m1">مثل الكتاب</b>':''}</span></button>`).join('')}</div>`).join('')}
-function fig(){const q=Q(),st=op.p>=0?q.parts[op.p].s[op.k]:{},vb=q.vb||(q.vb=vbOf(q.circ,q.parts.map(p=>p.s)));
- document.querySelector('.cv').innerHTML=svgOf(q.circ,st,vb);const e=document.querySelector('.eqv');e.innerHTML=!st.eq?'':st.eq.k==='gr'?curve(st.eq):eqSvg(st.eq)}
+const vbx=q=>q.vb||(q.vb=vbOf([...q.circ,...(q.nv?q.nv.N.map(n=>['x',n[1]+(n[3]||0),n[2]+(n[4]??-.92),'']):[]),...(q.ms?[['x',q.ms[0][1],3.15,'']]:[]),...(q.pad?[['x',...q.pad,'']]:[])],q.parts.map(p=>p.s)));
+function bnow(q){const E=eqs(q),b=bd[q.id]||(bd[q.id]={e:0,f:{},t:0});return {E,b,x:E[b.e]}}
+function fig(){const q=Q(),cv=document.querySelector('.cv'),ev=document.querySelector('.eqv');let st=op.p>=0?q.parts[op.p].s[op.k]:{};ev.innerHTML='';
+ if(live&&has(q))return drawLive();
+ if(op.p<0&&has(q)&&ST.b[q.id]===undefined){const {b,x}=bnow(q),col={};let over='';x.T.forEach((t,i)=>{if(b.f[i]){col[t.id]=colr(i);over+=mark(x,t,colr(i))}});
+  const t=x.T[b.t];over+=x.T.map((t,i)=>{const e=EL(q,t.id),h=Math.abs(e[3]-e[5])<.01,m=[(e[2]+e[4])/2,(e[3]+e[5])/2],L=Math.hypot(e[2]-e[4],e[3]-e[5]);const w=h?L-.1:.9,g=h?.9:L-.1;return `<rect class="hit" data-t="${i}" x="${P(m[0]-w/2)}" y="${P(m[1]-g/2)}" width="${P(w)}" height="${P(g)}"/>`}).join('');
+  cv.innerHTML=svgOf(q.circ,{col,pul:{[t.id]:colr(b.t)},over:base(q,{on:x.name})+over},vbx(q));return}
+ if(has(q)){let sol=st.val&&liveSol(q),over=base(q,{on:st.E&&st.E.name,val:sol&&vals(q,sol.s,sol.I)}),col;if(st.E){col={};st.E.T.forEach((t,i)=>{col[t.id]=colr(i);over+=mark(st.E,t,colr(i))})}st={...st,col,over,dimx:0}}
+ cv.innerHTML=svgOf(q.circ,st,vbx(q));ev.innerHTML=!st.eq?'':st.eq.k==='gr'?curve(st.eq):eqSvg(st.eq)}
+const nf=v=>{const x=Math.round(v*100)/100;return String(x===0?0:x).replace('-','−')};
+function liveSol(q){const lv0=live||{},s=solve(q.circ,live?{set:{[live.id]:live.v}}:{}),el=q.circ.filter(e=>two.includes(e[0]));const I={};el.forEach(e=>{const p=[[e[2],e[3]],[e[4],e[5]]];
+  if(e[0]==='R')I[e[1]]=s.iR(e[1]);else if(e[0]==='I')I[e[1]]=e[1]===lv0.id?live.v:val(e[6]);else if(e[0]==='DI'){const d=e[7].dep;I[e[1]]=d.g*(d.k==='i'?s.iR(d.of):s.vof(d.of))}else I[e[1]]=s.iV(e[1])});return {s,I}}
+function vals(q,s,I){const vl={};
+ if(q.nv){const z=q.nv.K.find(k=>k[0]==='0');q.nv.N.forEach(n=>vl[n[0]]=nf(s.v([n[1],n[2]],[z[1],z[2]]))+' V')}
+ if(q.ms)q.ms.forEach((m,mi)=>{const id=m[3].find(id=>!q.ms.some((x,k)=>k!==mi&&x[3].includes(id))),e=EL(q,id),u=unit(e),r=[u.m[0]-m[1],u.m[1]-m[2]];vl[m[0]]=String(Math.round(10*I[id]*(-r[1]*u.d[0]+r[0]*u.d[1]>0?1:-1))/10).replace('-','−')});
+ return vl}
+function drawLive(){const q=Q(),{s,I}=liveSol(q),mx=Math.max(...Object.values(I).map(Math.abs),.01),vl=vals(q,s,I);
+ let over=base(q,{val:vl});q.circ.forEach(e=>{if(!(e[1] in I)||!two.includes(e[0])||Math.abs(I[e[1]])<.005)return;over+=`<path class="fl0" d="M${P(e[2])} ${P(e[3])}L${P(e[4])} ${P(e[5])}" style="animation:${I[e[1]]>0?'fw':'bw'} ${(.35+1.5*(1-Math.abs(I[e[1]])/mx)).toFixed(2)}s linear infinite"/>`});
+ const c=q.circ.map(e=>e[1]===live.id?[...e.slice(0,6),nf(live.v)+(e[0]==='V'?' V':' A'),e[7]]:e);
+ document.querySelector('.cv').innerHTML=svgOf(c,{over},vbx(q));
+ const ch=document.querySelector('.ch');if(ch)ch.innerHTML=q.circ.filter(e=>e[0]==='R').map(e=>`<span>${e[6]}: ${nf(Math.abs(I[e[1]]))} A</span>`).join('')}
+function build(q){if(!has(q))return '';const {E,b,x}=bnow(q);
+ if(ST.b[q.id]!==undefined)return !ST.b[q.id]?'<div class="act" style="padding-top:8px"><button data-x="rb">ابني المعادلة على الدائرة</button></div>':`<div class="bd"><h3>معادلاتك جاهزة</h3>${E.map(x=>`<div class="bq">$${eqTex(x)}$</div>`).join('')}<p>حليها على ورقة، وبعدها جاوبي تحت.</p><div class="act"><button data-x="rb">ابنيها من جديد</button></div></div>`;
+ const t=x.T[b.t],e=EL(q,t.id),full=x.T.map((t,i)=>{const s=b.f[i]?`\\textcolor{${colr(i)}}{${t.c.replace(/^-/,'')}}`:i===b.t?`\\textcolor{${colr(i)}}{\\boxed{?}}`:'\\square';return (b.f[i]&&t.c[0]==='-'?'-':i?'+':'')+s}).join(' ');
+ return `<div class="bd"><h3>ابني المعادلة: ${Gk[x.k]} ${x.k==='n'?'عند':'على حلقة'} $${x.name}$ <small>(${b.e+1} من ${E.length})</small></h3><p>${x.k==='n'?'نجمع التيارات <b>الخارجة</b> من العقدة.':'نمشي مع عقارب الساعة ونجمع هبوط الجهد.'} وش حد العنصر اللي يلمع <b dir="ltr">(${tx(e[6]).replace(/<\/?tspan[^>]*>/g,'')})</b>؟</p><div class="bq">$${full} = 0$</div><div class="bt">${t.o.map((o,j)=>`<button data-b="${j}" class="${(b.no||{})[b.t+'_'+j]?'no':''}">$${o[0]}$</button>`).join('')}</div><p class="bm" role="status">${b.m||''}</p><div class="act"><button data-x="sk">تخطي، بحلها بنفسي</button></div></div>`}
+function liveBox(q){if(!has(q)||!q.parts.every((_,i)=>ST.a[q.id+i]!==undefined))return '';
+ if(!live)return `<div class="lv2"><h3>خلصتي! شغّلي الدائرة</h3><p style="margin:0 0 8px">شوفي التيار يمشي، وغيّري قيمة المصدر وراقبي وش يصير.</p><div class="act"><button class="go" data-x="on">شغّلي الدائرة</button></div></div>`;
+ const e=EL(q,live.id),v0=val(e[6]),u=e[0]==='V'?'V':'A';return `<div class="lv2"><h3>الدائرة شغالة</h3><label for="sl">حركي المصدر: <b dir="ltr" id="slv">${nf(live.v)} ${u}</b></label><input type="range" id="sl" min="0" max="${v0*2}" step="${v0>=10?1:.25}" value="${live.v}"><p style="margin:0">النقط الأسرع = تيار أكبر، واتجاهها هو الاتجاه الحقيقي.</p><div class="ch"></div><div class="act" style="margin-top:8px"><button data-x="off">أوقفي الدائرة</button></div></div>`}
 function parts(){const q=Q(),box=document.querySelector('.ps');
- box.innerHTML=q.parts.map((p,i)=>{const v=ST.a[q.id+i],done=v!==undefined,on=op.p===i;const ci=p.o.findIndex(o=>o[1]===0);
+ box.innerHTML=build(q)+q.parts.map((p,i)=>{const v=ST.a[q.id+i],done=v!==undefined,on=op.p===i;const ci=p.o.findIndex(o=>o[1]===0);
   let h=`<div class="p" data-i="${i}"><div class="pq">${p.q}</div><div class="os">${p.o.map((o,j)=>`<button class="o ${done&&j===ci?'r':done&&j===v?'x':''}" data-o="${j}" ${done?'disabled':''}><b>${'ABCD'[j]}</b><span>${o[0]}</span></button>`).join('')}</div>`;
   if(!done)return h+`<div class="act"><button data-x="idk">ما عرفت، وريني الحل</button></div></div>`;
   h+=`<div class="fb">${v===ci?'<b class="g1">صح.</b> قارني طريقتك بالحل.':v<0?`الجواب <b>${'ABCD'[ci]}</b>. امشي مع الحل وبعدين أعيديها.`:`<b class="b1">غلط.</b> ${p.o[v][1]}<br>الجواب <b>${'ABCD'[ci]}</b>.`}</div><div class="act"><button class="go" data-x="sol">${on?'إغلاق الحل':'الحل على الدائرة'}</button><button data-x="again">أعيديها</button></div>`;
   if(on)h+=`<div class="sp"><div class="sn">خطوة ${op.k+1} من ${p.s.length}</div><div class="sx">${p.s[op.k].p}</div><div class="nv"><button data-x="pv" ${op.k?'':'disabled'}>السابق</button><button class="nx" data-x="nx" ${op.k<p.s.length-1?'':'disabled'}>التالي</button></div></div>`;
-  return h+'</div>'}).join('');math(box)}
+  return h+'</div>'}).join('')+liveBox(q);math(box);if(live)drawLive()}
 function show(){const q=Q(),V=vis(),j=V.indexOf(q),nx=V[j+1],pv=V[j-1];$('hide3').checked=!!ST.f;chrome();
  $('q').innerHTML=`<div class="idea"><span>سؤال ${num(q)}</span><h2>${q.idea}</h2></div><div class="bk"><span class="lv l${lv(q)}">${(SL[q.id]||[2,'نفس طرق السلايدات، والدائرة مختلفة'])[1]}</span><br>مسائل قريبة في الكتاب: <bdi dir="ltr">${BK[q.id]}</bdi></div><div class="st">${q.stmt}</div><div class="g"><div class="fig"><div class="cv"></div><div class="eqv"></div></div><div class="ps"></div></div><div class="end">${pv?`<button data-q="${pv.id}">السؤال السابق</button>`:''}${nx?`<button class="pri" data-q="${nx.id}">السؤال التالي</button>`:''}<button id="tomap">خريطة الأفكار</button></div>`;
  math(document.querySelector('.st'));fig();parts();save()}
-function go(id){ST.cur=id;op={p:-1,k:0};show();scrollTo(0,0)}
+function go(id){ST.cur=id;op={p:-1,k:0};live=null;show();scrollTo(0,0)}
 $('hide3').addEventListener('change',e=>{ST.f=e.target.checked?1:0;if(ST.f&&lv(Q())===3)go(of(Q().g)[0].id);else show()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q();
  if(b.dataset.q)return go(b.dataset.q);
  if(b.dataset.g){const l=of(b.dataset.g);return go((l.find(x=>stat(x)==='')||l[0]).id)}
  if(b.id==='tomap')return $('map').scrollIntoView();
  if(b.id==='wrong'){const w=[];DATA.forEach(x=>x.parts.forEach((_,i)=>{const v=ST.a[x.id+i];if(v!==undefined&&!good(x,i)){delete ST.a[x.id+i];w.includes(x)||w.push(x)}}));if(!w.length){$('msg').textContent='ما عندك أخطاء للحين.';return}$('msg').textContent='';return go(w[0].id)}
- if(b.id==='reset'){if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='متأكدة؟ اضغطي مرة ثانية للمسح';return}b.dataset.s='';b.textContent='ابدئي من جديد';ST.a={};return go('T1')}
- const pe=b.closest('.p');if(!pe)return;const i=+pe.dataset.i,x=b.dataset.x;
- if(b.dataset.o){ST.a[q.id+i]=+b.dataset.o}
- else if(x==='idk'){ST.a[q.id+i]=-1;op={p:i,k:0}}
+ if(b.id==='reset'){if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='متأكدة؟ اضغطي مرة ثانية للمسح';return}b.dataset.s='';b.textContent='ابدئي من جديد';ST.a={};ST.b={};ST.w={};ST.sk=0;bd={};return go(DATA[0].id)}
+ if(b.dataset.b!==undefined)return pick(+b.dataset.b);
+ if(['sk','rb','on','off'].includes(b.dataset.x)){const y=b.getBoundingClientRect().top,k=b.dataset.x;if(k==='sk'){ST.b[q.id]=0}else if(k==='rb'){delete ST.b[q.id];delete bd[q.id];op={p:-1,k:0};live=null}else if(k==='on'){const s=q.circ.find(e=>e[0]==='V'||e[0]==='I');live={id:s[1],v:val(s[6])};op={p:-1,k:0}}else live=null;
+  chrome();parts();fig();save();if(k==='on'&&innerWidth<=860){const l=document.querySelector('.lv2'),f=document.querySelector('.fig');scrollBy(0,l.getBoundingClientRect().top-f.getBoundingClientRect().bottom-8)}return}
+ const pe=b.closest('.p');if(!pe)return;const i=+pe.dataset.i,x=b.dataset.x;live=null;
+ if(b.dataset.o){ST.a[q.id+i]=+b.dataset.o;const ok=good(q,i);if(ST.w[q.id+i]===undefined)ST.w[q.id+i]=ok?1:0;ST.sk=ok?ST.sk+1:0;if(stat(q)==='ok')party()}
+ else if(x==='idk'){ST.a[q.id+i]=-1;if(ST.w[q.id+i]===undefined)ST.w[q.id+i]=0;ST.sk=0;op={p:i,k:0}}
  else if(x==='sol')op=op.p===i?{p:-1,k:0}:{p:i,k:0};
  else if(x==='again'){delete ST.a[q.id+i];if(op.p===i)op={p:-1,k:0}}
  else if(x==='nx')op.k++;else if(x==='pv')op.k--;
@@ -865,6 +1137,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const f=document.querySelector('.fig').getBoundingClientRect(),t=(n.querySelector('.sp')||n).getBoundingClientRect();
  if(op.p===i&&n.querySelector('.sp')&&innerWidth<=860){scrollBy(0,t.top-f.bottom-8)}else scrollBy(0,n.getBoundingClientRect().top-y);
  const foc=x&&n.querySelector(`[data-x="${x}"]:not(:disabled)`);if(foc)foc.focus({preventScroll:true})});
+function pick(j){const q=Q(),{E,b,x}=bnow(q),t=x.T[b.t],bx=document.querySelector('.bd');const y=bx.getBoundingClientRect().top;
+ if(t.o[j][1]===0){b.f[b.t]=1;const nx=x.T.findIndex((_,i)=>!b.f[i]);if(nx>=0){b.t=nx;b.m='<span style="color:var(--ok)">صح!</span>'}else if(b.e<E.length-1){b.e++;b.f={};b.t=0;b.no={};b.m='<span style="color:var(--ok)">كملتي المعادلة! الحين الثانية.</span>'.replace('الثانية',['','الثانية','الثالثة'][b.e])}else{ST.b[q.id]=1;party()}}
+ else{(b.no||(b.no={}))[b.t+'_'+j]=1;b.m='<span style="color:var(--bad)">لا.</span> '+t.o[j][1]}
+ chrome();parts();fig();save();scrollBy(0,document.querySelector('.bd').getBoundingClientRect().top-y)}
+$('q').addEventListener('click',e=>{const r=e.target.closest('.hit');if(!r)return;const q=Q(),{b}=bnow(q),i=+r.dataset.t;if(b.f[i])return;b.t=i;b.m='';parts();fig()});
+$('q').addEventListener('input',e=>{if(e.target.id!=='sl'||!live)return;live.v=+e.target.value;const s=EL(Q(),live.id);$('slv').textContent=nf(live.v)+(s[0]==='V'?' V':' A');drawLive()});
 show();
 }
 </script>
@@ -888,7 +1166,7 @@ body{padding-bottom:64px}
 <dialog id="fbd" aria-labelledby="fbt"></dialog>
 <script>
 {
-const KEY='f300a287-5ccf-4a34-a367-7f327307ebb7',SITE='تدريب ثفنن و Natural و Step',d=document.getElementById('fbd'),b=document.getElementById('fbb');
+const KEY='f300a287-5ccf-4a34-a367-7f327307ebb7',SITE='تدريب دوائر EE 201',d=document.getElementById('fbd'),b=document.getElementById('fbb');
 const where=()=>[document.querySelector('#tabs [aria-pressed=true]')?.firstChild.textContent,document.querySelector('.idea')?.innerText.replace(/\s+/g,' ')].filter(Boolean).join(' · ')||'—';
 const open=auto=>{let rate=0;
  d.innerHTML=`<h2 id="fbt" tabindex="-1" autofocus>${auto?'أهلًا فيك!':'رأيك يهمني'}</h2><p>${auto?'لو عندك ملاحظة أو اقتراح أو لقيت غلط، اكتبه هنا ويوصلني على طول.':'عندك ملاحظة أو اقتراح أو لقيت غلط؟ اكتبه هنا ويوصلني على طول.'}</p>
